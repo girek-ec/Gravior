@@ -7,12 +7,14 @@ from .models import QualityArea, QualityPage, QualityStep
 
 
 def active_areas():
+    # Se preserva la consulta y la relación con las etapas existentes.
     return QualityArea.objects.filter(is_active=True).prefetch_related(
-        Prefetch('steps', queryset=QualityStep.objects.filter(is_active=True), to_attr='active_steps'))
+        Prefetch('steps', queryset=QualityStep.objects.filter(is_active=True), to_attr='active_steps')
+    )
 
 
 class QualityView(SeoMixin, TemplateView):
-    template_name = 'gravior/servicios.html'
+    template_name = 'gravior/calidad_bioseguridad.html'
 
     def get_seo_object(self):
         return self.quality_page
@@ -24,7 +26,7 @@ class QualityView(SeoMixin, TemplateView):
         context.update(
             quality_page=self.quality_page,
             quality_areas=areas,
-            # Contadores de la maqueta calculados con el contenido publicado (no son cifras comerciales).
+            # Los contadores corresponden a registros reales, no son cifras comerciales.
             areas_count=len(areas),
             steps_per_area=max((len(area.active_steps) for area in areas), default=0),
         )

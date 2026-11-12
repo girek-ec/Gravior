@@ -76,7 +76,16 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
     province = models.CharField('provincia', max_length=100, blank=True)
     country = models.CharField('país', max_length=100, blank=True)
     business_hours = models.CharField('horario de atención', max_length=200, blank=True)
-    google_maps_url = models.URLField('enlace a Google Maps', max_length=500, blank=True)
+    google_maps_url = models.URLField(
+        'enlace a Google Maps',
+        max_length=500,
+        blank=True,
+        help_text='Enlace público o compartido de Google Maps, por ejemplo https://maps.app.goo.gl/...')
+    google_maps_embed_url = models.URLField(
+        'enlace del mapa embebido',
+        max_length=2000,
+        blank=True,
+        help_text='Pegue únicamente la URL src del iframe de Google Maps: https://www.google.com/maps/embed?pb=...')
     copyright_text = models.CharField(
         'texto de copyright', max_length=200,
         help_text='Se muestra en el pie de página antes del nombre comercial, por ejemplo "Copyright 2026".')

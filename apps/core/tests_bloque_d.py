@@ -100,9 +100,9 @@ class BlockDViewsTests(SeedDMixin, TestCase):
     def test_team_page(self):
         self.seed_d()
         response = self.client.get('/equipo/')
-        self.assertContains(response, 'Nombre del integrante 1', count=1)
+        self.assertContains(response, '>Nombre del integrante 1</h4>', count=1)
         self.assertContains(response, 'team-style-08', count=5)
-        self.assertContains(response, 'Contactar al equipo')
+        self.assertContains(response, 'Contáctenos')
         for marker in ('mailto:', 'tel:', 'linkedin.com', 'fa-linkedin-in', 'fa-envelope'):
             self.assertNotContains(response, marker)
 
@@ -119,8 +119,8 @@ class BlockDViewsTests(SeedDMixin, TestCase):
         self.seed_d()
         Partner.objects.filter(order=7).update(description='', website='')
         response = self.client.get('/aliados/')
-        self.assertContains(response, 'client-box', count=7)
-        self.assertContains(response, 'swiper-slide review-style-04"', count=6)
+        self.assertContains(response, 'interactive-banner-style-04 transition-inner-all', count=7)
+        self.assertContains(response, 'gravior-aliados-03')
         self.assertContains(response, 'example.com')
         self.assertNotContains(response, 'partner-cobb')
 

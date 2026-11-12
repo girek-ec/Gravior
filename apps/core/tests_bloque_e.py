@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.actualidad.models import Post, PostCategory
-from apps.contacto.models import ContactMessage, ContactReason
+from apps.contacto.models import ContactChannel, ContactMessage, ContactReason
 
 from .models import CorporateEmail, SiteConfiguration
 from .tests_bloque_b import TempMediaMixin
@@ -58,23 +58,23 @@ class SeedBloqueETests(SeedEMixin, TestCase):
 class ActualidadViewsTests(SeedEMixin, TestCase):
     def test_empty_tables(self):
         self.assertEqual(self.client.get('/actualidad/').status_code, 200)
-        self.assertNotContains(self.client.get('/actualidad/'), 'class="grid-item"')
+        self.assertNotContains(self.client.get('/actualidad/'), 'interactive-banner-style-04 transition-inner-all')
         self.assertEqual(self.client.get('/actualidad/cualquiera/').status_code, 404)
 
     def test_list_filter_and_pagination(self):
         self.seed_e()
         response = self.client.get('/actualidad/')
-        self.assertContains(response, 'class="grid-item"', count=6)
+        self.assertContains(response, 'interactive-banner-style-04 transition-inner-all', count=6)
         self.assertNotContains(response, 'fa-heart')
-        self.assertContains(self.client.get('/actualidad/?categoria=bioseguridad'), 'class="grid-item"', count=2)
+        self.assertContains(self.client.get('/actualidad/?categoria=bioseguridad'), 'interactive-banner-style-04 transition-inner-all', count=2)
         category = PostCategory.objects.get(name='Genética')
         for i in range(10):
             Post.objects.create(category=category, title=f'Nota {i}', excerpt='x', content='Texto de la nota.',
                                 main_image='blog/x.jpg')
         response = self.client.get('/actualidad/')
-        self.assertContains(response, 'class="grid-item"', count=9)
-        self.assertContains(response, 'pagination-style-01')
-        self.assertContains(self.client.get('/actualidad/?page=2'), 'class="grid-item"', count=7)
+        self.assertContains(response, 'interactive-banner-style-04 transition-inner-all', count=9)
+        self.assertContains(response, 'aria-label="Páginas de noticias"')
+        self.assertContains(self.client.get('/actualidad/?page=2'), 'interactive-banner-style-04 transition-inner-all', count=7)
 
     def test_only_current_posts_are_public(self):
         self.seed_e()
@@ -86,7 +86,7 @@ class ActualidadViewsTests(SeedEMixin, TestCase):
         draft.save()
         PostCategory.objects.filter(name='Tecnología').update(is_active=False)
         response = self.client.get('/actualidad/')
-        self.assertContains(response, 'class="grid-item"', count=3)
+        self.assertContains(response, 'interactive-banner-style-04 transition-inner-all', count=3)
         for post in (future, draft, Post.objects.get(category__name='Tecnología')):
             self.assertEqual(self.client.get(post.get_absolute_url()).status_code, 404)
 
@@ -129,7 +129,7 @@ class ContactFormTests(TestCase):
 
     def test_valid_submission_saves_and_notifies(self):
         response = self.post(name='  Persona \x07 de   prueba ')
-        self.assertRedirects(response, reverse('contacto:index') + '#formulario-contacto', fetch_redirect_response=False)
+        self.assertRedirects(response, reverse('contacto:index') + '#contact-form', fetch_redirect_response=False)
         message = ContactMessage.objects.get()
         self.assertEqual(message.name, 'Persona de prueba')
         self.assertTrue(message.privacy_accepted)
@@ -213,9 +213,18 @@ class ContactPageTests(TestCase):
             business_hours='Horario de prueba', google_maps_url='https://maps.example.com/lugar')
         CorporateEmail.objects.create(label='Comercial', email='comercial@example.com')
         response = self.client.get(reverse('contacto:index'))
-        for text in ('id="tab_eight1"', 'mailto:comercial@example.com', 'tel:+593000000001',
+        # Sin ContactChannel la sección de pestañas no inventa datos; el footer conserva contactos globales.
+        self.assertNotContains(response, 'id="tab_eight1"')
+        for text in ('mailto:comercial@example.com', 'tel:+593000000001',
                      'https://wa.me/593000000000', 'https://maps.example.com/lugar', 'Horario de prueba'):
             self.assertContains(response, text)
+
+        # Los canales editoriales autorizados sí aparecen como pestañas públicas.
+        ContactChannel.objects.create(name='Comercial', email='comercial@example.com',
+                                      phone='+593 00 000 0001', order=1)
+        response = self.client.get(reverse('contacto:index'))
+        self.assertContains(response, 'id="tab_eight1"')
+        self.assertContains(response, 'mailto:comercial@example.com')
 
 
 class ContactAdminTests(TestCase):

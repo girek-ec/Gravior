@@ -1,0 +1,36 @@
+{% extends "gravior/buzon/base.html" %}
+{% block title %}Buzón de contacto | GRAVIOR{% endblock %}
+{% block content %}
+<div class="panel">
+    <form class="filters" method="get">
+        {% if status != 'entrada' %}<input type="hidden" name="estado" value="{{ status }}">{% endif %}
+        <input class="control" type="search" name="q" value="{{ search }}" placeholder="Buscar por nombre, empresa, correo, teléfono o mensaje...">
+        <select class="control" name="motivo">
+            <option value="">Todos los motivos</option>
+            {% for reason in reasons %}<option value="{{ reason.pk }}"{% if selected_reason|stringformat:"s" == reason.pk|stringformat:"s" %} selected{% endif %}>{{ reason.name }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-wine" type="submit">Buscar</button>
+    </form>
+    {% if contact_messages %}
+        <div class="message-list">
+            {% for item in contact_messages %}
+                <a class="message-row {% if not item.is_read %}unread{% endif %}" href="{% url 'contacto:buzon_detail' item.pk %}">
+                    <div class="avatar">{{ item.name|slice:":1"|upper }}</div>
+                    <div class="sender">{{ item.name }}<small>{% if item.company %}{{ item.company }} · {% endif %}{{ item.email }}</small></div>
+                    <div class="subject">{% if item.reason %}{{ item.reason.name }}{% else %}Consulta general{% endif %} <span class="preview">— {{ item.message|truncatechars:95 }}</span></div>
+                    <div class="meta">{{ item.created_at|date:"d/m/Y H:i" }}<br>{% if item.is_answered %}<span class="badge badge-green">Respondido</span>{% elif not item.is_read %}<span class="badge badge-wine">Nuevo</span>{% else %}<span class="badge badge-gray">Pendiente</span>{% endif %}</div>
+                </a>
+            {% endfor %}
+        </div>
+        {% if is_paginated %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}<a class="page-link" href="?page={{ page_obj.previous_page_number }}{{ pagination_query }}">‹</a>{% endif %}
+                <span class="page-link active">{{ page_obj.number }}</span>
+                {% if page_obj.has_next %}<a class="page-link" href="?page={{ page_obj.next_page_number }}{{ pagination_query }}">›</a>{% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty"><strong>No hay mensajes en esta vista.</strong><br><span>Cuando lleguen nuevas consultas aparecerán aquí.</span></div>
+    {% endif %}
+</div>
+{% endblock %}

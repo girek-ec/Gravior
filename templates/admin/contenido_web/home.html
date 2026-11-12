@@ -1,0 +1,19 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+{% include 'admin/contenido_web/_style.html' %}
+<div class="grv-cw">
+    <div class="cw-breadcrumb"><a href="{% url 'admin:index' %}">Administración</a> / Contenido Web</div>
+    <h1 class="cw-page-title">GRAVIOR · Contenido Web</h1>
+    <p class="cw-muted">Elige la página que deseas revisar. Las secciones están ordenadas tal como aparecen en el sitio, desde arriba hacia abajo.</p>
+    <div class="cw-page-grid">
+      {% for page in pages %}
+      <a class="cw-card cw-card-pad" href="{% url 'admin:gravior_cw_page' slug=page.slug %}">
+        <span class="cw-pill">{% if page.ready %}Organizada por secciones{% else %}En preparación{% endif %}</span>
+        <h2>{{ page.title }}</h2>
+        <p>{% if page.ready %}{{ page.sections|length }} secciones · Textos, fotografías y edición{% else %}Acceso a los modelos actuales mientras preparamos sus secciones{% endif %}</p>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="cw-note"><strong>Importante:</strong> este panel utiliza los registros reales de Django. No crea copias de los modelos ni modifica las plantillas públicas.</p>
+</div>
+{% endblock %}

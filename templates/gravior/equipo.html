@@ -1,118 +1,117 @@
 {% extends "base.html" %}
 {% load static %}
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
+{% endblock %}
 {% block content %}
-        <!-- start page title -->
-        <section class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
-            <div class="container">
-                <div class="row justify-content-center small-screen">
-                    <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Equipo técnico</h1>
-                        <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">Especialistas que acompañan cada etapa productiva<span class="text-base-color">.</span></h2>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" style="background-image: url('{% if lead_member %}{{ lead_member.photo.url }}{% else %}https://placehold.co/960x489{% endif %}');"></div>
-                    </div>
-                </div>
+<!-- EQ-01 | PORTADA: TeamPage.page_title, hero_heading, hero_image -->
+<section id="gravior-equipo-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ team_page.page_title|default:"Equipo" }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ team_page.hero_heading|default:"Experiencia y conocimiento al servicio del sector avícola" }}<span class="text-base-color">.</span></h2>
             </div>
-        </section>
-        <!-- end page title -->
-        <!-- start section -->
-        <section>
-            <div class="container">
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ team_page.page_title|default:'Equipo GRAVIOR' }}" style="background-image: url('{% if team_page.hero_image %}{{ team_page.hero_image.url }}{% else %}{% static 'gravior/team/hero-default.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN EQ-01 -->
+<!-- EQ-02 | PRESENTACIÓN: TeamPage.intro_heading, intro_decoration_image, intro_round_image, intro_callout_title, intro_callout_description -->
+<section id="gravior-equipo-02">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 md-mb-50px sm-mb-40px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h2 class="alt-font fw-700 ls-minus-1px text-dark-gray mb-10px">{{ team_page.intro_heading|default:"Un equipo comprometido con calidad, eficiencia y confianza" }}<span class="text-base-color">.</span></h2>
+                <!-- Gráfico institucional opcional; sin firmas ficticias -->
+                <img src="{% if team_page.intro_decoration_image %}{{ team_page.intro_decoration_image.url }}{% else %}{% static 'gravior/team/decoration-default.webp' %}{% endif %}" class="img-fluid" alt="" aria-hidden="true" loading="lazy" style="max-width:230px;">
+            </div>
+            <div class="col-xl-6 col-lg-7 offset-xl-1">
                 <div class="row align-items-center">
-                    <div class="col-lg-5 md-mb-50px sm-mb-40px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h2 class="alt-font fw-700 ls-minus-1px text-dark-gray mb-10px">Conocimiento técnico para una avicultura más eficiente<span class="text-base-color">.</span></h2>
-                        <img src="https://placehold.co/300x80" alt="">
-                    </div>
-                    <div class="col-xl-6 col-lg-7 offset-xl-1">
-                        <div class="row align-items-center">
-                            <div class="col-12 icon-with-text-style-08">
-                                <div class="feature-box feature-box-left-icon-middle">
-                                    <div class="feature-box-icon position-relative" data-anime='{ "scale":[0.9,1], "opacity": [0,1], "duration": 1000, "delay": 200, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                                        <div class="h-70px w-70px rounded-circle bg-base-color d-flex align-items-center justify-content-center position-absolute left-minus-10px top-minus-10px">
-                                            <i class="bi bi-award icon-very-medium text-white"></i>
-                                        </div>
-                                        <img src="https://placehold.co/180x180" class="rounded-circle h-180px xs-h-130px" alt="" >
-                                    </div>
-                                    <div class="feature-box-content last-paragraph-no-margin" data-anime='{ "el": "childs", "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                                        <span class="fs-20 ls-0px fw-600 text-dark-gray d-block mb-5px">Experiencia aplicada al desarrollo avícola.</span>
-                                        <p class="w-90 lg-w-100">Nuestro equipo integra conocimiento técnico, acompañamiento y enfoque preventivo para fortalecer el desempeño de cada operación avícola.</p>
-                                    </div>
-                                </div>
+                    <div class="col-12 icon-with-text-style-08">
+                        <div class="feature-box feature-box-left-icon-middle">
+                            <div class="feature-box-icon position-relative" data-anime='{ "scale":[0.9,1], "opacity": [0,1], "duration": 1000, "delay": 200, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                                <div class="h-70px w-70px rounded-circle bg-base-color d-flex align-items-center justify-content-center position-absolute left-minus-10px top-minus-10px"><i class="bi bi-award icon-very-medium text-white" aria-hidden="true"></i></div>
+                                <img src="{% if team_page.intro_round_image %}{{ team_page.intro_round_image.url }}{% else %}{% static 'gravior/team/circle-default.webp' %}{% endif %}" class="rounded-circle h-180px xs-h-130px" alt="" loading="lazy" style="aspect-ratio:1/1;object-fit:cover;">
                             </div>
-
-                        </div> 
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- end section -->
-        <!-- start section -->
-        <section class="position-relative pt-0 z-index-0">
-            <div class="position-absolute left-0px top-0px z-index-minus-1 lg-w-70 xl-left-minus-150px lg-left-minus-250px d-none d-md-inline-block" data-anime='{ "translateX": [-250, 0], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                <img src="https://placehold.co/850x835" alt="">
-            </div>
-            <div class="container">
-                {% if lead_member %}
-                <div class="row justify-content-end mb-9 sm-mb-50px">
-                    <div class="col-xl-7 col-lg-8 col-md-9" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)">
-                        <div class="row g-0 row-cols-1 row-cols-sm-2">
-                            <div class="col p-55px xl-p-40px lg-p-35px bg-white box-shadow-quadruple-large">
-                                <h4 class="alt-font fw-600 text-dark-gray mb-0">{{ lead_member.name }}</h4>
-                                <span class="fs-18 fw-500 text-base-color">{{ lead_member.position }}</span>
-                                <div class="divider-style-03 divider-style-03-01 border-color-extra-medium-gray mt-15px mb-15px"></div>
-                                <p>{{ lead_member.short_bio }}</p>
-                                <div class="d-flex align-items-center mb-30px">
-                                    <div class="col-auto text-center"><h3 class="fw-700 ls-minus-3px text-dark-gray mb-0 xs-ls-minus-2px">01</h3></div>
-                                    <div class="col border-start border-color-extra-medium-gray ms-20px ps-20px">
-                                        <span class="fs-15 lh-22 fw-600 d-block text-dark-gray">{% firstof lead_member.specialty site_config.company_name %}</span>
-                                    </div>
-                                </div>
-                                {% include "includes/member_social.html" with member=lead_member %}
-                            </div>
-                            <div class="col position-relative cover-background xs-h-400px" style="background-image:url('{{ lead_member.photo.url }}');">
-                                <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px sm-bottom-minus-40px sm-left-minus-10px">01.</span>
+                            <div class="feature-box-content last-paragraph-no-margin" data-anime='{ "el": "childs", "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                                <span class="fs-20 ls-0px fw-600 text-dark-gray d-block mb-5px">{{ team_page.intro_callout_title|default:"Personas que respaldan la propuesta GRAVIOR." }}</span>
+                                <p class="w-90 lg-w-100">{{ team_page.intro_callout_description|default:"Nuestro equipo humano aporta conocimiento, experiencia y acompañamiento para responder a las necesidades del sector avícola." }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                {% endif %}
-                <div class="row row-cols-1 row-cols-xl-4 row-cols-lg-3 row-cols-sm-2 justify-content-center" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                    {% for member in other_members %}
-                    <!-- start team member item -->
-                    <div class="col team-style-08{% if forloop.first %} border-radius-6px{% endif %} mb-30px">
-                        <figure class="mb-0 position-relative border-radius-6px overflow-hidden">
-                            <img src="{{ member.photo.url }}" alt="{{ member.name }}" />
-                            <figcaption class="w-100 h-100 d-flex align-items-end p-13 bg-gradient-white-dark-transparent">
-                                <div class="w-100">
-                                    <span class="team-member-name fs-20 fw-500 alt-font text-dark-gray d-block">{{ member.name }}</span>
-                                    <span class="member-designation fs-15 lh-20 d-block">{% firstof member.specialty member.position %}</span>
-                                </div>
-                                {% if member.linkedin_url or member.email or member.phone %}
-                                <div class="social-icon d-flex flex-column flex-shrink-1">
-                                    {% if member.linkedin_url %}<a href="{{ member.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="bg-white border border-color-extra-medium-gray"><i class="fa-brands fa-linkedin-in icon-small text-dark-gray"></i></a>{% endif %}
-                                    {% if member.email %}<a href="mailto:{{ member.email }}" aria-label="Correo" class="bg-white border border-color-extra-medium-gray"><i class="fa-solid fa-envelope icon-small text-dark-gray"></i></a>{% endif %}
-                                    {% if member.phone %}<a href="tel:{{ member.phone_link }}" aria-label="Teléfono" class="bg-white border border-color-extra-medium-gray"><i class="fa-solid fa-phone icon-small text-dark-gray"></i></a>{% endif %}
-                                </div>
-                                {% endif %}
-                            </figcaption>
-                        </figure>
-                    </div>
-                    <!-- end team member item -->
-                    {% endfor %}
-                    {% with cta=ctas.team_contact %}{% if cta %}
-                    <!-- start team member item -->
-                    <div class="col text-center team-style-02 border-radius-6px position-relative">
-                        <div class="h-100 d-flex flex-column justify-content-center align-items-center border-radius-6px border-dashed border-2 border-color-extra-medium-gray p-40px lg-p-30px xs-h-350px">
-                            <div class="fs-40 fw-300 h-100px w-100px bg-very-light-gray d-flex justify-content-center align-items-center position-absolute mb-70px start-50 translate-middle-x rounded-circle border-dashed border-2 border-color-extra-medium-gray">+</div>
-                            <a href="{{ cta.button_url }}" class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right mt-auto">{{ cta.button_text }}<span class="bg-white"></span></a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN EQ-02 -->
+<!-- EQ-03 | INTEGRANTES: TeamPage.section_decoration_image, contacto + TeamMember autorizado -->
+<section id="gravior-equipo-03" class="position-relative pt-0 z-index-0">
+    <div class="position-absolute left-0px top-0px z-index-minus-1 lg-w-70 xl-left-minus-150px lg-left-minus-250px d-none d-md-inline-block" data-anime='{ "translateX": [-250, 0], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+        <img src="{% if team_page.section_decoration_image %}{{ team_page.section_decoration_image.url }}{% else %}{% static 'gravior/team/section-default.webp' %}{% endif %}" class="img-fluid" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <div class="container">
+        {% if lead_member %}
+        <!-- EQ-03.A | Perfil principal: marcado en el administrador o primero activo -->
+        <div class="row justify-content-end mb-9 sm-mb-50px">
+            <div class="col-xl-7 col-lg-8 col-md-9" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)">
+                <div class="row g-0 row-cols-1 row-cols-sm-2">
+                    <div class="col p-55px xl-p-40px lg-p-35px bg-white box-shadow-quadruple-large">
+                        <h4 class="alt-font fw-600 text-dark-gray mb-0">{{ lead_member.name }}</h4>
+                        <span class="fs-18 fw-500 text-base-color">{{ lead_member.position }}</span>
+                        <div class="divider-style-03 divider-style-03-01 border-color-extra-medium-gray mt-15px mb-15px"></div>
+                        <p>{{ lead_member.short_bio }}</p>
+                        {% if lead_member.specialty %}<span class="fs-15 lh-22 fw-600 d-block text-dark-gray">{{ lead_member.specialty }}</span>{% endif %}
+                        {% if lead_member.email or lead_member.phone %}
+                        <div class="d-flex flex-wrap gap-3 mt-15px">
+                            {% if lead_member.email %}<a href="mailto:{{ lead_member.email }}" class="fs-14 text-dark-gray"><i class="fa-solid fa-envelope me-5px" aria-hidden="true"></i>{{ lead_member.email }}</a>{% endif %}
+                            {% if lead_member.phone %}<a href="tel:{{ lead_member.phone_link }}" class="fs-14 text-dark-gray"><i class="fa-solid fa-phone me-5px" aria-hidden="true"></i>{{ lead_member.phone }}</a>{% endif %}
                         </div>
+                        {% endif %}
+                        {% if lead_member.linkedin_url %}<div class="elements-social social-icon-style-09 mt-20px"><ul class="medium-icon dark"><li><a class="linkedin" href="{{ lead_member.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de {{ lead_member.name }}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span></span></a></li></ul></div>{% endif %}
                     </div>
-                    <!-- end team member item -->
-                    {% endif %}{% endwith %}
+                    <div class="col position-relative cover-background xs-h-400px" role="img" aria-label="Fotografía de {{ lead_member.name }}" style="background-image:url('{% if lead_member.photo %}{{ lead_member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}');">
+                        <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px sm-bottom-minus-40px sm-left-minus-10px">01.</span>
+                    </div>
                 </div>
             </div>
-        </section>
-        <!-- end section -->
+        </div>
+        <!-- FIN EQ-03.A -->
+        {% endif %}
+        <!-- EQ-03.B | Tarjetas dinámicas: únicamente integrantes activos -->
+        {% if other_members or team_page.contact_cta_text %}
+        <div class="row row-cols-1 row-cols-xl-4 row-cols-lg-3 row-cols-sm-2 justify-content-center" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+            {% for member in other_members %}
+            <div class="col team-style-08 border-radius-6px mb-30px">
+                <figure class="mb-0 position-relative border-radius-6px overflow-hidden">
+                    <img src="{% if member.photo %}{{ member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}" alt="{% if member.photo %}{{ member.name }}{% else %}Fotografía no disponible de {{ member.name }}{% endif %}" loading="lazy" class="w-100" style="aspect-ratio:600/735;object-fit:cover;">
+                    <figcaption class="w-100 h-100 d-flex align-items-end p-13 bg-gradient-white-dark-transparent">
+                        <div class="w-100">
+                            <span class="team-member-name fs-20 fw-500 alt-font text-dark-gray d-block">{{ member.name }}</span><span class="member-designation fs-15 lh-20 d-block">{{ member.position }}</span>
+                            {% if member.email %}<a href="mailto:{{ member.email }}" class="d-block fs-14 text-dark-gray mt-5px"><i class="fa-solid fa-envelope me-5px" aria-hidden="true"></i>{{ member.email }}</a>{% endif %}
+                            {% if member.phone %}<a href="tel:{{ member.phone_link }}" class="d-block fs-14 text-dark-gray mt-5px"><i class="fa-solid fa-phone me-5px" aria-hidden="true"></i>{{ member.phone }}</a>{% endif %}
+                        </div>
+                        {% if member.linkedin_url %}<div class="social-icon d-flex flex-column flex-shrink-1"><a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="bg-white border border-color-extra-medium-gray" aria-label="LinkedIn de {{ member.name }}"><i class="fa-brands fa-linkedin-in icon-small text-dark-gray" aria-hidden="true"></i></a></div>{% endif %}
+                    </figcaption>
+                </figure>
+            </div>
+            {% endfor %}
+            <!-- EQ-03.C | Tarjeta de contacto corporativo, no representa a un empleado -->
+            {% if team_page.contact_cta_text and team_page.contact_cta_url %}
+            <div class="col text-center team-style-02 border-radius-6px position-relative mb-30px">
+                <div class="h-100 d-flex flex-column justify-content-center align-items-center border-radius-6px border-dashed border-2 border-color-extra-medium-gray p-40px lg-p-30px xs-h-350px">
+                    <div class="fs-40 fw-300 h-100px w-100px bg-very-light-gray d-flex justify-content-center align-items-center position-absolute mb-70px start-50 translate-middle-x rounded-circle border-dashed border-2 border-color-extra-medium-gray" aria-hidden="true">+</div>
+                    <a href="{{ team_page.contact_cta_url }}" class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right mt-auto">{{ team_page.contact_cta_text }}<span class="bg-white"></span></a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+        <!-- FIN EQ-03.B -->
+    </div>
+</section>
+<!-- FIN EQ-03 | EQUIPO -->
 {% endblock %}

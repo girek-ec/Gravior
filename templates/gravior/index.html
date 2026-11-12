@@ -3,20 +3,30 @@
 
 {% block extra_css %}
 {% if hero_slides %}
-{# En móvil la demo reemplaza el fondo de cada slide por CSS (gym-and-fitness.css); se usa la imagen móvil o la de escritorio. #}
 <style>
     @media (max-width: 778px) {
-        {% for slide in hero_slides %}#rs-gym-and-fitness-{{ forloop.counter|stringformat:"02d" }} .tp-bgimg {background-image: url("{% if slide.mobile_image %}{{ slide.mobile_image.url }}{% else %}{{ slide.desktop_image.url }}{% endif %}") !important;}
+        {% for slide in hero_slides %}#rs-gym-and-fitness-{{ forloop.counter|stringformat:"02d" }} .tp-bgimg {background-image: url("{{ slide.desktop_image.url }}") !important;}
         {% endfor %}
     }
 </style>
 {% endif %}
 {% endblock %}
 
+{# ====================================================================== #}
+{# GRAVIOR | PÁGINA INICIO - ÍNDICE DE SECCIONES                        #}
+{# 01 Slider   02 Mensajes   03 Sobre GRAVIOR   04 Diferenciales         #}
+{# 05 Soluciones   06 Conocimiento   07 Proceso   08 Equipo   09 Reseñas #}
+{# NOTA: Header y Footer están en base.html / includes, fuera de aquí.  #}
+{# ====================================================================== #}
 {% block content %}
 {% if hero_slides %}
-<!-- start slider -->
-        <section class="p-0 bg-dark-gray">
+        <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 01/09 | COMIENZO -->
+        <!-- SLIDER PRINCIPAL / PORTADA -->
+        <!-- HeroSlide: foto, titulares, descripciones y botones desde Admin. Texto de fondo: SiteConfiguration. -->
+        <!-- Revolution Slider; animaciones y navegación no se modifican. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-01" class="p-0 bg-dark-gray">
             <article class="content">
                 <div id="gym-and-fitness-slider_wrapper" class="rev_slider_wrapper fullscreen-container">
                     <!-- the ID here will be used in the JavaScript below to initialize the slider -->
@@ -31,15 +41,15 @@
                                 <!-- start main row -->
                                 <div id="rrzm_{{ forloop.counter0|add:638 }}" class="rev_row_zone rev_row_zone_middle">
                                     <!-- start row -->
-                                    <div class="tp-caption row" 
-                                         id="slide-{{ n }}-layer-01" 
-                                         data-x="['left','left','left','center']" data-hoffset="['0','0','0','0']" 
-                                         data-y="['middle','middle','middle','middle']" data-voffset="['0','0','0','0']" 
+                                    <div class="tp-caption row"
+                                         id="slide-{{ n }}-layer-01"
+                                         data-x="['left','left','left','center']" data-hoffset="['0','0','0','0']"
+                                         data-y="['middle','middle','middle','middle']" data-voffset="['0','0','0','0']"
                                          data-width="none"
                                          data-height="100vh"
-                                         data-type="row" 
+                                         data-type="row"
                                          data-columnbreak="2"
-                                         data-responsive_offset="on" 
+                                         data-responsive_offset="on"
                                          {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
                                          data-frames='[{"delay":"500","speed":"300","frame":"0","from":"opacity:0;","to":"o:1;","ease":"Power3.easeInOut"},{"delay":"wait","speed":300,"frame":"999","to":"opacity:0;","ease":"Power3.easeInOut"}]'
                                          data-textAlign="['inherit','inherit','inherit','inherit']"
@@ -55,16 +65,16 @@
                                          style="transform-style: inherit !important;"
                                          >
                                         <!-- start colum -->
-                                        <div class="tp-caption d-flex justify-content-center flex-column left-col" 
-                                             id="slide-{{ n }}-layer-02" 
-                                             data-x="['left','left','left','center']" data-hoffset="['0','0','0','0']" 
-                                             data-y="['middle','middle','middle','middle']" data-voffset="['0','0','0','0']"  
+                                        <div class="tp-caption d-flex justify-content-center flex-column left-col"
+                                             id="slide-{{ n }}-layer-02"
+                                             data-x="['left','left','left','center']" data-hoffset="['0','0','0','0']"
+                                             data-y="['middle','middle','middle','middle']" data-voffset="['0','0','0','0']"
                                              data-width="none"
                                              data-height="none"
                                              data-whitespace="nowrap"
                                              data-verticalalign="middle"
-                                             data-type="column" 
-                                             data-responsive_offset="on" 
+                                             data-type="column"
+                                             data-responsive_offset="on"
                                              data-responsive="on"
                                              data-frames='[{"delay":"+100","speed":"800","frame":"0","from":"x:-50px;opacity:0;","to":"o:1;","ease":"power3.inOut"},{"delay":"wait","speed":300,"frame":"999","to":"auto:auto;","ease":"power3.inOut"}]'
                                              data-columnwidth="42%"
@@ -164,11 +174,11 @@
                                             <!-- start button layer -->
                                             <div>
                                                 {% if slide.primary_button_text and slide.primary_button_url %}<!--  start button layer -->
-                                                {% if forloop.first %}<a class="tp-caption rev-btn alt-font bg-base-color text-dark-gray d-inline-block text-uppercase border-radius-4px"{% else %}<a class="tp-caption rev-btn alt-font bg-base-color text-dark-gray d-inline-block text-uppercase border-radius-6px"{% endif %}
-                                                   id="slide-{{ n }}-layer-06" 
-                                                   href="{{ slide.primary_button_url }}"			 
-                                                   data-x="['left','left','left','left']" data-hoffset="['0','0','0','0']" 
-                                                   data-y="['top','top','top','top']" data-voffset="['0','0','0','0']" 
+                                                {% if forloop.first %}<a class="tp-caption rev-btn alt-font bg-base-color text-white d-inline-block text-uppercase border-radius-4px"{% else %}<a class="tp-caption rev-btn alt-font bg-base-color text-dark-gray d-inline-block text-uppercase border-radius-6px"{% endif %}
+                                                   id="slide-{{ n }}-layer-06"
+                                                   href="{{ slide.primary_button_url }}"
+                                                   data-x="['left','left','left','left']" data-hoffset="['0','0','0','0']"
+                                                   data-y="['top','top','top','top']" data-voffset="['0','0','0','0']"
                                                    data-fontsize="['17','15','15','14']"
                                                    data-lineheight="['16','20','20','20']"
                                                    data-width="['auto','auto','auto','auto']"
@@ -176,7 +186,7 @@
                                                    data-height="none"
                                                    data-fontweight="['600','700', '700','700']"
                                                    data-whitespace="normal"
-                                                   data-type="button" 
+                                                   data-type="button"
                                                    {% if forloop.first %}data-responsive_offset="on"{% else %}data-responsive_offset="off"{% endif %}
                                                    {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
                                                    data-frames='[{"delay":"+2500","speed":1000,"frame":"0","from":"y:50px;opacity:0;fb:10px;","to":"o:1;fb:0;","ease":"Power3.easeInOut"},{"delay":"wait","speed":600,"frame":"999","to":"auto:auto;fb:0;","ease":"Power3.easeInOut"},{"frame":"hover","speed":"500","ease":"Power1.easeInOut","to":"o:1;rX:0;rY:0;rZ:0;z:0;fb:0;","style":"c:#ffffff;bg:#232323;"}]'
@@ -194,9 +204,9 @@
                                                 {% if slide.secondary_button_text and slide.secondary_link %}<!--  start button layer  -->
                                                 <a class="{% if slide.video_url %}popup-youtube {% endif %}tp-caption btn btn-large btn-transparent-dark-gray border border-color-transparent-dark-very-light left-icon d-inline-block border-radius-6px"
                                                    id="slide-{{ n }}-layer-07"
-                                                   href="{{ slide.secondary_link }}"			 
-                                                   data-x="['left','left','left','left']" data-hoffset="['0','0','0','0']" 
-                                                   data-y="['top','top','top','top']" data-voffset="['0','0','0','0']" 
+                                                   href="{{ slide.secondary_link }}"
+                                                   data-x="['left','left','left','left']" data-hoffset="['0','0','0','0']"
+                                                   data-y="['top','top','top','top']" data-voffset="['0','0','0','0']"
                                                    data-fontsize="['17','15','15','14']"
                                                    data-lineheight="['20','20','20','20']"
                                                    data-width="['auto','auto','auto','auto']"
@@ -204,7 +214,7 @@
                                                    data-height="none"
                                                    data-fontweight="['500','700', '700','700']"
                                                    data-whitespace="normal"
-                                                   data-type="button" 
+                                                   data-type="button"
                                                    {% if forloop.first %}data-responsive_offset="on"{% else %}data-responsive_offset="off"{% endif %}
                                                    {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
                                                    {% if forloop.first %}data-frames='[{"delay":"3000","speed":1000,"frame":"0","from":"y:50px;opacity:0;fb:10px;","to":"o:1;fb:0;","ease":"Power3.easeInOut"},{"delay":"wait","speed":600,"frame":"999","to":"auto:auto;fb:0;","ease":"Power3.easeInOut"},{"frame":"hover","speed":"500","ease":"Power1.easeInOut","to":"o:1;rX:0;rY:0;rZ:0;z:0;fb:0;","style":"c:#ffffff;bg:#232323;"}]'{% else %}data-frames='[{"delay":"3000","speed":1000,"frame":"0","from":"y:50px;opacity:0;fb:0px;","to":"o:1;fb:0;","ease":"Power3.easeInOut"},{"delay":"wait","speed":600,"frame":"999","to":"auto:auto;fb:0;","ease":"Power3.easeInOut"},{"frame":"hover","speed":"500","ease":"Power1.easeInOut","to":"o:1;rX:0;rY:0;rZ:0;z:0;fb:0;","style":"c:#ffffff;bg:#232323;"}]'{% endif %}
@@ -248,10 +258,10 @@
                                              style="text-shadow: 0px 0px 35px rgba(0,0,0,0.05); z-index: 1 !important">{{ site_config.company_name }}</div>
                                         <!-- end background large text layer -->
                                         <!-- end colum -->
-                                        <div class="tp-caption right-col" 
-                                             id="slide-{{ n }}-layer-09" 
-                                             data-x="['left','left','left','left']" data-hoffset="['100','100','100','100']" 
-                                             data-y="['top','top','top','top']" data-voffset="['100','100','100','100']" 
+                                        <div class="tp-caption right-col"
+                                             id="slide-{{ n }}-layer-09"
+                                             data-x="['left','left','left','left']" data-hoffset="['100','100','100','100']"
+                                             data-y="['top','top','top','top']" data-voffset="['100','100','100','100']"
                                              data-fontsize="['20','20','20','20']"
                                              data-lineheight="['22','22','22','22']"
                                              data-fontweight="['400','400','400','400']"
@@ -260,8 +270,8 @@
                                              data-height="none"
                                              data-whitespace="nowrap"
 
-                                             data-type="column" 
-                                             data-responsive_offset="on" 
+                                             data-type="column"
+                                             data-responsive_offset="on"
                                              {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
                                              data-frames='[{"delay":"+0","speed":300,"frame":"0","from":"opacity:0;","to":"o:1;","ease":"Power3.easeInOut"},{"delay":"wait","speed":300,"frame":"999","to":"opacity:0;","ease":"Power3.easeInOut"}]'
                                              data-columnwidth="58%"
@@ -281,10 +291,10 @@
                                 </div>
                                 <!-- end main row -->
                                 <!-- start arrow text layer -->
-                                <div class="tp-caption rev-btn d-flex justify-content-center align-items-center text-dark-gray btn btn-large bg-base-color btn-slide-right pb-5px text-uppercase" 
+                                <div class="tp-caption rev-btn d-flex justify-content-center align-items-center text-white btn btn-large bg-base-color btn-slide-right pb-5px text-uppercase"
                                      id="slide-{{ n }}-layer-10"
-                                     data-x="['right','right','center','center']" data-hoffset="['280','200','-40','-40']" 
-                                     data-y="['bottom','bottom','bottom','bottom']" data-voffset="['0','0','0','00']" 
+                                     data-x="['right','right','center','center']" data-hoffset="['280','200','-40','-40']"
+                                     data-y="['bottom','bottom','bottom','bottom']" data-voffset="['0','0','0','00']"
                                      data-visibility="['on','on','off','off']"
                                      data-width="['140','100','80','80']"
                                      data-height="['140','100','80','80']"
@@ -293,7 +303,7 @@
                                      data-fontweight="['700','700','700','700']"
                                      data-letterspacing="['0','0','0','0']"
                                      data-lineheight="['20','60','50','55']"
-                                     data-type="button" 
+                                     data-type="button"
                                      data-actions='[{"event":"click","action":"jumptoslide","slide":"previous","delay":""}]'
                                      {% if forloop.first %}data-responsive_offset="on"{% else %}data-responsive_offset="off"{% endif %}
                                      {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
@@ -307,8 +317,8 @@
                                 <!-- start arrow icon layer -->
                                 <div class="tp-caption rev-btn alt-font text-black d-flex justify-content-start align-items-center text-dark-gray text-uppercase pb-5px next-btn"
                                      id="slide-{{ n }}-layer-11"
-                                     data-x="['right','right','center','center']" data-hoffset="['0','0','40','40']" 
-                                     data-y="['bottom','bottom','bottom','bottom']" data-voffset="['0','0','0','0']" 
+                                     data-x="['right','right','center','center']" data-hoffset="['0','0','40','40']"
+                                     data-y="['bottom','bottom','bottom','bottom']" data-voffset="['0','0','0','0']"
                                      data-visibility="['on','on','off','off']"
                                      data-width="['285','200','80','80']"
                                      data-height="['140','100','80','80']"
@@ -316,14 +326,14 @@
                                      data-fontsize="['18','18','22','15']"
                                      data-lineheight="['20','60','50','55']"
                                      data-fontweight="['700','700','700','700']"
-                                     data-type="button" 
+                                     data-type="button"
                                      data-actions='[{"event":"click","action":"jumptoslide","slide":"next","delay":""}]'
                                      {% if forloop.first %}data-responsive_offset="on"{% else %}data-responsive_offset="off"{% endif %}
                                      {% if forloop.first %}data-responsive="on"{% else %}data-responsive="off"{% endif %}
                                      data-frames='[{"delay":"+4000","speed":1000,"sfxcolor":"#ffffff","sfx_effect":"blockfromright","frame":"0","from":"y:50px;opacity:0;","to":"o:1;","ease":"Power4.easeOut"},{"delay":"wait","speed":300,"frame":"999","to":"opacity:0;","ease":"Power3.easeInOut"}]'
                                      data-textAlign="['center','center','center','center']"
                                      data-basealign="slide"
-                                     style="border: none; background-image: url({% if slide.thumbnail %}{{ slide.thumbnail.url }}{% else %}{{ slide.desktop_image.url }}{% endif %});"
+                                     style="border: none; background-image: url({{ slide.desktop_image.url }});"
                                      >Siguiente
                                 </div>
                                 <!-- end arrow icon layer -->
@@ -334,107 +344,176 @@
                 </div>
             </article>
         </section>
-        <!-- end slider -->  
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 01/09 | FIN -->
+        <!-- SLIDER PRINCIPAL / PORTADA -->
+        <!-- FIN DEL BLOQUE: SLIDER PRINCIPAL / PORTADA -->
+        <!-- =========================================================== -->
         {% endif %}
-        <!-- start section -->
-        <section class="pt-45px pb-40px border-bottom border-color-extra-medium-gray sm-pt-35px sm-pb-30px">
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 02/09 | COMIENZO -->
+        <!-- FRANJA ANIMADA / MENSAJES CORPORATIVOS -->
+        <!-- ESTÁTICO: cuatro mensajes repetidos para el carrusel continuo. -->
+        <!-- Editar el texto directamente aquí; se puede simplificar a tres frases. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-02" class="pt-45px pb-40px border-bottom border-color-extra-medium-gray sm-pt-35px sm-pb-30px">
             <div class="container-fluid">
                 <div class="row position-relative">
                     <div class="col swiper text-cente" data-slider-options='{ "slidesPerView": "auto", "spaceBetween":0, "centeredSlides": true, "speed": 12000, "loop": true, "pagination": { "el": ".slider-four-slide-pagination-2", "clickable": false }, "allowTouchMove": false, "autoplay": { "delay":1, "disableOnInteraction": false }, "navigation": { "nextEl": ".slider-four-slide-next-2", "prevEl": ".slider-four-slide-prev-2" }, "keyboard": { "enabled": true, "onlyInViewport": true }, "effect": "slide" }'>
                         <div class="swiper-wrapper swiper-width-auto marquee-slide">
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Genética avícola de alto rendimiento</div>
-                            </div>
-                            <!-- end client item --> 
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Calidad y bioseguridad en cada proceso</div>
-                            </div>
-                            <!-- end client item -->
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Respaldo técnico para cada etapa</div>
-                            </div>
-                            <!-- end client item -->
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Producción eficiente y sostenible</div>
-                            </div>
-                            <!-- end client item --> 
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Genética avícola de alto rendimiento</div>
-                            </div>
-                            <!-- end client item --> 
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Calidad y bioseguridad en cada proceso</div>
-                            </div>
-                            <!-- end client item -->
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Respaldo técnico para cada etapa</div>
-                            </div>
-                            <!-- end client item -->
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Producción eficiente y sostenible</div>
-                            </div>
-                            <!-- end client item --> 
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Genética avícola de alto rendimiento</div>
-                            </div>
-                            <!-- end client item --> 
-                            <!-- start client item -->
-                            <div class="swiper-slide">
-                                <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>Calidad y bioseguridad en cada proceso</div>
-                            </div>
-                            <!-- end client item -->
-                        </div> 
-                    </div>  
-                </div> 
-            </div>
-        </section>
-        <!-- end section -->
-        {% if about %}
-        <!-- start section -->
-        <section class="position-relative overflow-hidden">
-            <div class="container position-relative z-index-1">
-                <div class="row">
-                    <div class="col-lg-6 position-relative order-2 order-lg-1">
-                        <div class="position-absolute left-20px top-0px d-none d-md-inline-block" data-bottom-top="transform: rotate(-10deg) translateY(50px)" data-top-bottom="transform:rotate(10deg) translateY(-50px)">
-                            <img src="{% static 'crafto/images/gravior/home/about-detail-01.jpg' %}" alt="">
+                            {% for vuelta in "123" %}
+                                {% for frase in marquee_messages %}
+                                <div class="swiper-slide">
+                                    <div class="fs-22 sm-fs-20 fw-500 alt-font text-uppercase text-dark-gray"><span class="w-10px h-10px border border-2 border-radius-100 border-color-base-color d-inline-block align-middle ms-45px me-45px md-ms-30px md-me-30px"></span>{{ frase }}</div>
+                                </div>
+                                {% endfor %}
+                            {% endfor %}
                         </div>
-                        <img src="{{ about.main_image.url }}" alt="{{ about.page_title }}">
-                        <div class="position-absolute right-minus-100px bottom-0px md-right-minus-30px d-none d-md-inline-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)">
-                            <img src="{% static 'crafto/images/gravior/home/about-detail-02.jpg' %}" alt="">
-                        </div>
-                    </div>
-                    <div class="col-lg-5 offset-lg-1 mb-50px mt-40px md-mt-0 order-1 order-lg-2 xs-mb-35px" data-anime='{ "el": "childs", "opacity": [0, 1], "translateY": [30, 0], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Sobre GRAVIOR</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ about.intro }}<span class="text-base-color">.</span></h2>
-                        <p class="w-85 mb-30px lg-w-100">{{ about.company_description }}</p>
-                        <a href="{% url 'empresa:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">Conoce más<span class="bg-white"></span></a>
-                        <a href="https://www.youtube.com/watch?v=cfXHhfNy7tU" class="btn btn-link hover-text-light btn-extra-large text-dark-gray popup-youtube pb-0"><i class="bi bi-play-circle lh-normal align-middle icon-extra-medium me-5px"></i>Cómo trabajamos</a>
                     </div>
                 </div>
             </div>
-            <div class="fs-275 lg-fs-180 md-fs-160 fw-700 alt-font text-uppercase ls-minus-5px text-gradient-light-gray-white position-absolute bottom-minus-40px right-0px d-none d-md-inline-block" data-bottom-top="transform: translate3d(50px, 0px, 0px);" data-top-bottom="transform: translate3d(150px, 0px, 0px);">AVICULTURA</div>
         </section>
-        <!-- end section -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 02/09 | FIN -->
+        <!-- FRANJA ANIMADA / MENSAJES CORPORATIVOS -->
+        <!-- FIN DEL BLOQUE: FRANJA ANIMADA / MENSAJES CORPORATIVOS -->
+        <!-- =========================================================== -->
+        {% if about %}
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 03/09 | COMIENZO -->
+        <!-- SOBRE GRAVIOR / PRESENTACIÓN -->
+        <!-- AboutPage: introducción, descripción e imagen principal administrables. -->
+        <!-- ESTÁTICO: etiqueta, botón y video de YouTube, imágenes decorativas y texto AVICULTURA. -->
+        <!-- =========================================================== -->
+
+<!-- ====================================================== -->
+<!-- GRAVIOR | INICIO | SECCIÓN 03/09 | INICIO             -->
+<!-- SOBRE GRAVIOR                                         -->
+<!-- Movimiento: Skrollr / Parallax al hacer scroll        -->
+<!-- ====================================================== -->
+
+<section id="gravior-inicio-03" class="position-relative overflow-hidden">
+    <div class="container position-relative z-index-1">
+        <div class="row">
+
+            <!-- COLUMNA IZQUIERDA: IMÁGENES -->
+            <div class="col-lg-6 position-relative order-2 order-lg-1">
+
+                <!-- MOVIMIENTO 01: ISOTIPO SUPERIOR -->
+                <div class="position-absolute left-20px top-0px d-none d-md-inline-block"
+                     data-bottom-top="transform: rotate(-10deg) translateY(50px)"
+                     data-top-bottom="transform: rotate(10deg) translateY(-50px)">
+
+                    <img src="{% static 'crafto/gravior/home/faviconv1.png' %}"
+                         alt="GRAVIOR"
+                         style="width: 60px; height: auto; object-fit: contain;">
+
+                </div>
+
+                <!-- IMAGEN PRINCIPAL ADMINISTRABLE -->
+                <img src="{% if about.main_image %}{{ about.main_image.url }}{% else %}{% static 'crafto/gravior/about/about-main.webp' %}{% endif %}"
+                     alt="{{ about.page_title }}">
+
+                <!-- MOVIMIENTO 02: IMAGEN INFERIOR -->
+                <div class="position-absolute right-minus-100px bottom-0px md-right-minus-30px d-none d-md-inline-block"
+                     data-bottom-top="transform: translateY(50px)"
+                     data-top-bottom="transform: translateY(-50px)">
+
+                    <img src="{% if home_sections and home_sections.about_detail_image %}{{ home_sections.about_detail_image.url }}{% else %}{% static 'crafto/gravior/home/pollo.webp' %}{% endif %}"
+                         alt="GRAVIOR - Genética avícola"  style="text-align:left!important; width: 200px; height: auto; object-fit: contain;">
+                </div>
+
+            </div>
+
+            <!-- COLUMNA DERECHA: CONTENIDO -->
+            <div class="col-lg-5 offset-lg-1 mb-50px mt-40px md-mt-0 order-1 order-lg-2 xs-mb-35px"
+                 data-anime='{ "el": "childs", "opacity": [0, 1], "translateY": [30, 0], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">
+                    Sobre GRAVIOR
+                </span>
+
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">
+                    {{ about.intro }}<span class="text-base-color">.</span>
+                </h2>
+
+                <p class="w-85 mb-30px lg-w-100">
+                    {{ about.company_description }}
+                </p>
+
+                <a href="{% url 'empresa:index' %}"
+                   class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">
+                    Conoce más
+                    <span class="bg-white"></span>
+                </a>
+
+                {% if about.corporate_video_url %}
+                <a href="{{ about.corporate_video_url }}"
+                   class="btn btn-link hover-text-light btn-extra-large text-dark-gray popup-youtube pb-0">
+                    <i class="bi bi-play-circle lh-normal align-middle icon-extra-medium me-5px"></i>
+                    Cómo trabajamos
+                </a>
+                {% else %}
+                <a href="{% url 'infraestructura:index' %}"
+                   class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0">
+                    <i class="bi bi-play-circle lh-normal align-middle icon-extra-medium me-5px"></i>
+                    Conoce nuestras instalaciones
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MOVIMIENTO 03: TEXTO GIGANTE DE FONDO -->
+    <div class="fs-275 lg-fs-180 md-fs-160 fw-700 alt-font text-uppercase ls-minus-5px text-gradient-light-gray-white position-absolute bottom-minus-40px right-0px d-none d-md-inline-block"
+         data-bottom-top="transform: translate3d(50px, 0px, 0px)"
+         data-top-bottom="transform: translate3d(150px, 0px, 0px)">
+        AVICULTURA
+    </div>
+
+</section>
+
+<!-- ====================================================== -->
+<!-- GRAVIOR | INICIO | SECCIÓN 03/09 | FIN                -->
+<!-- ====================================================== -->
+
+
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 03/09 | FIN -->
+        <!-- SOBRE GRAVIOR / PRESENTACIÓN -->
+        <!-- FIN DEL BLOQUE: SOBRE GRAVIOR / PRESENTACIÓN -->
+        <!-- =========================================================== -->
         {% endif %}
         {% if differentials or statistics %}
-        <!-- start section -->
-        <section class="position-relative pt-1">
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 04/09 | COMIENZO -->
+        <!-- POR QUÉ GRAVIOR / DIFERENCIALES E INDICADORES -->
+        <!-- Differential: tres diferenciales; Statistic: cifras administrables. -->
+        <!-- ESTÁTICO: encabezado, imagen respaldo-tecnico.png, frase e isotipo/sello. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-04" class="position-relative pt-1">
             <div class="container">
+                <!-- GRAVIOR | SECCIÓN 04-A | DIFERENCIALES (modelo Differential) -->
                 {% if differentials %}
                 <div class="row mb-7 xs-mb-40px">
                     <div class="col-xl-5 col-lg-6 d-flex flex-column align-items-start md-mb-20px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">¿Por qué GRAVIOR?</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-10px">Soluciones integrales para una producción más eficiente<span class="text-base-color">.</span></h2>
-                        <div class="fw-500 text-dark-gray w-100 mt-auto fs-19 ls-0px position-relative left-minus-20px d-flex align-items-center"><img src="https://placehold.co/156x113" alt=""><span>Respaldo técnico de <span class="fw-600 text-decoration-line-bottom">especialistas.</span></span></div>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ about.why_label|default:"¿Por qué GRAVIOR?" }}</span>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-10px">{{ home_sections.why_heading|default:"Soluciones integrales para una producción más eficiente" }}<span class="text-base-color">.</span></h2>
+                        <div class="fw-500 text-dark-gray w-100 mt-auto fs-19 ls-0px position-relative d-flex align-items-center gap-3">
+                            <img
+                                src="{% if home_sections and home_sections.why_support_image %}{{ home_sections.why_support_image.url }}{% else %}{% static 'crafto/gravior/home/respaldo-tecnico.png' %}{% endif %}"
+                                alt="Respaldo técnico GRAVIOR"
+                                width="120"
+                                height="87"
+                                style="width: 120px; height: 87px; object-fit: contain; flex-shrink: 0;"
+                            >
+                            <span style="flex: 1; min-width: 0; line-height: 1.5;">
+                                {{ home_sections.why_support_before|default:"Respaldo técnico de" }}
+                                <span class="fw-600 text-decoration-line-bottom">{{ home_sections.why_support_emphasis|default:"especialistas." }}</span>
+                            </span>
+                        </div>
                     </div>
                     <div class="col-lg-6 offset-xl-1 pe-50px md-pe-15px pricing-table-style-09" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                         {% for differential in differentials %}
@@ -451,24 +530,34 @@
                             </div>
                         </div>
                         {% endfor %}
-                    </div>                    
+                    </div>
                 </div>
 {% endif %}
+                <!-- GRAVIOR | SECCIÓN 04-B | INDICADORES (modelo Statistic) -->
                 {% if statistics %}{% include "includes/statistics.html" %}{% endif %}
             </div>
             <div class="position-absolute left-minus-50px bottom-minus-100px z-index-1 flex-column align-items-center justify-content-center w-220px h-220px lg-w-150px lg-h-150px md-w-130px md-h-130px border-radius-100 lg-bottom-minus-70px lg-left-minus-30px md-left-minus-20px md-bottom-minus-55px d-none d-lg-flex">
-                <img src="https://placehold.co/89x69" class="position-absolute top-50 translate-middle-y lg-w-45" alt="">
-                <img src="{% static 'crafto/images/demo-gym-and-fitness-home-04.png' %}" class="" alt="" data-bottom-top="transform: rotate(-30deg)" data-top-bottom="transform:rotate(10deg)">
-            </div>            
+                <img src="{% static 'crafto/gravior/home/faviconv1.png' %}" class="position-absolute top-50 translate-middle-y lg-w-45" alt="">
+                <img src="{% static 'crafto/gravior/home/sello.png' %}" class="" alt="" data-bottom-top="transform: rotate(-30deg)" data-top-bottom="transform:rotate(10deg)">
+            </div>
         </section>
-        <!-- end section -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 04/09 | FIN -->
+        <!-- POR QUÉ GRAVIOR / DIFERENCIALES E INDICADORES -->
+        <!-- FIN DEL BLOQUE: POR QUÉ GRAVIOR / DIFERENCIALES E INDICADORES -->
+        <!-- =========================================================== -->
         {% endif %}
         {% if solution_tabs %}
-        <!-- start section -->
-        <section class="bg-cultured position-relative overflow-hidden p-0">
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 05/09 | COMIENZO -->
+        <!-- SOLUCIONES / PESTAÑAS -->
+        <!-- Variable de vista solution_tabs: etiqueta, titular, texto, imagen, enlace. -->
+        <!-- Confirmar en apps/inicio/views.py el origen de estos contenidos. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-05" class="bg-cultured position-relative overflow-hidden p-0">
             <div class="container">
                 <div class="row">
-                    <div class="col-12 tab-style-08"> 
+                    <div class="col-12 tab-style-08">
                         <div class="tab-content">
                             {% for tab in solution_tabs %}
                             <!-- start tab content -->
@@ -512,20 +601,30 @@
                 </div>
             </div>
         </section>
-        <!-- end section -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 05/09 | FIN -->
+        <!-- SOLUCIONES / PESTAÑAS -->
+        <!-- FIN DEL BLOQUE: SOLUCIONES / PESTAÑAS -->
+        <!-- =========================================================== -->
         {% endif %}
-        <!-- start section -->
-        <section class="position-relative overflow-hidden">
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 06/09 | COMIENZO -->
+        <!-- CONOCIMIENTO APLICADO / ACOMPAÑAMIENTO EN CAMPO -->
+        <!-- Variable knowledge_areas: acordeón de temas. -->
+        <!-- ESTÁTICO: título, fotografía, ícono, enlace de YouTube y texto PRODUCCIÓN. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-06" class="position-relative overflow-hidden">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-6 md-mb-50px xs-mb-60px" data-anime='{ "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration": 1500, "delay": 100, "staggervalue": 200, "easing": "easeOutQuad" }'>
                         <figure class="position-relative w-80 ms-auto">
-                            <img src="{% static 'crafto/images/gravior/home/field-main.jpg' %}" class="border-radius-4px w-100" alt="">
+                            <img src="{% if home_sections and home_sections.knowledge_main_image %}{{ home_sections.knowledge_main_image.url }}{% else %}{% static 'crafto/images/gravior/home/field-main.jpg' %}{% endif %}" class="border-radius-4px w-100" alt="">
                             <figcaption class="position-absolute border-radius-6px overflow-hidden box-shadow-small bottom-70px left-minus-120px w-180px xs-left-minus-80px xs-w-155px xs-bottom-minus-30px text-center animation-float">
                                 <div class="bg-white p-15px xs-p-10px">
                                     <div class="position-relative mb-20px">
-                                        <img src="{% static 'crafto/images/gravior/home/field-video.jpg' %}" class="border-radius-4px" alt="">
-                                        <a href="https://www.youtube.com/watch?v=cfXHhfNy7tU" class="absolute-middle-center d-inline-block text-center bg-white rounded-circle video-icon-box video-icon-medium popup-youtube">
+                                        <img src="{% if home_sections and home_sections.knowledge_video_image %}{{ home_sections.knowledge_video_image.url }}{% else %}{% static 'crafto/images/gravior/home/field-video.jpg' %}{% endif %}" class="border-radius-4px" alt="">
+                                        {% if home_sections and home_sections.knowledge_video_url %}
+                                        <a href="{{ home_sections.knowledge_video_url }}" class="absolute-middle-center d-inline-block text-center bg-white rounded-circle video-icon-box video-icon-medium popup-youtube">
                                             <span>
                                                 <span class="video-icon bg-white">
                                                     <i class="fa-solid fa-play text-dark-gray"></i>
@@ -535,22 +634,23 @@
                                                 </span>
                                             </span>
                                         </a>
+                                        {% endif %}
                                     </div>
                                     <div class="d-flex align-items-center text-start">
-                                        <div class="fs-19 lh-20 fw-500 alt-font text-dark-gray">Acompañamiento en campo</div>
-                                        <div class="col-auto"><img src="{% static 'crafto/images/gravior/home/field-icon.jpg' %}" alt=""></div>
+                                        <div class="fs-19 lh-20 fw-500 alt-font text-dark-gray">{{ home_sections.knowledge_card_title|default:"Acompañamiento en campo" }}</div>
+                                        <div class="col-auto"><img src="{% if home_sections and home_sections.knowledge_icon_image %}{{ home_sections.knowledge_icon_image.url }}{% else %}{% static 'crafto/images/gravior/home/field-icon.jpg' %}{% endif %}" alt=""></div>
                                     </div>
                                 </div>
                                 <div class="bg-dark-gray pt-5px pb-5px">
                                     <i class="feather icon-feather-map-pin align-middle icon-small text-base-color d-inline-block align-middle"></i>
-                                    <span class="fs-16 alt-font text-white d-inline-block align-middle">Soporte técnico</span>
+                                    <span class="fs-16 alt-font text-white d-inline-block align-middle">{{ home_sections.knowledge_card_label|default:"Soporte técnico" }}</span>
                                 </div>
                             </figcaption>
                         </figure>
                     </div>
                     <div class="col-xl-5 col-lg-6 offset-xl-1 text-center text-md-start" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Conocimiento aplicado</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray">Respuestas para una producción avícola mejor gestionada<span class="text-base-color">.</span></h2>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ home_sections.knowledge_label|default:"Conocimiento aplicado" }}</span>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray">{{ home_sections.knowledge_heading|default:"Respuestas para una producción avícola mejor gestionada" }}<span class="text-base-color">.</span></h2>
                         <div class="accordion accordion-style-06 text-start" id="accordion-style-07">
                             {% for area in knowledge_areas %}
                             <!-- start accordion item -->
@@ -569,16 +669,25 @@
                             </div>
                             <!-- end accordion item -->
                             {% endfor %}
-                        </div>                        
+                        </div>
                     </div>
                 </div>
                 <div class="fs-275 fw-700 alt-font text-uppercase ls-minus-5px text-gradient-light-gray-white position-absolute bottom-minus-20px left-minus-30px z-index-minus-1 lg-fs-180 lg-left-minus-0px d-none d-lg-inline-block" data-bottom-top="transform: translate3d(50px, 0px, 0px);" data-top-bottom="transform: translate3d(150px, 0px, 0px);">PRODUCCIÓN</div>
-            </div>  
+            </div>
         </section>
-        <!-- end section -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 06/09 | FIN -->
+        <!-- CONOCIMIENTO APLICADO / ACOMPAÑAMIENTO EN CAMPO -->
+        <!-- FIN DEL BLOQUE: CONOCIMIENTO APLICADO / ACOMPAÑAMIENTO EN CAMPO -->
+        <!-- =========================================================== -->
         {% if process_steps %}
-        <!-- start section -->
-        <section class="pt-0">
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 07/09 | COMIENZO -->
+        <!-- PROCESO DE TRABAJO / CONTACTAR ASESOR -->
+        <!-- ProcessStep: etapas; CallToAction home_process: título y botón. -->
+        <!-- Comprueba orden, descripción y enlaces en Django Admin. -->
+        <!-- =========================================================== -->
+        <section id="gravior-inicio-07" class="pt-0">
             <div class="container">
                 <div class="row" data-anime='{ "el": "childs", "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                     <!-- start process step item -->
@@ -590,7 +699,7 @@
                         </div>
                         {% endif %}{% endwith %}
                     </div>
-                    <!-- end process step item --> 
+                    <!-- end process step item -->
                     {% for step in process_steps %}
                     <!-- start process step item -->
                     <div class="col-xl-3 col-md-4 col-sm-6 process-step-style-10 last-paragraph-no-margin ps-5 pt-40px{% if forloop.first %} pt-40px{% endif %} md-pt-30px position-relative{% if not forloop.last %} sm-mb-30px{% endif %}">
@@ -600,203 +709,142 @@
                         <span class="alt-font fs-24 fw-500 text-dark-gray position-relative">{{ step.title }}</span>
                         <p>{{ step.description }}</p>
                     </div>
-                    <!-- end process step item --> 
+                    <!-- end process step item -->
                     {% endfor %}
                 </div>
-            </div>  
+            </div>
         </section>
-        <!-- end section -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 07/09 | FIN -->
+        <!-- PROCESO DE TRABAJO / CONTACTAR ASESOR -->
+        <!-- FIN DEL BLOQUE: PROCESO DE TRABAJO / CONTACTAR ASESOR -->
+        <!-- =========================================================== -->
         {% endif %}
-        <!-- start section -->
-        <section class="bg-gradient-very-light-gray z-index-0 position-relative overflow-hidden pb-0 md-pb-5">
-            <img src="{% static 'crafto/images/demo-gym-and-fitness-home-17.png' %}" class="h-190px z-index-minus-1 position-absolute left-0px top-0px lg-h-120px d-none d-md-inline-block" data-bottom-top="transform: translate3d(80px, 0px, 0px);" data-top-bottom="transform: translate3d(-150px, 0px, 0px);" alt="" >
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 08/09 | COMIENZO -->
+        <!-- EQUIPO TÉCNICO / FRANJA DE TEXTOS GRANDES -->
+        <!-- DINÁMICO: integrantes destacados desde TeamMember y textos desde HomePageContent. -->
+        <!-- Las fichas se ocultan si no existen perfiles activos y destacados. -->
+        <!-- =========================================================== -->
+                <section id="gravior-inicio-08" class="bg-gradient-very-light-gray z-index-0 position-relative overflow-hidden pb-0 md-pb-5">
+            {% if featured_team %}
+            <!-- 08-A · Solo miembros activos y destacados. Sin perfiles demostrativos. -->
+            {% if home_sections and home_sections.team_decoration_image %}
+            <img src="{{ home_sections.team_decoration_image.url }}" class="h-190px z-index-minus-1 position-absolute left-0px top-0px lg-h-120px d-none d-md-inline-block" data-bottom-top="transform: translate3d(80px, 0px, 0px);" data-top-bottom="transform: translate3d(-150px, 0px, 0px);" alt="">
+            {% endif %}
             <div class="container">
-                {% if featured_team %}
                 <div class="row align-items-center mb-4">
                     <div class="col-lg-7 md-mb-35px">
                         <div class="tab-content bg-white box-shadow-extra-large">
                             {% for member in featured_team %}
-                            <!-- start tab content -->
-                            <div class="tab-pane{% if forloop.first %} active{% endif %} fade in{% if forloop.first %} show{% endif %}" id="tab_nine{{ forloop.counter }}">
+                            <div class="tab-pane fade{% if forloop.first %} active show{% endif %}" id="tab_nine{{ forloop.counter }}">
                                 <div class="row g-0 row-cols-1 row-cols-md-2">
                                     <div class="col p-55px xl-p-40px lg-p-30px">
                                         <h4 class="alt-font fw-600 text-dark-gray mb-0">{{ member.name }}</h4>
                                         <span class="fs-18 fw-500 text-base-color">{{ member.position }}</span>
                                         <div class="divider-style-03 divider-style-03-01 border-color-extra-medium-gray mt-15px mb-15px"></div>
                                         <p>{{ member.short_bio }}</p>
-                                        <div class="d-flex align-items-center mb-30px">
+                                        {% if member.specialty %}<div class="d-flex align-items-center mb-30px">
                                             <div class="col-auto text-center"><h3 class="fw-700 ls-minus-3px text-dark-gray mb-0 xs-ls-minus-2px">{{ forloop.counter|stringformat:"02d" }}</h3></div>
-                                            <div class="col border-start border-color-extra-medium-gray ms-20px ps-20px">
-                                                <span class="fs-15 lh-22 fw-600 d-block text-dark-gray">{% firstof member.specialty site_config.company_name %}</span>
-                                            </div>
-                                        </div>
-                                        {% include "includes/member_social.html" %}
+                                            <div class="col border-start border-color-extra-medium-gray ms-20px ps-20px"><span class="fs-15 lh-22 fw-600 d-block text-dark-gray">{{ member.specialty }}</span></div>
+                                        </div>{% endif %}
+                                        {% if member.linkedin_url %}<div class="elements-social social-icon-style-09"><ul class="medium-icon dark"><li><a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de {{ member.name }}"><i class="fa-brands fa-linkedin-in"></i></a></li></ul></div>{% endif %}
                                     </div>
-                                    <div class="col position-relative cover-background sm-h-300px" style="background-image:url('{{ member.photo.url }}');">
+                                    <div class="col position-relative cover-background sm-h-300px"{% if member.photo %} style="background-image:url('{{ member.photo.url }}');"{% endif %}>
                                         <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px">{{ forloop.counter|stringformat:"02d" }}.</span>
                                     </div>
                                 </div>
                             </div>
-                            <!-- end tab content -->
                             {% endfor %}
-                        </div>                        
+                        </div>
                     </div>
                     <div class="col-xl-4 offset-xl-1 col-lg-5 team-style-09" data-anime='{ "el": "childs", "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Equipo técnico</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">Especialistas que acompañan cada etapa<span class="text-base-color">.</span></h2>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{% if home_sections %}{{ home_sections.team_label }}{% else %}Equipo técnico{% endif %}</span>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{% if home_sections %}{{ home_sections.team_heading }}{% else %}Especialistas que acompañan cada etapa{% endif %}<span class="text-base-color">.</span></h2>
                         <ul class="nav nav-tabs alt-font flex-column border-0 justify-content-center" data-anime='{ "el": "childs", "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                             {% for member in featured_team %}
-                            <li class="nav-item">
-                                <a data-bs-toggle="tab" href="#tab_nine{{ forloop.counter }}" class="nav-link{% if forloop.first %} active{% endif %}">
-                                    <span class="number fs-22 me-5px">{{ forloop.counter|stringformat:"02d" }}.</span><span class="name fs-22 text-dark-gray">{{ member.name }}</span><span class="text-medium-gray ms-auto">{% firstof member.specialty member.position %}</span>
-                                </a>
-                            </li>
+                            <li class="nav-item"><a data-bs-toggle="tab" href="#tab_nine{{ forloop.counter }}" class="nav-link{% if forloop.first %} active{% endif %}"><span class="number fs-22 me-5px">{{ forloop.counter|stringformat:"02d" }}.</span><span class="name fs-22 text-dark-gray">{{ member.name }}</span><span class="text-medium-gray ms-auto">{{ member.specialty|default:member.position }}</span></a></li>
                             {% endfor %}
-                        </ul>                        
+                        </ul>
                     </div>
                 </div>
-                {% endif %}
             </div>
+            {% endif %}
+            <!-- 08-B · Marquee institucional independiente del listado del equipo -->
             <div class="container-fluid">
                 <div class="row position-relative">
                     <div class="col swiper swiper-width-auto text-center" data-slider-options='{ "slidesPerView": "auto", "spaceBetween":80, "centeredSlides": true, "speed": 20000, "loop": true, "pagination": { "el": ".slider-four-slide-pagination-2", "clickable": false }, "allowTouchMove": false, "autoplay": { "delay":1, "disableOnInteraction": false }, "navigation": { "nextEl": ".slider-four-slide-next-2", "prevEl": ".slider-four-slide-prev-2" }, "keyboard": { "enabled": true, "onlyInViewport": true }, "effect": "slide" }'>
                         <div class="swiper-wrapper marquee-slide">
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Genética que impulsa el futuro avícola.</div>
-                            </div>
-                            <!-- end slider item -->
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Calidad y bioseguridad para producir con confianza.</div>
-                            </div>
-                            <!-- end slider item -->
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Conocimiento técnico al servicio del productor.</div>
-                            </div>
-                            <!-- end slider item -->
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Genética que impulsa el futuro avícola.</div>
-                            </div>
-                            <!-- end slider item -->
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Calidad y bioseguridad para producir con confianza.</div>
-                            </div>
-                            <!-- end slider item -->
-                            <!-- start slider item -->
-                            <div class="swiper-slide">
-                                <div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">Conocimiento técnico al servicio del productor.</div>
-                            </div>
-                            <!-- end slider item --> 
-                        </div> 
-                    </div>  
+                            {% for repeat in '12' %}{% for message in team_marquee_messages %}
+                            {% if message %}<div class="swiper-slide"><div class="fs-150 lh-160 fw-700 alt-font ls-minus-2px text-outline text-outline-color-extra-medium-gray">{{ message }}</div></div>{% endif %}
+                            {% endfor %}{% endfor %}
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-        <!-- end section -->
-        <!-- start section --> 
-        <section class="pt-0 pb-5 md-pb-8 overlap-height overflow-hidden"> 
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 08/09 | FIN -->
+        <!-- EQUIPO TÉCNICO / FRANJA DE TEXTOS GRANDES -->
+        <!-- FIN DEL BLOQUE: EQUIPO TÉCNICO / FRANJA DE TEXTOS GRANDES -->
+        <!-- =========================================================== -->
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 09/09 | COMIENZO -->
+        <!-- EXPERIENCIAS Y CONFIANZA / TESTIMONIOS -->
+        <!-- DINÁMICO: HomeTestimonial, condicionado por autorización y activación. -->
+        <!-- Por defecto no se muestra IN-09 hasta cargar testimonios auténticos. -->
+        <!-- =========================================================== -->
+                {% if home_testimonials %}
+        <!-- IN-09 · Solo secciones aprobadas: sin logos de reseñas ni comentarios ficticios -->
+        <section id="gravior-inicio-09" class="pt-0 pb-5 md-pb-8 overlap-height overflow-hidden">
             <div class="container overlap-gap-section">
                 <div class="row align-items-center justify-content-center" data-anime='{ "el": "childs", "translateX": [0, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                     <div class="col-xl-5 col-lg-7 col-md-10 position-relative pe-xl-0 text-center text-xl-start lg-mb-10px">
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Experiencias y confianza</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-10px w-80 lg-w-100">Relaciones construidas con el sector avícola<span class="text-base-color">.</span></h2>
-                        <div class="d-block mb-25px"> 
-                            Referencias comerciales por incorporar <a href="https://www.reviews.io/" target="_blank"><img src="{% static 'crafto/images/reviewsio.svg' %}" class="h-20px align-middle ms-5px" alt=""></a>
-                        </div>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{% if home_sections %}{{ home_sections.testimonials_label }}{% else %}Experiencias y confianza{% endif %}</span>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-10px w-80 lg-w-100">{% if home_sections %}{{ home_sections.testimonials_heading }}{% else %}Relaciones construidas con el sector avícola{% endif %}<span class="text-base-color">.</span></h2>
                         <div class="d-flex justify-content-center justify-content-xl-start">
-                            <!-- start slider navigation -->
-                            <div class="slider-one-slide-prev-1 text-dark-gray swiper-button-prev slider-navigation-style-04 border border-1 border-color-extra-medium-gray" tabindex="0" role="button" aria-label="Previous slide"><i class="bi bi-arrow-left-short icon-very-medium"></i></div>
-                            <div class="slider-one-slide-next-1 text-dark-gray swiper-button-next slider-navigation-style-04 border border-1 border-color-extra-medium-gray" tabindex="0" role="button" aria-label="Next slide"><i class="bi bi-arrow-right-short icon-very-medium"></i></div>
-                            <!-- end slider navigation -->
+                            <div class="slider-one-slide-prev-1 text-dark-gray swiper-button-prev slider-navigation-style-04 border border-1 border-color-extra-medium-gray" role="button" tabindex="0" aria-label="Testimonio anterior"><i class="bi bi-arrow-left-short icon-very-medium"></i></div>
+                            <div class="slider-one-slide-next-1 text-dark-gray swiper-button-next slider-navigation-style-04 border border-1 border-color-extra-medium-gray" role="button" tabindex="0" aria-label="Testimonio siguiente"><i class="bi bi-arrow-right-short icon-very-medium"></i></div>
                         </div>
                     </div>
                     <div class="col-xl-7 col-lg-10 overflow-hidden">
                         <div class="outside-box-right-15 xl-outside-box-right-20 sm-outside-box-right-0">
                             <div class="swiper slider-one-slide slider-shadow-right sm-slider-shadow-none magic-cursor overflow-visible ps-25px sm-p-0" data-slider-options='{ "slidesPerView": 1, "spaceBetween": 35, "loop": true, "pagination": { "el": ".slider-one-slide-pagination", "clickable": true, "dynamicBullets": false }, "navigation": { "nextEl": ".slider-one-slide-next-1", "prevEl": ".slider-one-slide-prev-1" }, "autoplay": { "delay": 6000, "disableOnInteraction": false }, "keyboard": { "enabled": true, "onlyInViewport": true }, "breakpoints": { "992": { "slidesPerView": 2 }, "768": { "slidesPerView": 2 }, "320": { "slidesPerView": 1 } }, "effect": "slide" }'>
-                                <div class="swiper-wrapper pt-30px pb-30px"> 
-                                    <!-- start review item -->
+                                <div class="swiper-wrapper pt-30px pb-30px">
+                                    {% for review in home_testimonials %}
                                     <div class="swiper-slide review-style-06">
                                         <div class="d-flex justify-content-center h-100 flex-column bg-white box-shadow-medium p-45px md-p-35px border-radius-6px last-paragraph-no-margin">
                                             <div class="mb-20px d-flex align-items-center">
-                                                <img class="rounded-circle w-90px h-90px me-20px" src="https://placehold.co/200x200" alt="">
+                                                {% if review.photo %}<img class="rounded-circle w-90px h-90px me-20px" src="{{ review.photo.url }}" alt="{{ review.person_name }}" loading="lazy" style="object-fit:cover">{% endif %}
                                                 <div class="d-inline-block align-middle last-paragraph-no-margin">
-                                                    <div class="fs-22 alt-font fw-500 text-dark-gray">Cliente GRAVIOR</div>
-                                                    <p class="lh-22 d-block">Testimonio pendiente</p>
+                                                    <div class="fs-22 alt-font fw-500 text-dark-gray">{{ review.person_name }}</div>
+                                                    {% if review.role or review.company %}<p class="lh-22 d-block">{{ review.role }}{% if review.role and review.company %} · {% endif %}{{ review.company }}</p>{% endif %}
                                                 </div>
-                                                <div class="border-radius-30px bg-yellow ps-15px pe-15px fs-14 fw-700 text-dark-gray d-inline-block align-middle ms-auto md-position-absolute md-right-15px md-top-15px"><i class="fa-solid fa-star me-5px"></i>—</div>
                                             </div>
-                                            <p>Testimonio pendiente de validación e incorporación con información autorizada por GRAVIOR.</p>
+                                            <p>{{ review.quote }}</p>
                                         </div>
                                     </div>
-                                    <!-- end review item -->
-                                    <!-- start review item -->
-                                    <div class="swiper-slide review-style-06">
-                                        <div class="d-flex justify-content-center h-100 flex-column bg-white box-shadow-medium p-45px md-p-35px border-radius-6px last-paragraph-no-margin">
-                                            <div class="mb-20px d-flex align-items-center">
-                                                <img class="rounded-circle w-90px h-90px me-20px" src="https://placehold.co/200x200" alt="">
-                                                <div class="d-inline-block align-middle last-paragraph-no-margin">
-                                                    <div class="fs-22 alt-font fw-500 text-dark-gray">Cliente GRAVIOR</div>
-                                                    <p class="lh-22 d-block">Testimonio pendiente</p>
-                                                </div>
-                                                <div class="border-radius-30px bg-yellow ps-15px pe-15px fs-14 fw-700 text-dark-gray d-inline-block align-middle ms-auto md-position-absolute md-right-15px md-top-15px"><i class="fa-solid fa-star me-5px"></i>—</div>
-                                            </div>
-                                            <p>Testimonio pendiente de validación e incorporación con información autorizada por GRAVIOR.</p>
-                                        </div>
-                                    </div> 
-                                    <!-- end review item -->
-                                    <!-- start review item -->
-                                    <div class="swiper-slide review-style-06">
-                                        <div class="d-flex justify-content-center h-100 flex-column bg-white box-shadow-medium p-45px md-p-35px border-radius-6px last-paragraph-no-margin">
-                                            <div class="mb-20px d-flex align-items-center">
-                                                <img class="rounded-circle w-90px h-90px me-20px" src="https://placehold.co/200x200" alt="">
-                                                <div class="d-inline-block align-middle last-paragraph-no-margin">
-                                                    <div class="fs-22 alt-font fw-500 text-dark-gray">Cliente GRAVIOR</div>
-                                                    <p class="lh-22 d-block">Testimonio pendiente</p>
-                                                </div>
-                                                <div class="border-radius-30px bg-yellow ps-15px pe-15px fs-14 fw-700 text-dark-gray d-inline-block align-middle ms-auto md-position-absolute md-right-15px md-top-15px"><i class="fa-solid fa-star me-5px"></i>—</div>
-                                            </div>
-                                            <p>Testimonio pendiente de validación e incorporación con información autorizada por GRAVIOR.</p>
-                                        </div>
-                                    </div>
-                                    <!-- end review item -->
-                                    <!-- start review item -->
-                                    <div class="swiper-slide review-style-06">
-                                        <div class="d-flex justify-content-center h-100 flex-column bg-white box-shadow-medium p-45px md-p-35px border-radius-6px last-paragraph-no-margin">
-                                            <div class="mb-20px d-flex align-items-center">
-                                                <img class="rounded-circle w-90px h-90px me-20px" src="https://placehold.co/210x210" alt="">
-                                                <div class="d-inline-block align-middle last-paragraph-no-margin">
-                                                    <div class="fs-22 alt-font fw-500 text-dark-gray">Cliente GRAVIOR</div>
-                                                    <p class="lh-22 d-block">Testimonio pendiente</p>
-                                                </div>
-                                                <div class="border-radius-30px bg-yellow ps-15px pe-15px fs-14 fw-700 text-dark-gray d-inline-block align-middle ms-auto md-position-absolute md-right-15px md-top-15px"><i class="fa-solid fa-star me-5px"></i>—</div>
-                                            </div>
-                                            <p>Testimonio pendiente de validación e incorporación con información autorizada por GRAVIOR.</p>
-                                        </div>
-                                    </div> 
-                                    <!-- end review item --> 
-                                </div>  
-                            </div> 
+                                    {% endfor %}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="row mt-3">
-                    <div class="col-12 text-center">
-                        <div class="text-center bg-base-color text-white fs-16 lh-36 border-radius-30px d-inline-block ps-20px pe-20px align-middle me-10px sm-me-0 sm-mb-10px">
-                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                        </div>
-                        <div class="fs-30 fw-500 alt-font text-dark-gray d-inline-block align-middle ls-0px">Confianza, acompañamiento y soluciones para el sector avícola <span class="fw-700 text-decoration-line-bottom text-dark-gray">con información real por incorporar.</span></div>
-                    </div>
-                </div>
+                {% if home_sections and home_sections.testimonials_summary %}
+                <div class="row mt-3"><div class="col-12 text-center"><div class="fs-30 fw-500 alt-font text-dark-gray d-inline-block align-middle ls-0px">{{ home_sections.testimonials_summary }}</div></div></div>
+                {% endif %}
             </div>
         </section>
-        <!-- end section -->
-        <!-- start footer -->
+        {% endif %}
+                <!-- =========================================================== -->
+        <!-- GRAVIOR | INICIO | SECCIÓN 09/09 | FIN -->
+        <!-- EXPERIENCIAS Y CONFIANZA / TESTIMONIOS -->
+        <!-- FIN DEL BLOQUE: EXPERIENCIAS Y CONFIANZA / TESTIMONIOS -->
+        <!-- =========================================================== -->
+        <!-- GRAVIOR | FIN DEL CONTENIDO DE INICIO: FOOTER se incluye en base.html -->
 {% endblock %}
 
+{# GRAVIOR | SCRIPT DE SLIDER PARA SECCIÓN 01: no es sección visual. #}
 {% block extra_js %}
 {% if hero_slides %}
 <script type="text/javascript">
@@ -872,12 +920,7 @@
                     lazyType: "smart",
                     spinner: "spinner0",
                     parallax: {
-                        type: "mouse+scroll",
-                        origo: "enterpoint",
-                        speed: 400,
-                        speedbg: 1500,
-                        speedls: 1000,
-                        levels: [5, 10, 15, 20, 25, 30, 35, 40, 60, 46, -10, -15, -20, -25, -30, 55],
+                          type: "off",
                     }
                     ,
                     shadow: 0,

@@ -1,3 +1,4 @@
+from .public_context import public_news_context
 from django.views.generic import DetailView, ListView
 
 from .models import Post, PostCategory
@@ -25,6 +26,7 @@ class PostListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update(post_categories=self.categories, selected_category=self.selected_category)
+        context.update(public_news_context())
         return context
 
 

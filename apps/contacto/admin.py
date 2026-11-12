@@ -62,3 +62,5 @@ class ContactMessageAdmin(admin.ModelAdmin):
     @admin.action(description='Quitar de archivados')
     def mark_unarchived(self, request, queryset):
         self._mark(request, queryset, 'no archivados', is_archived=False)
+
+from . import admin_page  # GRAVIOR_CONTACTO_ADMIN_V1

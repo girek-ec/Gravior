@@ -40,3 +40,5 @@ class PostAdmin(admin.ModelAdmin):
     @admin.display(description='vista previa')
     def thumbnail_preview(self, obj):
         return image_preview(obj.thumbnail, height=50)
+
+from . import admin_page  # GRAVIOR_ACTUALIDAD_ADMIN_WEBP_V1

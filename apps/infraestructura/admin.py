@@ -63,3 +63,6 @@ class FacilityGalleryAdmin(admin.ModelAdmin):
     @admin.display(description='fotografía')
     def preview(self, obj):
         return image_preview(obj.image, height=50)
+
+# GRAVIOR: editores por seccion; conserva los ModelAdmin existentes.
+from . import admin_editorial

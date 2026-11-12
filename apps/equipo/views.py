@@ -1,3 +1,4 @@
+from .public_context import public_team_context
 from django.views.generic import TemplateView
 
 from .models import TeamMember
@@ -16,4 +17,5 @@ class TeamView(TemplateView):
             lead_member=members[0] if members else None,
             other_members=members[1:],
         )
+        context.update(public_team_context())
         return context

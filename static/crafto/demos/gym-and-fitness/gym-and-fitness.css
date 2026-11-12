@@ -5,17 +5,17 @@
 @import url("https://use.typekit.net/rrw2seg.css");
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap');
 /* variable */
-:root {     
-    --base-color: #91D800;  
-    --dark-gray: #232323;
+:root {
+    --base-color: #882920;
+    --dark-gray: #3E4344;
     --light-medium-gray: #cbcbcb;
     --alt-font: korolev-condensed, sans-serif;
     --primary-font: 'Urbanist', sans-serif;
-} 
+}
 /* reset */
 body {
     font-size: 17px;
-    line-height: 28px; 
+    line-height: 28px;
     letter-spacing: .4px;
 }
 /* custom cursor */
@@ -53,7 +53,7 @@ header.sticky .disable-fixed .navbar-brand {
 }
 .menu-item-list .nav-link {
     padding: 5px 20px 5px 0;
-    font-size: 38px;
+    font-size: 27px;
     width: auto
 }
 .hamburger-nav .menu-item-list {
@@ -87,8 +87,15 @@ header.sticky .disable-fixed .navbar-brand {
     padding: 0 0 2px;
 }
 .btn.btn-base-color,
-.btn.btn-box-shadow.btn-base-color:hover {
-    color: var(--dark-gray);
+.btn.btn-base-color.text-dark-gray,
+.btn.btn-base-color.text-dark-gray:hover,
+.btn.btn-box-shadow.btn-base-color,
+.btn.btn-box-shadow.btn-base-color:hover,
+.tp-caption.btn-base-color,
+.tp-caption.btn-base-color.text-dark-gray,
+.rev-btn.btn-base-color,
+.rev-btn.btn-base-color.text-dark-gray {
+    color: var(--white) !important;
 }
 h1, .h1 {
     font-size: 4rem;
@@ -108,20 +115,20 @@ h6 {
 }
 /* background color */
 .bg-nero-grey {
-    background-color: #1c1c1c;
+    background-color: #000000;
 }
 .bg-cultured {
-    background-color: #f4f9f6;
+    background-color: #F7F2F1;
 }
 .bg-base-color-transparent {
-    background-color: rgba(145, 216, 0, 0.95);
+    background-color: rgba(136, 41, 32, 0.95);
 }
 .bg-base-color-transparent-light {
-    background-color: rgba(145, 216, 0, 0.6);
+    background-color: rgba(136, 41, 32, 0.6);
 }
 /* border color */
 .border-color-base-color-transparent {
-    border-color: rgba(116, 214, 11, 0.3) !important;
+    border-color: rgba(136, 41, 32, 0.3) !important;
 }
 .event-style-03 .nav-tabs .nav-link {
     padding-top: 21px;
@@ -184,8 +191,8 @@ h6 {
     color: var(--base-color);
 }
 /* text stroke color */
-.text-outline-color-white { 
-    -webkit-text-stroke-color: var(--white); 
+.text-outline-color-white {
+    -webkit-text-stroke-color: var(--white);
 }
 /* right */
 .right-minus-380px {
@@ -269,7 +276,7 @@ footer .nav-link {
         padding: 18px 20px;
     }
     .menu-item-list .nav-link {
-        font-size: 30px;
+        font-size: 25px;
     }
     .page-title-big-typography .small-screen {
         height: 300px !important;
@@ -296,7 +303,7 @@ footer .nav-link {
         padding: 25px 0;
     }
     .menu-item-list .nav-link {
-        font-size: 28px;
+        font-size: 23px;
         padding-top: 3px;
         padding-bottom: 3px;
     }
@@ -324,4 +331,76 @@ footer .nav-link {
     .header-push-button {
         padding-left: 0;
     }
+}
+
+/* ===================================
+   GRAVIOR | Encabezado persistente solo en escritorio
+   Conserva disable-fixed en tablets y móviles (<= 991px).
+   ====================================== */
+@media (min-width: 992px) {
+    header .navbar.gravior-desktop-fixed {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1020;
+    }
+
+    /* Evita ocultar la barra al desplazarse. */
+    header.sticky .navbar.gravior-desktop-fixed {
+        -webkit-transform: translateY(0);
+        transform: translateY(0);
+    }
+
+    /* Fondo legible una vez que Crafto activa el estado sticky. */
+    header.sticky .navbar.gravior-desktop-fixed.bg-transparent {
+        background-color: rgba(255, 255, 255, 0.97) !important;
+        -webkit-box-shadow: 0 5px 24px rgba(0, 0, 0, 0.09);
+        box-shadow: 0 5px 24px rgba(0, 0, 0, 0.09);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+
+
+
+/* ===================================
+   GRAVIOR | Menú desplegable superior
+   Escritorio y laptops
+   ====================================== */
+@media (min-width: 992px) {
+
+    /* Alinear el contenido desde arriba */
+    header .push-menu.hamburger-nav > .d-flex {
+        justify-content: flex-start !important;
+        padding-top: 35px !important;
+        padding-bottom: 25px !important;
+    }
+
+    /* Reducir espacio superior de los enlaces */
+    header .push-menu.hamburger-nav .menu-list-wrapper {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding-top: 15px !important;
+        padding-bottom: 15px !important;
+    }
+
+    /* Evitar centrado automático del contenido */
+    header .push-menu.hamburger-nav
+    .menu-list-wrapper .mCustomScrollBox
+    .mCSB_container.mCS_no_scrollbar_y {
+        align-self: flex-start !important;
+    }
+}
+
+
+
+/* ===================================
+   GRAVIOR | Corregir texto borroso
+   Revolution Slider
+   ====================================== */
+
+#gym-and-fitness-slider .tp-parallax-wrap {
+    -webkit-transform-style: flat !important;
+    transform-style: flat !important;
 }

@@ -1,7 +1,11 @@
-from django.db import models
+from django.db import models, transaction
+from django.db.models import Q
+from django.db.models.signals import post_delete
+from django.dispatch import receiver
 
 from apps.core.models import SlugFromNameMixin, TimeStampedModel
-from apps.core.validators import image_validators, pdf_validators
+from apps.core.validators import pdf_validators
+from .image_processing import optimize_product_upload
 
 
 class ProductCategory(SlugFromNameMixin, TimeStampedModel):
@@ -35,8 +39,19 @@ class Product(SlugFromNameMixin, TimeStampedModel):
     reference = models.CharField('código / referencia', max_length=40, blank=True)
     summary = models.TextField('resumen', max_length=200, help_text='Texto breve para la tarjeta del catálogo.')
     description = models.TextField('descripción completa', help_text='Aún no se muestra en la web (no hay página de detalle).')
-    main_image = models.ImageField('imagen principal', upload_to='products/', validators=image_validators(3),
-                                   help_text='Horizontal, recomendado 960 × 640 px. Máx. 3 MB.')
+    # Las tres imágenes son opcionales. Django guarda solo la versión WebP optimizada.
+    main_image = models.ImageField(
+        'imagen principal', upload_to='products/', blank=True,
+        help_text='Opcional. Admite JPG, PNG y WebP de cualquier peso permitido por el servidor. Se optimiza a WebP (máx. 2200 px de lado).'
+    )
+    banner_image = models.ImageField(
+        'imagen de cabecera del catálogo', upload_to='products/banners/', blank=True,
+        help_text='Opcional. Se transforma a WebP optimizado (máx. 2200 px de lado). En blanco usa la imagen principal o el respaldo estático.'
+    )
+    card_side_image = models.ImageField(
+        'imagen decorativa lateral de la tarjeta', upload_to='products/cards/', blank=True,
+        help_text='Opcional. Se transforma a WebP optimizado (máx. 1400 px de lado). En blanco utiliza la imagen estática predeterminada.'
+    )
     application = models.TextField('aplicación', blank=True, help_text='Aún no se muestra en la web (no hay página de detalle).')
     benefits = models.TextField('beneficios', blank=True, help_text='Aún no se muestra en la web (no hay página de detalle).')
     inquiry_button_text = models.CharField(
@@ -55,6 +70,36 @@ class Product(SlugFromNameMixin, TimeStampedModel):
 
     def __str__(self):
         return self.name
+
+    # Optimización y limpieza de las tres imágenes, también fuera del Admin.
+    IMAGE_FIELDS = ('main_image', 'banner_image', 'card_side_image')
+
+    def save(self, *args, **kwargs):
+        update_fields = kwargs.get('update_fields')
+        saved_fields = set(update_fields) if update_fields is not None else set(self.IMAGE_FIELDS)
+        old_paths = {}
+        if self.pk:
+            old_paths = type(self).objects.filter(pk=self.pk).values(*self.IMAGE_FIELDS).first() or {}
+
+        for field_name in self.IMAGE_FIELDS:
+            if field_name not in saved_fields:
+                continue
+            image = getattr(self, field_name)
+            # _committed=False significa nueva subida aún no guardada en storage.
+            if image and not image._committed:
+                setattr(self, field_name, optimize_product_upload(image))
+
+        result = super().save(*args, **kwargs)
+
+        # Evita borrar antes de que Django haya guardado la nueva imagen y la BD.
+        for field_name in self.IMAGE_FIELDS:
+            if field_name not in saved_fields:
+                continue
+            previous = old_paths.get(field_name)
+            current = getattr(self, field_name).name or ''
+            if previous and previous != current:
+                _schedule_unused_image_deletion(previous, field_name)
+        return result
 
 
 class ProductFeature(TimeStampedModel):
@@ -98,3 +143,19 @@ class ProductDocument(TimeStampedModel):
 
     def __str__(self):
         return self.title
+
+
+# LIMPIEZA DE ARCHIVOS | FILE CLEANUP: solo tras confirmar transacción.
+def _schedule_unused_image_deletion(name, field_name):
+    storage = Product._meta.get_field(field_name).storage
+    from apps.core.image_cleanup import schedule_unused_image_deletion
+    schedule_unused_image_deletion(name, storage)
+
+
+@receiver(post_delete, sender=Product)
+def remove_product_images_after_delete(sender, instance, **kwargs):
+    """Limpia imágenes si se elimina un Producto (también borrado masivo)."""
+    for field_name in Product.IMAGE_FIELDS:
+        name = getattr(instance, field_name).name
+        if name:
+            _schedule_unused_image_deletion(name, field_name)

@@ -82,7 +82,7 @@ HERO_SLIDES = [
         'primary_button_text': 'Conoce más', 'primary_button_url': '/nosotros/',
         'secondary_button_text': 'Hablar con un asesor', 'secondary_button_url': '/contacto/',
         'order': 1,
-        'images': {'desktop_image': 'gravior/home/hero-01.jpg', 'thumbnail': 'gravior/home/hero-thumb-01.jpg'},
+        'images': {'desktop_image': 'gravior/home/hero-01.jpg'},
     },
     {
         'highlight_text': 'TECNOLOGÍA', 'eyebrow': 'Genética de alto desempeño',
@@ -92,7 +92,7 @@ HERO_SLIDES = [
         'primary_button_text': 'Conoce más', 'primary_button_url': '/genetica/',
         'secondary_button_text': 'Hablar con un asesor', 'secondary_button_url': '/contacto/',
         'order': 2,
-        'images': {'desktop_image': 'gravior/home/hero-02.jpg', 'thumbnail': 'gravior/home/hero-thumb-02.jpg'},
+        'images': {'desktop_image': 'gravior/home/hero-02.jpg'},
     },
     {
         'highlight_text': 'CONFIANZA', 'eyebrow': 'Acompañamiento especializado',
@@ -102,7 +102,7 @@ HERO_SLIDES = [
         'primary_button_text': 'Conoce más', 'primary_button_url': '/calidad-bioseguridad/',
         'secondary_button_text': 'Hablar con un asesor', 'secondary_button_url': '/contacto/',
         'order': 3,
-        'images': {'desktop_image': 'gravior/home/hero-03.jpg', 'thumbnail': 'gravior/home/hero-thumb-03.jpg'},
+        'images': {'desktop_image': 'gravior/home/hero-03.jpg'},
     },
 ]
 

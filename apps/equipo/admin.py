@@ -27,3 +27,5 @@ class TeamMemberAdmin(admin.ModelAdmin):
     @admin.display(description='foto')
     def photo_preview(self, obj):
         return image_preview(obj.photo, height=60)
+
+from . import admin_page  # GRAVIOR_EQUIPO_ADMIN_V1

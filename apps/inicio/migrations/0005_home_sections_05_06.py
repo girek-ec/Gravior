@@ -1,0 +1,60 @@
+from django.db import migrations, models
+import apps.core.validators
+
+
+class Migration(migrations.Migration):
+    dependencies = [
+        ('inicio', '0004_home_page_content'),
+        ('calidad', '0002_qualityarea_card_description_qualityarea_icon_image_and_more'),
+        ('genetica', '0005_complete_genetics_sections'),
+        ('productos', '0004_product_banner_image_product_card_side_image'),
+    ]
+
+    operations = [
+        migrations.AlterModelOptions(name='homepagecontent', options={'verbose_name': 'contenido especial de Inicio (IN-02 a IN-06)', 'verbose_name_plural': 'contenido especial de Inicio (IN-02 a IN-06)'}),
+        migrations.AddField(model_name='homepagecontent', name='use_custom_solution_tabs',
+            field=models.BooleanField(default=False, verbose_name='IN-05 · Usar pestañas elegidas manualmente',
+                help_text='Desactivado: sigue mostrando las pestañas automáticas actuales. Actívalo después de configurar hasta 5 pestañas.')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_label',
+            field=models.CharField(default='Conocimiento aplicado', max_length=90, verbose_name='IN-06 · Etiqueta superior')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_heading',
+            field=models.CharField(default='Respuestas para una producción avícola mejor gestionada', max_length=180, verbose_name='IN-06 · Título principal')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_main_image',
+            field=models.ImageField(blank=True, upload_to='home/knowledge/', validators=apps.core.validators.image_validators(4), verbose_name='IN-06 · Fotografía principal',
+                help_text='Opcional; al dejarla vacía se conserva field-main.jpg. JPG/PNG/WebP, máx. 4 MB.')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_video_image',
+            field=models.ImageField(blank=True, upload_to='home/knowledge/', validators=apps.core.validators.image_validators(3), verbose_name='IN-06 · Miniatura del video',
+                help_text='Opcional; si se deja vacía se conserva field-video.jpg. JPG/PNG/WebP, máx. 3 MB.')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_icon_image',
+            field=models.ImageField(blank=True, upload_to='home/knowledge/', validators=apps.core.validators.image_validators(1), verbose_name='IN-06 · Icono decorativo de la tarjeta',
+                help_text='Opcional; si se deja vacío se conserva field-icon.jpg. PNG/WebP, máx. 1 MB.')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_video_url',
+            field=models.URLField(blank=True, max_length=500, verbose_name='IN-06 · URL del video corporativo',
+                help_text='YouTube o Vimeo autorizado. Si está vacío se oculta el botón de reproducción.')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_card_title',
+            field=models.CharField(default='Acompañamiento en campo', max_length=110, verbose_name='IN-06 · Texto de tarjeta')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_card_label',
+            field=models.CharField(default='Soporte técnico', max_length=90, verbose_name='IN-06 · Cinta inferior')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_area_1',
+            field=models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='calidad.qualityarea', verbose_name='IN-06 · Acordeón: área 1')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_area_2',
+            field=models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='calidad.qualityarea', verbose_name='IN-06 · Acordeón: área 2')),
+        migrations.AddField(model_name='homepagecontent', name='knowledge_area_3',
+            field=models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='calidad.qualityarea', verbose_name='IN-06 · Acordeón: área 3')),
+        migrations.CreateModel(name='HomeSolutionTab', fields=[
+            ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+            ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='creado')),
+            ('updated_at', models.DateTimeField(auto_now=True, verbose_name='actualizado')),
+            ('label_override', models.CharField(blank=True, help_text='Vacío: se toma el nombre del contenido vinculado.', max_length=90, verbose_name='Nombre de pestaña (opcional)')),
+            ('title_override', models.CharField(blank=True, help_text='Vacío: se utiliza el resumen o descripción del contenido vinculado.', max_length=220, verbose_name='Título de la sección (opcional)')),
+            ('text_override', models.TextField(blank=True, help_text='Vacío: se utiliza la descripción de la ficha vinculada.', max_length=600, verbose_name='Descripción especial para Inicio (opcional)')),
+            ('focus_override', models.CharField(blank=True, max_length=120, verbose_name='Enfoque destacado (opcional)')),
+            ('image_override', models.ImageField(blank=True, help_text='Vacío: se utiliza la imagen del contenido vinculado. JPG/PNG/WebP, máximo 4 MB.', upload_to='home/solutions/', validators=apps.core.validators.image_validators(4), verbose_name='Fotografía exclusiva para esta pestaña (opcional)')),
+            ('url_override', models.CharField(blank=True, help_text='Vacío: usa el enlace de Genética, Producto o Calidad.', max_length=500, validators=[apps.core.validators.validate_link], verbose_name='Enlace del botón (opcional)')),
+            ('order', models.PositiveIntegerField(default=0, verbose_name='Orden de pestaña')),
+            ('is_active', models.BooleanField(default=True, verbose_name='Mostrar en Inicio')),
+            ('genetic_line', models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='genetica.geneticline', verbose_name='Línea genética')),
+            ('product', models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='productos.product', verbose_name='Producto')),
+            ('quality_area', models.ForeignKey(blank=True, null=True, on_delete=models.SET_NULL, related_name='+', to='calidad.qualityarea', verbose_name='Área de calidad')),
+        ], options={'ordering': ('order', 'pk'), 'verbose_name': 'IN-05 · Pestaña de solución', 'verbose_name_plural': 'IN-05 · Pestañas de soluciones'}),
+    ]

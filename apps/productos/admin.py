@@ -35,19 +35,30 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ('name', 'brand', 'reference', 'summary', 'description')
     list_select_related = ('category',)
     prepopulated_fields = {'slug': ('name',)}
-    readonly_fields = ('image_preview',)
+    readonly_fields = ('image_preview', 'banner_preview', 'card_side_preview')
     inlines = (ProductFeatureInline, ProductDocumentInline)
     fieldsets = (
         ('Producto', {'fields': ('category', 'name', 'slug', ('brand', 'reference'), 'summary', 'description')}),
         ('Aplicación y beneficios', {'fields': ('application', 'benefits')}),
-        ('Imagen', {'fields': (('main_image', 'image_preview'),)}),
+        ('Imágenes de la maqueta', {'fields': (('main_image', 'image_preview'),
+                                            ('banner_image', 'banner_preview'),
+                                            ('card_side_image', 'card_side_preview'))}),
         ('Consulta y publicación', {'fields': ('inquiry_button_text', 'is_featured', 'order', 'is_active')}),
         ('SEO', {'classes': ('collapse',), 'fields': ('seo_title', 'seo_description')}),
     )
 
     @admin.display(description='imagen')
     def image_preview(self, obj):
-        return image_preview(obj.main_image, height=50)
+        return image_preview(obj.main_image, height=50) if obj else ''
+
+    @admin.display(description='cabecera')
+    def banner_preview(self, obj):
+        return image_preview(obj.banner_image, height=55) if obj else ''
+
+    @admin.display(description='franja lateral')
+    def card_side_preview(self, obj):
+        return image_preview(obj.card_side_image, height=80) if obj else ''
+
 
 
 @admin.register(ProductFeature)

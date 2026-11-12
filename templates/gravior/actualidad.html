@@ -1,70 +1,108 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'crafto/demos/corporate/corporate.css' %}">
+<link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
 {% endblock %}
-
 {% block content %}
-<!-- start page title -->
-            <section class="top-space-margin page-title-big-typography border-radius-6px lg-border-radius-0px p-0" data-parallax-background-ratio="0.5" style="background-image: url({% with first=posts.0 %}{% if first %}{{ first.main_image.url }}{% else %}https://placehold.co/1920x1100{% endif %}{% endwith %})">
-                <div class="opacity-extra-medium bg-blue-whale"></div>
-                <div class="container">
-                    <div class="row align-items-center justify-content-center small-screen">
-                        <div class="col-lg-8 position-relative text-center page-title-extra-large" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                            <h1 class="m-auto text-white text-shadow-double-large fw-600 ls-minus-2px">Actualidad avícola</h1>
-                        </div>
-                        <div class="down-section text-center" data-anime='{ "translateY": [-50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                            <a href="#down-section" class="section-link">
-                                <div class="text-white">
-                                    <i class="feather icon-feather-chevron-down icon-very-medium"></i>
+<!-- AC-01 | Portada | NewsPage: page_title, hero_heading, hero_image -->
+<section id="gravior-actualidad-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ news_page.page_title|default:"Actualidad" }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ news_page.hero_heading|default:"Noticias, novedades y conocimiento del sector" }}<span class="text-base-color">.</span></h2>
+            </div>
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ news_page.page_title|default:'Actualidad' }}" style="background-image: url('{% if news_page.hero_image %}{{ news_page.hero_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN AC-01 -->
+<!-- AC-02 | Presentación | NewsPage: textos, imágenes, botones y sello -->
+<section id="gravior-actualidad-02" class="position-relative">
+    <img src="{% if news_page.decoration_image %}{{ news_page.decoration_image.url }}{% else %}{% static 'gravior/news/decoration-default.webp' %}{% endif %}" class="position-absolute left-0px bottom-30px d-none d-lg-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" aria-hidden="true">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 md-mb-30px text-center" data-anime='{ "opacity": [0,1], "duration": 1000, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if news_page.intro_image %}{{ news_page.intro_image.url }}{% else %}{% static 'gravior/news/intro-default.webp' %}{% endif %}" class="img-fluid" alt="{{ news_page.intro_heading|default:'Actualidad GRAVIOR' }}" loading="lazy">
+            </div>
+            <div class="col-xl-5 col-lg-6 offset-xl-1" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ news_page.intro_eyebrow|default:"Actualidad GRAVIOR" }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ news_page.intro_heading|default:"Información para mantenernos conectados con el sector avícola" }}<span class="text-base-color">.</span></h2>
+                <p class="w-85 mb-30px xl-w-100">{{ news_page.intro_description|default:"Compartimos novedades, conocimiento técnico y noticias relevantes para el sector avícola." }}</p>
+                <!-- AC-02.A | Botones administrables -->
+                <a href="{{ news_page.primary_button_url|default:'#gravior-actualidad-03' }}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ news_page.primary_button_text|default:"Ver publicaciones" }}<span class="bg-white"></span></a>
+                <a href="{{ news_page.secondary_button_url|default:'/contacto/' }}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0"><i class="bi bi-calendar-check lh-normal icon-extra-medium me-10px" aria-hidden="true"></i>{{ news_page.secondary_button_text|default:"Contactarnos" }}</a>
+                <!-- AC-02.B | Franja corporativa sin referencias externas -->
+                <div class="h-1px w-100 bg-extra-medium-gray mt-40px mb-20px md-mt-30px md-mb-10px"></div>
+                <div class="d-sm-flex align-items-center text-center text-sm-start">
+                    <div class="me-15px flex-shrink-0 xs-me-0"><img src="{% if news_page.proof_image %}{{ news_page.proof_image.url }}{% else %}{% static 'gravior/news/proof-default.webp' %}{% endif %}" style="max-width:140px;max-height:90px;object-fit:contain" alt="" loading="lazy"></div>
+                    <div class="fs-22 lh-26 fw-500 alt-font text-dark-gray w-40 xs-w-100"><span class="fw-700">{{ news_page.proof_highlight|default:"GRAVIOR" }}</span> {{ news_page.proof_caption|default:"Información y conocimiento al servicio del sector avícola." }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN AC-02 -->
+<!-- AC-03 | Noticias y artículos reales | NewsPage, Post y PostCategory -->
+<section id="gravior-actualidad-03" class="pt-0">
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-lg-6 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ news_page.cards_heading|default:"Actualidad" }}</h2>
+                <p>{{ news_page.cards_description|default:"Novedades corporativas, artículos técnicos y noticias del sector." }}</p>
+            </div>
+        </div>
+        <!-- AC-03.A | Filtro de categorías con publicaciones vigentes -->
+        {% if post_categories %}
+        <div class="row justify-content-center mb-30px">
+            <div class="col-12 text-center">
+                <a href="{% url 'actualidad:index' %}#gravior-actualidad-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %} mb-10px me-5px">Todas</a>
+                {% for category in post_categories %}
+                <a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}#gravior-actualidad-03" class="btn btn-small btn-round-edge {% if selected_category.pk == category.pk %}btn-dark-gray{% else %}btn-very-light-gray{% endif %} mb-10px me-5px">{{ category.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        <!-- AC-03.B | Tarjetas dinámicas: no se publican ejemplos ficticios -->
+        {% if posts %}
+        <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale": [0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
+            {% for post in posts %}
+            <div class="col mb-30px">
+                <div class="interactive-banner-style-04 transition-inner-all">
+                    <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
+                        <img src="{% if post.card_image %}{{ post.card_image.url }}{% else %}{% static 'gravior/news/card-default.webp' %}{% endif %}" alt="{{ post.title }}" loading="lazy">
+                        <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
+                        <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
+                            <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
+                                <div class="position-relative z-index-1">
+                                    <span class="d-block text-white fw-600 fs-14 mb-10px">{{ post.category.name }} · {{ post.published_at|date:"d/m/Y" }}</span>
+                                    <a href="{{ post.get_absolute_url }}" class="d-block alt-font fw-500 text-white box-title fs-24">{{ post.title|truncatechars:90 }}</a>
+                                    <p class="text-white opacity-6 fw-500">{{ post.excerpt|truncatechars:135 }}</p>
+                                    <a href="{{ post.get_absolute_url }}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="Leer {{ post.title }}"><i class="fa-solid fa-arrow-right text-dark-gray icon-small" aria-hidden="true"></i></a>
                                 </div>
-                            </a>
-                        </div>
-                    </div>
+                                <div class="box-overlay bg-base-color border-radius-6px"></div>
+                            </div>
+                            <div class="fs-20 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ post.category.name }}</div>
+                        </figcaption>
+                    </figure>
                 </div>
-            </section>
-            <!-- end page title -->
-            <!-- start section -->
-            <section id="down-section">
-                <div class="container"> 
-                    {% if post_categories|length > 1 %}
-                    <div class="row mb-50px sm-mb-30px">
-                        <div class="col-12 text-center">
-                            <a href="{% url 'actualidad:index' %}" class="btn btn-small btn-round-edge {% if selected_category %}btn-transparent-dark-gray{% else %}btn-dark-gray{% endif %} me-10px mb-10px">Todas</a>
-                            {% for category in post_categories %}
-                            <a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}" class="btn btn-small btn-round-edge {% if category == selected_category %}btn-dark-gray{% else %}btn-transparent-dark-gray{% endif %} me-10px mb-10px">{{ category.name }}</a>
-                            {% endfor %}
-                        </div>
-                    </div>
-                    {% endif %}
-                    {% if posts %}
-                    <div class="row g-0">
-                        <!-- start features box item -->
-                        <div class="col-12">
-                            <ul class="blog-grid blog-wrapper grid-loading grid grid-3col xl-grid-3col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-extra-large" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                                <li class="grid-sizer"></li>
-                                {% for post in posts %}
-                                <!-- start blog item -->
-                                {% include "includes/post_card.html" %}
-                                <!-- end blog item -->
-                                {% endfor %}
-                            </ul>
-                        </div>
-                        {% if is_paginated %}
-                        <div class="col-12 mt-5 md-mt-7 d-flex justify-content-center" data-anime='{ "el": "childs", "translateY": [0, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                            <ul class="pagination pagination-style-01 fs-13 fw-500 mb-0">
-                                {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Anterior"><i class="feather icon-feather-arrow-left fs-18 d-xs-none"></i></a></li>{% endif %}
-                                {% for number in paginator.page_range %}
-                                <li class="page-item{% if number == page_obj.number %} active{% endif %}"><a class="page-link" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ number }}">{{ number|stringformat:"02d" }}</a></li>
-                                {% endfor %}
-                                {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Siguiente"><i class="feather icon-feather-arrow-right fs-18 d-xs-none"></i></a></li>{% endif %}
-                            </ul>
-                        </div>
-                        {% endif %}
-                    </div>
-                    {% endif %}
-                </div>
-            </section>
-            <!-- end section -->
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="row justify-content-center"><div class="col-lg-8 text-center"><p class="fs-18 mb-0">Aún no hay publicaciones disponibles.</p></div></div>
+        {% endif %}
+        <!-- AC-03.C | Paginación del listado, conserva la categoría -->
+        {% if is_paginated %}
+        <nav class="d-flex justify-content-center mt-30px" aria-label="Páginas de noticias">
+            {% if page_obj.has_previous %}<a class="btn btn-small btn-round-edge btn-dark-gray me-15px" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#gravior-actualidad-03">Anterior</a>{% endif %}
+            <span class="align-self-center fw-600 text-dark-gray">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a class="btn btn-small btn-round-edge btn-dark-gray ms-15px" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.next_page_number }}#gravior-actualidad-03">Siguiente</a>{% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</section>
+<!-- FIN AC-03 -->
 {% endblock %}

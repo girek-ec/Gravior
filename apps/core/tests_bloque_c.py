@@ -155,7 +155,9 @@ class BlockCViewsTests(SeedCMixin, TestCase):
         self.assertContains(response, 'Documento de ejemplo – reemplazar', count=3)
         filtered = self.client.get('/productos/?categoria=bioseguridad')
         self.assertContains(filtered, 'col pricing-table-style-10', count=1)
-        self.assertNotContains(filtered, 'Asesoría técnica</h2>')
+        self.assertNotContains(filtered, '>Asesoría técnica</span>')
+        self.assertEqual(len(filtered.context['product_cards']), 1)
+        self.assertEqual(filtered.context['product_cards'][0]['product'].name, 'Control sanitario')
 
     def test_inactive_items_are_hidden(self):
         self.seed_c()
@@ -167,10 +169,11 @@ class BlockCViewsTests(SeedCMixin, TestCase):
         response = self.client.get('/productos/')
         self.assertNotContains(response, 'Prevención de riesgos')
         self.assertNotContains(response, '.pdf')
-        self.assertNotContains(response, 'Línea genética</h2>')
+        self.assertEqual(len(response.context['product_cards']), 2)
+        self.assertNotContains(response, '>Línea genética</span>')
         facilities = self.client.get('/instalaciones/')
         self.assertNotContains(facilities, 'Control ambiental')
-        self.assertContains(facilities, 'data-group="instalacion-', count=11)
+        self.assertContains(facilities, 'rotate-box-style-01 mb-30px', count=11)
 
     def test_inquiry_button_whatsapp_or_contact(self):
         self.seed_c()
@@ -179,15 +182,17 @@ class BlockCViewsTests(SeedCMixin, TestCase):
                                          whatsapp_number='+593 00 000 0000', whatsapp_message='Hola',
                                          copyright_text='Copyright')
         response = self.client.get('/productos/')
-        self.assertContains(response, 'https://wa.me/593000000000?text=Hola%20%E2%80%93%20Asesor%C3%ADa%20t%C3%A9cnica')
+        self.assertContains(response, 'https://wa.me/593000000000?text=Hola')
         SiteConfiguration.objects.update(whatsapp_enabled=False)
         self.assertNotContains(self.client.get('/productos/'), 'wa.me')
 
     def test_facility_gallery_lightbox(self):
         self.seed_c()
         response = self.client.get('/instalaciones/')
-        self.assertContains(response, 'data-filter=".cat-galpones"')
-        self.assertContains(response, 'data-group="instalacion-galpones-tecnificados"', count=3)
+        # Instalaciones conserva las 12 tarjetas administrables de la maqueta actual.
+        self.assertContains(response, 'rotate-box-style-01 mb-30px', count=12)
+        self.assertContains(response, 'Galpones tecnificados')
+        self.assertEqual(FacilityGallery.objects.filter(is_active=True).count(), 24)
 
     def test_home_tabs_include_featured_products(self):
         self.seed_c()

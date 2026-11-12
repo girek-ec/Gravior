@@ -39,7 +39,10 @@ class MaxFileSizeValidator:
 
 
 def image_validators(max_mb=2):
-    return [validate_image_extension, MaxFileSizeValidator(max_mb)]
+    # `max_mb` se conserva para compatibilidad con modelos y migraciones previas.
+    # Las imágenes se dimensionan y comprimen al guardarse como WebP.
+    # Django/Pillow y el proxy mantienen sus límites técnicos de seguridad.
+    return [validate_image_extension]
 
 
 LINK_PATTERN = re.compile(r'^(/|#|https?://|mailto:|tel:)')

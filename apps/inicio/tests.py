@@ -24,4 +24,5 @@ class HomeSectionsTests(TestCase):
         self.assertNotContains(response, 'Inactivo')
         about = self.client.get('/nosotros/')
         self.assertContains(about, 'Solo Nosotros')
-        self.assertContains(about, 'counter-style-07')
+        self.assertContains(about, 'Diferencial X')
+        self.assertNotContains(about, 'Inactivo')

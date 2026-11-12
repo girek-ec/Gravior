@@ -1,0 +1,52 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Inicio del administrador</a> &rsaquo; Mapa de contenidos</div>
+{% endblock %}
+{% block content %}
+<style>
+    .grv-map {max-width:1180px}
+    .grv-map a {text-decoration:none}
+    .grv-map .grv-nav {display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
+    .grv-map .grv-nav a,.grv-map .grv-actions a {border-radius:5px;padding:9px 12px;border:1px solid var(--hairline-color,#d8d8d8);background:var(--body-bg,#fff);color:var(--link-fg,#882920)}
+    .grv-map .grv-nav a:hover,.grv-map .grv-actions a:hover {background:var(--darkened-bg,#eee)}
+    .grv-map .grv-section {border:1px solid var(--hairline-color,#ddd);border-radius:7px;margin:0 0 15px;overflow:hidden;background:var(--body-bg,#fff)}
+    .grv-map .grv-head {padding:14px 18px;background:var(--darkened-bg,#f5f5f5);border-bottom:1px solid var(--hairline-color,#ddd);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .grv-map .grv-head h3 {margin:0;font-size:17px;flex:1;min-width:190px;color:var(--body-fg,#333)}
+    .grv-map .grv-code {background:#882920;color:#fff;border-radius:4px;padding:6px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+    .grv-map .grv-status {font-size:12px;color:var(--body-quiet-color,#777)}
+    .grv-map .grv-columns {display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 18px}
+    .grv-map .grv-columns h4 {font-size:13px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.03em;color:var(--body-fg,#333)}
+    .grv-map .grv-columns h4:nth-of-type(n+2) {margin-top:13px}
+    .grv-map .grv-columns ul {margin:0 0 10px 18px;padding:0}
+    .grv-map .grv-columns li {margin:0 0 6px;line-height:1.45;overflow-wrap:anywhere}
+    .grv-map .grv-note {margin:0 18px 14px;padding:11px 12px;background:var(--darkened-bg,#f6f6f6);border-left:3px solid #882920}
+    .grv-map .grv-actions {display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+    .grv-map .grv-page-title {margin:28px 0 10px;padding-top:12px;border-top:2px solid var(--hairline-color,#ddd)}
+    .grv-map .grv-page-note {margin:0 0 16px;color:var(--body-quiet-color,#777)}
+    @media(max-width:750px){.grv-map .grv-columns {grid-template-columns:1fr}}
+</style>
+<div class="grv-map">
+  <p>Esta guía no crea registros nuevos. Identifica cada contenedor <strong>en su orden visual</strong>, muestra si sus textos e imágenes provienen de Django Admin o de la plantilla y te lleva al modelo correspondiente.</p>
+  <p><strong>Media</strong> = imagen cargada desde Django Admin. <strong>Static / HTML</strong> = archivo o texto fijo que no puedes sustituir desde el administrador todavía. <strong>Pendiente</strong> = requiere conectar la plantilla en una fase posterior.</p>
+  <nav class="grv-nav">
+    {% for page in pages %}<a href="#pagina-{{ page.code|lower }}">Página {{ page.title }}</a>{% endfor %}
+    <a href="#pagina-global">Encabezado y pie de página</a>
+  </nav>
+  {% for page in pages %}
+  <div id="pagina-{{ page.code|lower }}">
+    <h2 class="grv-page-title">Página: {{ page.title }} ({{ page.sections|length }} secciones)</h2>
+    <p class="grv-page-note">Plantilla: <code>{{ page.template }}</code> · Cada bloque tiene un enlace para visualizarlo en la web.</p>
+    {% for section in page.sections %}
+    {% include 'admin/includes/gravior_section_card.html' %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div id="pagina-global">
+    <h2 class="grv-page-title">Elementos globales — todas las páginas</h2>
+    <p class="grv-page-note">Menú, contacto e Instagram se administran por separado: no forman parte de los nueve bloques de Inicio.</p>
+    {% for section in global_sections %}
+    {% include 'admin/includes/gravior_section_card.html' %}
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

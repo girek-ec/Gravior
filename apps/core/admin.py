@@ -17,8 +17,15 @@ class SiteConfigurationAdmin(SingletonAdminMixin, admin.ModelAdmin):
                        ('isotype', 'isotype_preview'), ('favicon', 'favicon_preview')),
         }),
         ('Contacto y ubicación', {
-            'fields': ('phone', 'main_email', 'address', ('city', 'province', 'country'),
-                       'business_hours', 'google_maps_url'),
+            'fields': (
+                'phone',
+                'main_email',
+                'address',
+                ('city', 'province', 'country'),
+                'business_hours',
+                'google_maps_url',
+                'google_maps_embed_url',
+            ),
         }),
         ('WhatsApp', {
             'fields': ('whatsapp_enabled', 'whatsapp_number', 'whatsapp_message'),

@@ -1,90 +1,198 @@
 {% extends "base.html" %}
 {% load static %}
-
 {% block content %}
-        <!-- start page title -->
-        <section class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
-            <div class="container">
-                <div class="row justify-content-center small-screen">
-                    <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Genética avícola</h1>
-                        <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">Potencial genético para una producción eficiente<span class="text-base-color">.</span></h2>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" style="background-image: url('{% with first=genetic_lines.0 %}{% if first %}{{ first.main_image.url }}{% else %}https://placehold.co/960x489{% endif %}{% endwith %}')"></div>
-                    </div>
+<!-- GRAVIOR_FASE7_GENETICA | GE-01/06 INICIO | Cabecera: GeneticsPage; fotografía hero -->
+<section id="gravior-genetica-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ genetics_page.page_title }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ genetics_page.headline }}<span class="text-base-color">.</span></h2>
+            </div>
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" style="background-image: url('{% if genetics_page.hero_image %}{{ genetics_page.hero_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-hero.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- GRAVIOR | GE-01/06 FIN | Cabecera -->
+<!-- GRAVIOR | GE-02/06 INICIO | Introducción e indicadores -->
+<section id="gravior-genetica-02" class="pb-0" >
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-3 col-lg-4 position-relative md-mb-50px sm-mb-35px text-center text-lg-start order-1" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if genetics_page.intro_icon %}{{ genetics_page.intro_icon.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-intro-icon.webp' %}{% endif %}" class="mb-25px" alt="">
+                <h3 class="alt-font fw-500 ls-minus-1px text-dark-gray mb-0">{{ genetics_page.intro_text }} <span class="fw-700 text-decoration-line-bottom-medium">{{ genetics_page.intro_highlight }}</span></h3>
+            </div>
+            <div class="col-xl-6 col-lg-5 col-md-7 align-self-end text-center order-3 order-md-2" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <div class="outside-box-left-5 outside-box-right-5 sm-outside-box-right-0 sm-outside-box-left-0">
+                    <img src="{% if genetics_page.intro_image %}{{ genetics_page.intro_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-intro-main.webp' %}{% endif %}" class="w-100" alt="{{ genetics_page.page_title }}">
                 </div>
             </div>
-        </section>
-        <!-- end page title -->
-        {% for line in genetic_lines %}
-        <!-- start section -->
-        <section class="position-relative" id="{{ line.slug }}">
-            <img src="https://placehold.co/110x297" class="position-absolute left-0px bottom-30px d-none d-lg-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 md-mb-30px text-center" data-anime='{ "opacity": [0,1], "duration": 1000, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <img src="{{ line.main_image.url }}" alt="{{ line.name }}">
+            <div class="col-lg-3 col-md-5 ps-60px lg-ps-30px sm-ps-15px order-2 order-md-3 sm-mb-35px">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-1 counter-style-07">
+                    <!-- start counter item -->
+                    <div class="col last-paragraph-no-margin text-center text-md-start">
+                        <h1 class="alt-font vertical-counter d-inline-flex text-dark-gray fw-700 mb-0 ls-minus-2px md-ls-0px position-relative" data-to="{{ documents_count }}">
+                            <span class="text-highlight position-absolute bottom-10px w-100"><span class="bg-base-color h-10px bottom-0px opacity-4"></span></span>
+                        </h1>
+                        <span class="d-block fs-15 lh-20 fw-700 text-uppercase text-dark-gray">{{ genetics_page.counter_documents_label }}</span>
+                        <div class="bg-extra-medium-gray h-1px w-75 xs-w-100 mt-30px mb-30px d-sm-none d-md-inline-block"></div>
                     </div>
-                    <div class="col-xl-5 col-lg-6 offset-xl-1" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        {% if line.brand_name %}<span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ line.brand_name }}</span>{% endif %}
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ line.name }}<span class="text-base-color">.</span></h2>
-                        <p class="w-85 mb-30px xl-w-100">{{ line.description|linebreaksbr }}</p>
-                        <a href="{% url 'genetica:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">Conoce nuestras soluciones<span class="bg-white"></span></a>
-                        <a href="{% url 'calidad:index' %}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0"><i class="bi bi-calendar-check lh-normal icon-extra-medium me-10px"></i>Ver servicios técnicos</a>
-                        {% for document in line.active_documents %}
-                        <div class="mt-15px"><a href="{{ document.file.url }}" target="_blank" rel="noopener" class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0"><i class="bi bi-file-earmark-arrow-down lh-normal icon-extra-medium me-10px"></i>{{ document.title }}</a></div>
-                        {% endfor %}
-                        {% if line.application or line.brand_logo %}
-                        <div class="h-1px w-100 bg-extra-medium-gray mt-40px mb-20px md-mt-30px md-mb-10px"></div>
-                        <div class="d-sm-flex align-items-center text-center text-sm-start">
-                            {% if line.brand_logo %}<div class="me-15px flex-shrink-0 xs-me-0"><img src="{{ line.brand_logo.url }}" alt="{{ line.brand_name }}"></div>{% endif %}
-                            <div class="fs-22 lh-26 fw-500 alt-font text-dark-gray{% if line.brand_logo %} w-40{% endif %} xs-w-100">{{ line.application }}</div>
-                        </div>
-                        {% endif %}
+                    <!-- end counter item -->
+                    <!-- start counter item -->
+                    <div class="col last-paragraph-no-margin text-center text-md-start">
+                        <h1 class="alt-font vertical-counter d-inline-flex text-dark-gray fw-700 mb-0 ls-minus-2px md-ls-0px position-relative" data-to="{{ sections_count }}">
+                            <span class="text-highlight position-absolute bottom-10px w-100"><span class="bg-base-color h-10px bottom-0px opacity-4"></span></span>
+                        </h1>
+                        <span class="d-block fs-15 lh-20 fw-700 text-uppercase text-dark-gray">{{ genetics_page.counter_sections_label }}</span>
                     </div>
+                    <!-- end counter item -->
                 </div>
             </div>
-        </section>
-        <!-- end section -->
-        {% if line.active_features %}
-        <!-- start section -->
-        <section class="pt-0">
-            <div class="container">
-                <div class="row justify-content-center mb-3">
-                    <div class="col-lg-5 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ line.summary }}</h2>
-                    </div>
-                </div>
-                <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale":[0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
-                    {% for feature in line.active_features %}
-                    <!-- start interactive banner item -->
-                    <div class="col{% if forloop.revcounter > 3 %} mb-30px{% elif forloop.revcounter == 3 %} lg-mb-30px{% elif forloop.revcounter == 2 %} sm-mb-30px{% endif %}">
-                        <div class="interactive-banner-style-04 transition-inner-all">
-                            <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
-                                <img src="{% if line.secondary_image %}{{ line.secondary_image.url }}{% else %}{{ line.main_image.url }}{% endif %}" alt="{{ feature.title }}" />
-                                <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
-                                <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
-                                    <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
-                                        <div class="position-relative z-index-1">
-                                            {% if feature.icon_class %}<i class="{{ feature.icon_class }} icon-extra-large text-dark-gray d-inline-block mb-15px"></i>{% endif %}
-                                            <a href="{% url 'calidad:index' %}" class="d-block alt-font fw-500 text-dark-gray text-dark-gray-hover box-title fs-24">{{ feature.title }}</a>
-                                            <p class="text-dark-gray opacity-6 fw-500">{{ feature.description }}</p>
-                                            <a href="{% url 'calidad:index' %}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px"><i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i></a>
+        </div>
+    </div>
+</section>
+<!-- GRAVIOR | GE-02/06 FIN | Introducción e indicadores -->
+<!-- GRAVIOR | GE-03/06 INICIO | Pestañas y fichas técnicas -->
+<section id="genetica-tecnica" class="pt-0 position-relative" style="margin-bottom: -80px!important;">
+    <span id="gravior-genetica-03" class="d-block" style="height:0" aria-hidden="true"></span>
+    <img src="{% if genetics_page.technical_decoration_image %}{{ genetics_page.technical_decoration_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-decoration.webp' %}{% endif %}" class="position-absolute left-0px top-minus-150px d-none d-xl-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="">
+    <div class="container">
+        {% if genetic_tabs %}
+        <div class="row g-0 mb-5">
+            <div class="col event-style-03 bg-white box-shadow-quadruple-large">
+                <ul class="nav nav-tabs flex-wrap flex-md-nowrap fs-15 md-fs-13 fw-500 alt-font text-center bg-base-color border-color-white">
+                    {% for tab in genetic_tabs %}
+                    <li class="nav-item"><a class="nav-link{% if forloop.first %} active{% endif %}" data-bs-toggle="tab" href="#tab_{{ tab.slug }}">{{ tab.title }}</a></li>
+                    {% endfor %}
+                </ul>
+                <div class="tab-content ps-65px pe-65px pt-45px pb-45px sm-p-30px xs-p-20px">
+                    {% for tab in genetic_tabs %}
+                    <!-- start tab content -->
+                    <div class="tab-pane fade in{% if forloop.first %} active show{% endif %}" id="tab_{{ tab.slug }}">
+                        <div class="accordion accordion-style-02" id="accordion-{{ tab.slug }}" data-active-icon="fa-angle-up" data-inactive-icon="fa-angle-down">
+                            {% for item in tab.active_items %}
+                            <!-- start accordion item -->
+                            <div class="accordion-item{% if forloop.first %} active-accordion{% endif %}">
+                                <div class="accordion-header border-bottom {% if forloop.last %}border-color-transparent{% else %}border-color-extra-medium-gray{% endif %}">
+                                    <a href="#" data-bs-toggle="collapse" data-bs-target="#accordion-{{ tab.slug }}-{{ item.pk }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" data-bs-parent="#accordion-{{ tab.slug }}">
+                                        <div class="accordion-title position-relative fw-600 text-dark-gray d-flex flex-column align-items-start flex-sm-row align-items-sm-center mb-0">
+                                            <span class="event-time"><i class="feather icon-feather-clock me-5px"></i>{{ item.label }}</span>
+                                            <span class="fs-18">{{ item.title }}</span>
+                                            <i class="fa-solid {% if forloop.first %}fa-angle-up{% else %}fa-angle-down{% endif %}"></i>
                                         </div>
-                                        <div class="box-overlay bg-base-color border-radius-6px"></div>
+                                    </a>
+                                </div>
+                                <div id="accordion-{{ tab.slug }}-{{ item.pk }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#accordion-{{ tab.slug }}">
+                                    <div class="accordion-body d-flex align-items-start align-items-lg-center flex-column flex-lg-row border-bottom {% if forloop.last %}border-color-transparent{% else %}border-color-light-medium-gray{% endif %}">
+                                        <div class="trainer-box col-auto position-relative">
+                                            <span class="fs-12 lh-24 fw-600 text-white bg-base-color d-inline-block border-radius-26px position-absolute top-minus-13px z-index-1 right-15px ps-10px pe-10px"><i class="fa-solid fa-star"></i> {{ item.badge_text }}</span>
+                                            <div class="d-flex overflow-hidden border-radius-6px border box-shadow-quadruple-large border-color-extra-medium-gray">
+                                                <div class="col-auto w-90px cover-background" style="background-image: url({% if item.image %}{{ item.image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-item-default.webp' %}{% endif %})"></div>
+                                                <div class="col bg-white position-relative p-25px">
+                                                    {% if item.document and item.document.is_active and item.document.file %}<a href="{{ item.document.file.url }}" target="_blank" rel="noopener" class="text-dark-gray fw-600 d-block">{{ item.source_name }}</a>{% else %}<span class="text-dark-gray fw-600 d-block">{{ item.source_name }}</span>{% endif %}
+                                                    <span class="fs-15 lh-20 d-block">{{ item.source_role }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="trainer-description col last-paragraph-no-margin">
+                                            <p>{{ item.description }}</p>
+                                        </div>
                                     </div>
-                                    <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ feature.title }}</div>
-                                </figcaption>
-                            </figure>
+                                </div>
+                            </div>
+                            <!-- end accordion item -->
+                            {% empty %}
+                            <div class="p-20px text-center text-medium-gray">Contenido técnico pendiente de publicación.</div>
+                            {% endfor %}
                         </div>
                     </div>
-                    <!-- end interactive banner item -->
+                    <!-- end tab content -->
                     {% endfor %}
                 </div>
             </div>
-        </section>
-        <!-- end section -->
+        </div>
         {% endif %}
-        {% endfor %}
+    </div>
+</section>
+<!-- GRAVIOR | GE-03/06 FIN | Pestañas y fichas técnicas -->
+{% if featured_line %}
+<!-- GRAVIOR | GE-04/06 INICIO | Línea genética destacada -->
+<section id="gravior-genetica-04" class="position-relative">
+    <img src="{% if genetics_page.line_decoration_image %}{{ genetics_page.line_decoration_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-decoration.webp' %}{% endif %}" class="position-absolute left-0px bottom-30px d-none d-lg-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 md-mb-30px text-center" data-anime='{ "opacity": [0,1], "duration": 1000, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if featured_line.main_image %}{{ featured_line.main_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-line-main.webp' %}{% endif %}" alt="{{ featured_line.name }}">
+            </div>
+            <div class="col-xl-5 col-lg-6 offset-xl-1" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ genetics_page.line_section_label }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ genetics_page.line_section_title }}<span class="text-base-color">.</span></h2>
+                <p class="w-85 mb-30px xl-w-100">{{ featured_line.description }}</p>
+                <a href="{{ genetics_page.line_primary_button_url }}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ genetics_page.line_primary_button_text }}<span class="bg-white"></span></a>
+                <a href="{{ genetics_page.line_secondary_button_url }}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0"><i class="bi bi-file-earmark-text lh-normal icon-extra-medium me-10px"></i>{{ genetics_page.line_secondary_button_text }}</a>
+                <div class="h-1px w-100 bg-extra-medium-gray mt-40px mb-20px md-mt-30px md-mb-10px"></div>
+                <div class="d-sm-flex align-items-center text-center text-sm-start">
+                    <div class="me-15px flex-shrink-0 xs-me-0"><img src="{% if featured_line.brand_logo %}{{ featured_line.brand_logo.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-line-support.webp' %}{% endif %}" alt="{{ featured_line.brand_name|default:featured_line.name }}"></div>
+                    <div class="fs-22 lh-26 fw-500 alt-font text-dark-gray w-40 xs-w-100"><span class="fw-700">{{ genetics_page.line_support_value }}</span> {{ genetics_page.line_support_text }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- GRAVIOR | GE-04/06 FIN | Línea genética destacada -->
+{% if featured_line.active_features %}
+<!-- GRAVIOR | GE-05/06 INICIO | Características genéticas -->
+<section id="gravior-genetica-05" class="pt-0">
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-lg-5 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ genetics_page.features_section_title }}</h2>
+                <p>{{ genetics_page.features_section_description }}</p>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale":[0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
+            {% for feature in featured_line.active_features %}
+            <!-- start interactive banner item -->
+            <div class="col{% if not forloop.last %} mb-30px{% endif %}">
+                <div class="interactive-banner-style-04 transition-inner-all">
+                    <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
+                        <img src="{% if feature.image %}{{ feature.image.url }}{% elif featured_line.secondary_image %}{{ featured_line.secondary_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-feature-default.webp' %}{% endif %}" alt="{{ feature.title }}" />
+                        <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
+                        <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
+                            <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
+                                <div class="position-relative z-index-1">
+                                    <img src="{% if feature.icon_image %}{{ feature.icon_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-feature-icon-default.webp' %}{% endif %}" class="h-60px mb-15px" alt="">
+                                    <a href="{{ feature.link_url }}" class="d-block alt-font fw-500 text-white  text-dark-gray-hover box-title fs-24">{{ feature.title }}</a>
+                                    <p class="text-white opacity-6 fw-500">{{ feature.description }}</p>
+                                    <a href="{{ feature.link_url }}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="{{ feature.title }}"><i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i></a>
+                                </div>
+                                <div class="box-overlay bg-base-color border-radius-6px"></div>
+                            </div>
+                            <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ feature.title }}</div>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+            <!-- end interactive banner item -->
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- GRAVIOR | GE-05/06 FIN | Características genéticas -->
+{% endif %}
+{% endif %}
+<!-- GRAVIOR | GE-06/06 INICIO | CTA final -->
+<section id="gravior-genetica-06" class="pt-0">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-auto text-center">
+                <div class="fs-16 text-uppercase fw-500 lh-30 alt-font text-white  bg-base-color border-radius-4px d-inline-block align-middle ps-15px pe-15px pt-5px me-10px sm-me-0 sm-mb-20px">{{ genetics_page.cta_badge }}</div>
+                <div class="fs-24 ls-0px fw-500 alt-font text-dark-gray d-inline-block align-middle">{{ genetics_page.cta_prefix }} <a href="{{ genetics_page.cta_url }}" class="fw-700 text-decoration-line-bottom text-dark-gray">{{ genetics_page.cta_highlight }}</a> {{ genetics_page.cta_suffix }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- GRAVIOR | GE-06/06 FIN | CTA final -->
 {% endblock %}

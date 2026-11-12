@@ -3,16 +3,19 @@
     python manage.py seed_bloque_b                 # crea lo que falta, no toca lo existente
     python manage.py seed_bloque_b --fill-blanks   # además completa campos vacíos
 
-Textos genéricos basados en el brief y la maqueta, sin cifras, certificaciones,
-resultados productivos, nombres ni claims técnicos (sección 25). Cobb aparece
-solo como referente genético, sin logo ni datos técnicos hasta contar con
-material autorizado. Ver docs/CONTENIDO_EJEMPLO.md.
+Los textos corporativos se basan en el brief y la maqueta. La sección Genética
+usa la documentación técnica Cobb500 proporcionada para describir la línea, sus
+atributos, documentos y las pestañas técnicas de la plantilla Schedule, sin presentar
+metas técnicas como resultados propios de GRAVIOR.
 """
 
+from pathlib import Path
+from django.conf import settings
+from django.core.management import call_command
 from apps.calidad.models import QualityArea, QualityPage, QualityStep
-from apps.core.seeding import SeedCommand, sample_pdf
+from apps.core.seeding import SeedCommand
 from apps.empresa.models import AboutPage, CorporateValue
-from apps.genetica.models import GeneticDocument, GeneticFeature, GeneticLine
+from apps.genetica.models import GeneticDocument, GeneticFeature, GeneticLine, GeneticsPage
 
 ABOUT_PAGE = {
     'page_title': 'Nosotros',
@@ -22,109 +25,99 @@ ABOUT_PAGE = {
         'avícola de alto valor. Trabajamos bajo criterios de calidad, bioseguridad, eficiencia productiva y '
         'compromiso con nuestros clientes.'
     ),
-    'purpose': (
-        'Ser un aliado estratégico para nuestros clientes y aportar al crecimiento y fortalecimiento de la '
-        'avicultura en Ecuador.'
-    ),
-    'mission': (
-        'Acompañar a productores y empresas avícolas con genética, conocimiento técnico y servicio cercano, '
-        'para que cada operación avance hacia una producción más eficiente, segura y consistente.'
-    ),
+    'vision_section_label': 'Nuestra visión',
+    'value_proposition': 'Conectamos genética, manejo y acompañamiento técnico',
     'vision': (
         'Consolidarnos como una marca avícola sólida, confiable, moderna y técnicamente respaldada, con '
         'visión de futuro y capacidad de crecer junto a nuestros clientes.'
     ),
-    'value_proposition': 'Conectamos genética, manejo y acompañamiento técnico',
+    'solutions_button_text': 'Conoce nuestras soluciones',
+    'video_button_text': 'Conoce nuestras instalaciones',
+    'purpose': (
+        'Ser un aliado estratégico para nuestros clientes y aportar al crecimiento y fortalecimiento de la '
+        'avicultura en Ecuador.'
+    ),
+    'work_title': 'Lo que hacemos',
+    'work_description': 'Soluciones pensadas para acompañar la producción avícola de forma integral.',
+    'why_label': '¿Por qué GRAVIOR?',
+    'why_title': 'Decisiones técnicas con visión productiva',
     'client_commitment': (
         'Nuestro enfoque parte del análisis de cada operación para proponer soluciones alineadas con '
         'productividad, sanidad, manejo, bienestar y mejora continua.'
     ),
+    'team_title': 'Conocimiento aplicado para acompañar el desarrollo avícola',
+    'team_button_text': 'Conoce nuestro equipo técnico',
     'seo_title': 'Nosotros | GRAVIOR',
     'seo_description': (
         'Conoce GRAVIOR, una empresa avícola orientada a soluciones integrales en genética, calidad, '
         'bioseguridad y acompañamiento técnico.'
     ),
-    'images': {
-        'main_image': 'gravior/home/about-main.jpg',
-        'secondary_image': 'gravior/home/field-main.jpg',
-    },
 }
 
 CORPORATE_VALUES = [
     {'name': 'Genética avícola', 'icon_class': 'bi bi-heart-fill', 'order': 1,
-     'description': 'Seleccionamos soluciones genéticas orientadas a expresar potencial productivo con manejo adecuado.',
-     'images': {'image': 'gravior/home/solution-genetics.jpg'}},
+     'description': 'Seleccionamos soluciones genéticas orientadas a expresar potencial productivo con manejo adecuado.'},
     {'name': 'Calidad y bioseguridad', 'icon_class': 'bi bi-shield-fill-check', 'order': 2,
-     'description': 'Promovemos protocolos y buenas prácticas que ayudan a reducir riesgos y fortalecer la seguridad sanitaria.',
-     'images': {'image': 'gravior/home/solution-biosecurity.jpg'}},
+     'description': 'Promovemos protocolos y buenas prácticas que ayudan a reducir riesgos y fortalecer la seguridad sanitaria.'},
     {'name': 'Asesoría técnica', 'icon_class': 'bi bi-people-fill', 'order': 3,
-     'description': 'Acompañamos al productor con análisis, seguimiento y recomendaciones aplicadas a su realidad productiva.',
-     'images': {'image': 'gravior/home/solution-technical.jpg'}},
+     'description': 'Acompañamos al productor con análisis, seguimiento y recomendaciones aplicadas a su realidad productiva.'},
     {'name': 'Manejo y producción', 'icon_class': 'bi bi-clipboard-check', 'order': 4,
-     'description': 'Integramos criterios de manejo, ambiente y eficiencia para apoyar una producción consistente.',
-     'images': {'image': 'gravior/home/field-main.jpg'}},
+     'description': 'Integramos criterios de manejo, ambiente y eficiencia para apoyar una producción consistente.'},
     {'name': 'Instalaciones', 'icon_class': 'bi bi-gear-fill', 'order': 5,
-     'description': 'Valoramos infraestructura funcional, tecnificada y alineada con las exigencias de la avicultura moderna.',
-     'images': {'image': 'gravior/home/solution-facilities.jpg'}},
+     'description': 'Valoramos infraestructura funcional, tecnificada y alineada con las exigencias de la avicultura moderna.'},
     {'name': 'Sostenibilidad', 'icon_class': 'bi bi-hand-thumbs-up-fill', 'order': 6,
-     'description': 'Impulsamos eficiencia, bienestar y mejora continua como parte de una visión responsable de producción.',
-     'images': {'image': 'gravior/home/solution-sustainability.jpg'}},
+     'description': 'Impulsamos eficiencia, bienestar y mejora continua como parte de una visión responsable de producción.'},
 ]
 
+GENETICS_PAGE = {
+    'page_title': 'Genética avícola',
+    'headline': 'Potencial genético respaldado por información técnica',
+    'intro_text': 'Información técnica, manejo y documentación para acompañar decisiones de',
+    'intro_highlight': 'producción avícola.',
+    'counter_documents_label': 'Documentos técnicos',
+    'counter_sections_label': 'Áreas técnicas',
+    'cta_badge': 'Soporte técnico',
+    'cta_prefix': 'Consulta la documentación técnica y conoce más sobre',
+    'cta_highlight': 'Cobb500',
+    'cta_suffix': 'con el equipo de GRAVIOR.',
+    'cta_url': '/contacto/',
+    'seo_title': 'Genética avícola Cobb500 | GRAVIOR',
+    'seo_description': 'Información técnica de genética Cobb500, desempeño, nutrición, crianza, bioseguridad y manejo para productores avícolas.',
+}
 GENETIC_LINES = [
     {
-        'name': 'Genética Cobb',
+        'name': 'Cobb500',
         'brand_name': 'Cobb',
-        'summary': 'Genética, manejo y conocimiento para expresar el potencial productivo',
+        'summary': 'Eficiencia, productividad, robustez y uniformidad para expresar el potencial genético',
         'description': (
-            'Cobb es un referente genético importante para GRAVIOR. Integramos esta genética con manejo, '
-            'nutrición, ambiente, bioseguridad y acompañamiento técnico para favorecer resultados '
-            'consistentes en cada etapa productiva.'
+            'GRAVIOR trabaja con genética Cobb500 para pollo de engorde. La documentación técnica de Cobb establece '
+            'objetivos de desempeño y rendimiento, recomendaciones nutricionales y lineamientos de manejo destinados '
+            'a ayudar a expresar el potencial de la línea bajo condiciones productivas adecuadas. El desempeño puede '
+            'variar según las condiciones locales, por lo que el manejo, la nutrición, el ambiente y el acompañamiento '
+            'técnico son determinantes.'
         ),
-        'application': 'Genética y manejo para transformar el potencial genético en resultados productivos.',
+        'application': 'Genética Cobb500 orientada a pollo de engorde, respaldada por objetivos de desempeño, nutrición y manejo técnico.',
         'is_featured': True,
         'order': 1,
-        'seo_title': 'Genética Cobb | GRAVIOR',
-        'seo_description': 'Genética Cobb con el acompañamiento técnico de GRAVIOR para una producción avícola eficiente.',
-        'images': {'main_image': ('gravior/home/solution-genetics.jpg', (578, 691)),
-                   'secondary_image': ('gravior/home/hero-02.jpg', (600, 672))},
+        'seo_title': 'Cobb500 | Genética avícola GRAVIOR',
+        'seo_description': 'Información sobre genética Cobb500, objetivos de desempeño, nutrición y manejo técnico para pollo de engorde.',
         'features': [
-            ('Potencial genético', 'Selección orientada a productividad, uniformidad y eficiencia bajo un manejo adecuado.',
-             'bi bi-diagram-3-fill'),
-            ('Uniformidad', 'Consistencia de los lotes para facilitar el manejo, la planificación y el desempeño productivo.',
-             'bi bi-patch-check-fill'),
-            ('Eficiencia', 'Enfoque en el aprovechamiento de recursos y en resultados productivos sostenibles.',
-             'bi bi-graph-up-arrow'),
-            ('Robustez', 'Características que favorecen la adaptación, la vitalidad y la estabilidad productiva en campo.',
-             'bi bi-shield-fill-check'),
-            ('Bienestar', 'Manejo responsable orientado a la salud, el comportamiento adecuado y el desempeño de las aves.',
-             'bi bi-heart-fill'),
-            ('Acompañamiento técnico', 'Soporte especializado para integrar genética, nutrición, ambiente, sanidad y bioseguridad.',
-             'bi bi-people-fill'),
+            ('Eficiencia productiva', 'Avances genéticos relacionados con crecimiento, ganancia de peso y conversión alimenticia, siempre vinculados a un manejo adecuado.', 'bi bi-graph-up-arrow'),
+            ('Uniformidad', 'La documentación técnica de Cobb destaca una mayor uniformidad corporal como parte de los avances de la genética avícola moderna.', 'bi bi-patch-check-fill'),
+            ('Robustez', 'Los pollos de engorde modernos se describen como más eficientes, productivos y robustos que generaciones anteriores.', 'bi bi-shield-fill-check'),
+            ('Viabilidad y bienestar', 'El desarrollo genético considera viabilidad y bienestar, junto con mejoras relacionadas con función cardiovascular y resistencia esquelética.', 'bi bi-heart-fill'),
+            ('Nutrición y rendimiento', 'Cobb500 dispone de objetivos de desempeño y recomendaciones nutricionales destinadas a apoyar el logro de las metas productivas.', 'bi bi-clipboard-data-fill'),
+            ('Manejo técnico', 'La guía de manejo Cobb integra bioseguridad, preparación de caseta, recibo, crecimiento, nutrición, agua y ventilación como factores esenciales para expresar el potencial genético.', 'bi bi-people-fill'),
         ],
-    },
-    {
-        'name': 'Línea genética de ejemplo',
-        'brand_name': 'Marca por confirmar',
-        'summary': 'Una línea preparada para presentar nuevas soluciones genéticas con información autorizada',
-        'description': (
-            'Espacio para una nueva línea genética. Su descripción, imágenes y documentos se publicarán con la '
-            'información oficial aprobada por GRAVIOR y, cuando corresponda, por la marca genética.'
-        ),
-        'application': 'Operaciones avícolas que buscan desempeño, adaptación y acompañamiento técnico continuo.',
-        'is_featured': False,
-        'order': 2,
-        'seo_title': 'Línea genética | GRAVIOR',
-        'seo_description': 'Líneas genéticas de GRAVIOR con acompañamiento técnico en cada etapa productiva.',
-        'images': {'main_image': ('gravior/home/solution-technical.jpg', (578, 691)),
-                   'secondary_image': ('gravior/home/hero-01.jpg', (600, 672))},
-        'features': [
-            ('Desempeño', 'Orientación a resultados productivos consistentes bajo un manejo adecuado.', 'bi bi-graph-up-arrow'),
-            ('Adaptación', 'Atención a las condiciones de cada operación y de su entorno productivo.', 'bi bi-gear-fill'),
-            ('Respaldo técnico', 'Seguimiento y recomendaciones del equipo técnico de GRAVIOR.', 'bi bi-people-fill'),
+        'documents': [
+            ('Cobb500 Pollo de Engorde – Suplemento Informativo Sobre Rendimiento y Nutrición (2022)', GeneticDocument.DocumentType.DATASHEET, 'cobb500-rendimiento-nutricion-2022.pdf'),
+            ('Desarrollo óptimo de pollos de engorde', GeneticDocument.DocumentType.GUIDE, 'desarrollo-optimo-pollos-engorde.pdf'),
+            ('Guía de crianza para el óptimo desarrollo de aves reproductoras', GeneticDocument.DocumentType.GUIDE, 'guia-crianza-aves-reproductoras.pdf'),
+            ('Guía de manejo – Pollos de engorde Cobb', GeneticDocument.DocumentType.MANUAL, 'guia-manejo-pollos-engorde-cobb.pdf'),
         ],
     },
 ]
+GENETICS_DOCUMENTS_DIR = Path(settings.BASE_DIR) / 'apps' / 'core' / 'seed_assets' / 'genetica'
 
 QUALITY_PAGE = {
     'page_title': 'Calidad y bioseguridad',
@@ -239,45 +232,43 @@ QUALITY_STEPS = {
     ],
 }
 
-SAMPLE_DOCUMENT_TITLE = 'Documento de ejemplo – reemplazar'
-
-
-def sample_document(line_name):
-    return ('documento-de-ejemplo.pdf', sample_pdf(SAMPLE_DOCUMENT_TITLE, [
-        f'Línea: {line_name}',
-        'Este archivo es un relleno temporal del sitio web de GRAVIOR.',
-        'Reemplázalo desde el administrador por documentación oficial aprobada.',
-    ]))
-
-
 class Command(SeedCommand):
     help = 'Carga los contenidos de ejemplo del Bloque B. Con --fill-blanks completa campos vacíos.'
 
     def seed(self):
         self.seed_singleton(AboutPage, ABOUT_PAGE, 'Quiénes somos')
-        self.seed_collection(CorporateValue, 'Valores corporativos', 'name', CORPORATE_VALUES)
+        self.seed_collection(CorporateValue, 'Lo que hacemos', 'name', CORPORATE_VALUES)
+        self.seed_singleton(GeneticsPage, GENETICS_PAGE, 'Página de genética')
         self.seed_genetics()
+        call_command('setup_cobb500', stdout=self.stdout)
         self.seed_singleton(QualityPage, QUALITY_PAGE, 'Página de calidad y bioseguridad')
         self.seed_quality()
         self.stdout.write(self.style.SUCCESS('Bloque B listo.'))
 
     def seed_genetics(self):
-        rows = [{k: v for k, v in line.items() if k != 'features'} for line in GENETIC_LINES]
-        lines = self.seed_collection(GeneticLine, 'Líneas genéticas', 'name', rows)
-        for data in GENETIC_LINES:
-            line = lines.get(data['name'])
-            if line is None:
-                continue
-            self.seed_collection(GeneticFeature, f'Características de «{line.name}»', 'title', [
-                {'title': title, 'description': text, 'icon_class': icon, 'order': i}
-                for i, (title, text, icon) in enumerate(data['features'], start=1)
-            ], genetic_line=line)
-            self.seed_collection(GeneticDocument, f'Documentos de «{line.name}»', 'title', [{
-                'title': SAMPLE_DOCUMENT_TITLE,
-                'document_type': GeneticDocument.DocumentType.DATASHEET,
-                'order': 1,
-                'files': {'file': sample_document(line.name)},
-            }], genetic_line=line)
+        data = GENETIC_LINES[0]
+        line = GeneticLine.objects.filter(brand_name__iexact='Cobb').first()
+        if line is None:
+            row = {k: v for k, v in data.items() if k not in ('features', 'documents')}
+            line = self.build(GeneticLine, row)
+            line.save()
+            self.report('Líneas genéticas', 1)
+        else:
+            self.report('Líneas genéticas', 0)
+            if self.fill_blanks:
+                row = {k: v for k, v in data.items() if k not in ('features', 'documents')}
+                self.fill(line, row, 'Línea genética Cobb500')
+        self.seed_collection(GeneticFeature, f'Características de «{line.name}»', 'title', [
+            {'title': title, 'description': description, 'icon_class': icon, 'order': i}
+            for i, (title, description, icon) in enumerate(data['features'], start=1)
+        ], genetic_line=line)
+        document_rows = []
+        for i, (title, document_type, filename) in enumerate(data['documents'], start=1):
+            source = GENETICS_DOCUMENTS_DIR / filename
+            if source.exists():
+                document_rows.append({'title': title, 'document_type': document_type, 'order': i, 'files': {'file': source}})
+        if document_rows:
+            self.seed_collection(GeneticDocument, f'Documentos de «{line.name}»', 'title', document_rows, genetic_line=line)
 
     def seed_quality(self):
         rows = [{'name': name, 'icon_class': icon, 'description': text, 'order': i, 'images': {'image': image}}

@@ -203,4 +203,4 @@ class BlockAAdminTests(TestCase):
         self.assertEqual(labels[:2], ['core', 'inicio'])
         inicio = next(app for app in response.context['app_list'] if app['app_label'] == 'inicio')
         self.assertEqual([m['object_name'] for m in inicio['models']],
-                         ['HeroSlide', 'Differential', 'Statistic', 'ProcessStep'])
+                         ['HeroSlide', 'Differential', 'Statistic', 'ProcessStep', 'HomePageContent', 'HomeSolutionTab', 'HomeTestimonial'])

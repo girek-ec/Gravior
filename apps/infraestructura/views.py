@@ -1,3 +1,4 @@
+from .public_context import installations_context
 from django.db.models import Prefetch
 from django.views.generic import TemplateView
 
@@ -19,4 +20,5 @@ class FacilityListView(TemplateView):
         )
         context['facility_categories'] = FacilityCategory.objects.filter(
             is_active=True, facilities__is_active=True).distinct()
+        context.update(installations_context())
         return context

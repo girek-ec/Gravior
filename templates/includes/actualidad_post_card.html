@@ -1,0 +1,17 @@
+{# Tarjeta de noticia real para los artículos relacionados; imágenes opcionales. #}
+{% load static %}
+<li class="grid-item">
+    <div class="card border-0 border-radius-5px box-shadow-quadruple-large box-shadow-quadruple-large-hover">
+        <div class="blog-image">
+            <a href="{{ post.get_absolute_url }}" class="d-block"><img src="{% if post.card_image %}{{ post.card_image.url }}{% else %}{% static 'gravior/news/card-default.webp' %}{% endif %}" alt="{{ post.title }}" loading="lazy"></a>
+            <div class="blog-categories"><a href="{% url 'actualidad:index' %}?categoria={{ post.category.slug }}" class="categories-btn bg-white text-dark-gray text-dark-gray-hover text-uppercase fw-700">{{ post.category.name }}</a></div>
+        </div>
+        <div class="card-body p-12 lg-p-10">
+            <a href="{{ post.get_absolute_url }}" class="card-title mb-15px fw-700 fs-19 {{ title_class }}text-dark-gray d-inline-block w-90 md-w-100">{{ post.title }}</a>
+            <p>{{ post.excerpt }}</p>
+            <div class="author d-flex justify-content-center align-items-center position-relative overflow-hidden fs-14 text-uppercase">
+                <div class="me-auto"><span class="blog-date d-inline-block fw-700 text-dark-gray">{{ post.published_at|date:"j M Y" }}</span>{% if post.author %}<div class="d-inline-block author-name fw-700 text-dark-gray">Por {{ post.author }}</div>{% endif %}</div>
+            </div>
+        </div>
+    </div>
+</li>

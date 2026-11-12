@@ -27,3 +27,5 @@ class PartnerAdmin(admin.ModelAdmin):
     @admin.display(description='vista previa')
     def image_preview(self, obj):
         return image_preview(obj.image, height=60)
+
+from . import admin_page  # GRAVIOR_ALIADOS_ADMIN_V1

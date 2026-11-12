@@ -1,71 +1,164 @@
 {% extends "base.html" %}
 {% load static %}
-
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
+{% endblock %}
 {% block content %}
-        <!-- start page title -->
-        <section class="pb-0 ipad-top-space-margin md-pt-0">
-            <div class="container">
-                <div class="row align-items-center justify-content-center">
-                    <div class="col-12 col-xl-6 col-lg-8 text-center position-relative page-title-double-large">
-                        <div class="d-flex flex-column justify-content-center extra-very-small-screen">
-                            <h1 class="text-dark-gray alt-font ls-minus-1px fw-700 mb-20px">Instalaciones</h1>
-                            <h2 class="d-inline-block fw-400 ls-0px w-80 xs-w-100 mx-auto">Espacios, tecnología y bioseguridad al servicio de la producción avícola</h2>
+<!-- IN-01 | PORTADA: QualityPage equivalente: FacilityPage.page_title, hero_heading, hero_image -->
+<section id="gravior-instalaciones-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ facility_page.page_title|default:"Instalaciones" }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ facility_page.hero_heading|default:"Infraestructura que respalda nuestros procesos" }}<span class="text-base-color">.</span></h2>
+            </div>
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ facility_page.page_title|default:'Instalaciones' }}" style="background-image: url('{% if facility_page.hero_image %}{{ facility_page.hero_image.url }}{% else %}{% static 'gravior/facilities/hero.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN IN-01 -->
+<!-- IN-02 | PRESENTACIÓN: textos, 2 imágenes, CTA y video oficiales -->
+<section id="gravior-instalaciones-02" class="position-relative pb-0">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-xl-6 order-2 order-lg-1 align-self-end position-relative" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if facility_page.intro_image %}{{ facility_page.intro_image.url }}{% else %}{% static 'gravior/facilities/intro-main.webp' %}{% endif %}" class="img-fluid" alt="{{ facility_page.intro_heading|default:'Instalaciones GRAVIOR' }}" loading="lazy">
+                <img src="{% if facility_page.intro_decoration_image %}{{ facility_page.intro_decoration_image.url }}{% else %}{% static 'gravior/facilities/intro-decoration.webp' %}{% endif %}" alt="" aria-hidden="true" class="position-absolute right-minus-20px top-100px lg-w-45 lg-top-60px md-w-35 md-right-100px sm-right-20px xs-right-0px" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" loading="lazy">
+            </div>
+            <div class="col-lg-6 col-xxl-4 col-xl-5 offset-xl-1 order-1 order-lg-2 md-mb-50px sm-mb-30px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-30px">{{ facility_page.intro_eyebrow|default:"Infraestructura GRAVIOR" }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ facility_page.intro_heading|default:"Espacios, tecnología y control para una operación confiable" }}<span class="text-base-color">.</span></h2>
+                <p class="mb-30px">{{ facility_page.intro_description|default:"Las instalaciones forman parte del respaldo operativo de GRAVIOR." }}</p>
+                {% if facility_page.intro_cta_text and facility_page.intro_cta_url %}<a href="{{ facility_page.intro_cta_url }}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ facility_page.intro_cta_text }}<span class="bg-white"></span></a>{% endif %}
+                {% if facility_page.intro_video_url %}<a href="{{ facility_page.intro_video_url }}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray popup-youtube pb-0"><i class="bi bi-play-circle align-middle lh-normal icon-extra-medium me-5px"></i>{{ facility_page.intro_video_text|default:"Ver instalaciones" }}</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN IN-02 -->
+<!-- IN-03 | FRANJA DE RESPALDO: texto e imágenes administrables -->
+<section id="gravior-instalaciones-03" class="bg-gradient-very-light-gray border-bottom border-color-extra-medium-gray position-relative pt-20px pb-20px">
+    <img src="{% if facility_page.strip_decoration_image %}{{ facility_page.strip_decoration_image.url }}{% else %}{% static 'crafto/gravior/home/respaldo-tecnico.png' %}{% endif %}" class="position-absolute right-0px bottom-90px lg-w-15 md-w-20 d-none d-md-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)" alt="" aria-hidden="true" loading="lazy">
+    <div class="container">
+        <div class="row align-items-center justify-content-center g-0">
+            <div class="col-auto align-items-center d-block d-sm-flex text-center text-sm-start" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if facility_page.strip_icon_image %}{{ facility_page.strip_icon_image.url }}{% else %}{% static 'gravior/facilities/strip-icon.webp' %}{% endif %}" class="me-5px xs-me-0" alt="" loading="lazy">
+                <div class="ls-0px fs-24 lh-28 fw-500 alt-font text-dark-gray last-paragraph-no-margin">
+                    <p>{{ facility_page.strip_text|default:"Infraestructura orientada a calidad, bioseguridad y eficiencia" }} <span class="fw-600 text-decoration-line-bottom text-dark-gray">{{ facility_page.strip_highlight|default:"para respaldar cada proceso." }}</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN IN-03 -->
+<!-- IN-04 | ÁREAS DE INFRAESTRUCTURA: tarjetas generadas desde Facility, sin inventar registros -->
+<section id="gravior-instalaciones-04" class="pb-0">
+    <div class="container">
+        <div class="row justify-content-center mb-3">
+            <div class="col-xl-5 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ facility_page.cards_heading|default:"Áreas que respaldan nuestra operación" }}</h2>
+                <p>{{ facility_page.cards_description|default:"Una estructura preparada para procesos seguros, organizados y escalables." }}</p>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center" data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration":600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+            {% for facility in facility_cards %}
+            <!-- IN-04.A | Tarjeta dinámica: título, foto, icono y descripción -->
+            <div class="col text-center rotate-box-style-01 mb-30px">
+                <div class="rm-rotate-box text-center">
+                    <div class="flipper to-left">
+                        <div class="thumb-wrap">
+                            <div class="front overflow-hidden h-280px border-radius-4px" style="background-image:url('{% if facility.main_image %}{{ facility.main_image.url }}{% else %}{% static 'gravior/facilities/card-default.webp' %}{% endif %}')"></div>
+                            <div class="back border-radius-4px overflow-hidden">
+                                <div class="box-overlay bg-dark-gray"></div>
+                                <div class="content-wrap p-40px sm-p-30px last-paragraph-no-margin">
+                                    <img src="{% if facility.icon_image %}{{ facility.icon_image.url }}{% else %}{% static 'gravior/facilities/card-icon.webp' %}{% endif %}" class="h-70px mb-15px" alt="" loading="lazy">
+                                    <p class="text-white opacity-5">{{ facility.summary|truncatechars:170 }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="fs-22 fw-500 alt-font text-dark-gray d-inline-block mt-25px">{{ facility.title }}</span>
+                    </div>
+                </div>
+            </div>
+            <!-- FIN IN-04.A -->
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- FIN IN-04 -->
+<!-- IN-05 | INFRAESTRUCTURA CON PROPÓSITO: textos + fotografías + acordeón dinámico -->
+<section id="gravior-instalaciones-05" class="position-relative pb-0 z-index-0">
+    <img src="{% if facility_page.purpose_decoration_image %}{{ facility_page.purpose_decoration_image.url }}{% else %}{% static 'gravior/facilities/purpose-decoration.webp' %}{% endif %}" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" aria-hidden="true" loading="lazy">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-4 col-md-6 col-lg-5 order-2 order-lg-1 pt-70px pb-70px sm-pt-0 sm-pb-40px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ facility_page.purpose_eyebrow|default:"Infraestructura con propósito" }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ facility_page.purpose_heading|default:"Instalaciones alineadas con calidad y bioseguridad" }}<span class="text-base-color">.</span></h2>
+                <p class="w-85 xl-w-100">{{ facility_page.purpose_description|default:"La operación se desarrolla bajo criterios de calidad, bioseguridad y eficiencia." }}</p>
+                {% if facility_page.purpose_cta_text and facility_page.purpose_cta_url %}<div class="d-flex align-items-center"><i class="bi bi-telephone-outbound icon-extra-medium text-base-color me-10px" aria-hidden="true"></i><a href="{{ facility_page.purpose_cta_url }}" class="fs-15 lh-16 fw-700 text-uppercase text-dark-gray text-decoration-line-bottom">{{ facility_page.purpose_cta_text }}</a></div>{% endif %}
+            </div>
+            <div class="col-xl-4 col-md-6 col-lg-3 order-2 order-lg-1 align-self-end text-center" data-anime='{ "scale":[0.9,1], "opacity": [0,1], "duration": 1500, "delay": 100, "staggervalue": 100, "easing": "easeOutQuad" }'>
+                <img src="{% if facility_page.purpose_figure_image %}{{ facility_page.purpose_figure_image.url }}{% else %}{% static 'gravior/facilities/purpose-figure.webp' %}{% endif %}" alt="" loading="lazy" class="img-fluid">
+            </div>
+            <div class="col-md-12 col-lg-4 order-1 order-lg-2 pt-70px pb-70px md-pt-0 sm-pb-40px">
+                <div class="accordion accordion-style-01" id="accordion-instalaciones-05" data-active-icon="fa-angle-down" data-inactive-icon="fa-angle-right" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                    {% for item in facility_accordion %}
+                    <!-- IN-05.A | Argumento dinámico -->
+                    <div class="accordion-item bg-white{% if forloop.first %} active-accordion{% endif %}">
+                        <div class="accordion-header">
+                            <a href="#" data-bs-toggle="collapse" data-bs-target="#accordion-instalaciones-05-{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" data-bs-parent="#accordion-instalaciones-05">
+                                <div class="accordion-title fs-20 fw-500 alt-font position-relative d-flex align-items-center pe-20px text-dark-gray mb-0 lg-fs-18"><i class="{{ item.icon_class|default:'bi bi-check-circle-fill' }} text-base-color me-10px" aria-hidden="true"></i>{{ item.title }}<span><i class="fa-solid fa-angle-{% if forloop.first %}down{% else %}right{% endif %} icon-small"></i></span></div>
+                            </a>
+                        </div>
+                        <div id="accordion-instalaciones-05-{{ forloop.counter }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#accordion-instalaciones-05">
+                            <div class="accordion-body last-paragraph-no-margin"><p>{{ item.description }}</p></div>
                         </div>
                     </div>
+                    <!-- FIN IN-05.A -->
+                    {% endfor %}
                 </div>
             </div>
-        </section>
-        <!-- end page title -->
-        {% if facilities %}
-        <!-- start section -->
-        <section class="pt-0">
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 text-center">
-                        <!-- filter navigation -->
-                        <ul class="portfolio-filter nav nav-tabs justify-content-center border-0 fw-500 alt-font pb-5">
-                            <li class="nav active"><a data-filter="*" href="#">Todas</a></li>
-                            {% for category in facility_categories %}
-                            <li class="nav"><a data-filter=".cat-{{ category.slug }}" href="#">{{ category.name }}</a></li>
-                            {% endfor %}
-                        </ul>
-                        <!-- end filter navigation -->
-                    </div>
+        </div>
+    </div>
+</section>
+<!-- FIN IN-05 -->
+<!-- IN-06 | INDICADORES VERIFICADOS: sin registros aprobados, la sección permanece oculta -->
+{% if facility_metrics %}
+<section id="gravior-instalaciones-06" class="border-top border-color-extra-medium-gray half-section">
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-4 row-cols-sm-2 justify-content-center counter-style-07">
+            {% for metric in facility_metrics %}
+            <!-- IN-06.A | Indicador real administrable -->
+            <div class="col text-center{% if not forloop.last %} sm-mb-35px{% endif %}">
+                <h1 class="alt-font vertical-counter d-inline-flex text-dark-gray fw-700 mb-0 ls-minus-2px md-ls-0px position-relative z-index-0" data-to="{{ metric.value }}"><span class="text-highlight position-absolute bottom-10px w-100"><span class="bg-base-color h-10px bottom-0px opacity-4"></span></span></h1>{% if metric.suffix %}<span class="alt-font text-dark-gray fs-30 fw-700">{{ metric.suffix }}</span>{% endif %}
+                <span class="d-block fs-15 lh-20 fw-700 text-uppercase text-dark-gray">{{ metric.label }}</span>
+            </div>
+            <!-- FIN IN-06.A -->
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+<!-- FIN IN-06 -->
+<!-- IN-07 | BANNER DE EQUIPO: fotografía panorámica, icono, texto y CTA -->
+<section id="gravior-instalaciones-07" class="p-0 position-relative" style="margin-bottom: 85px!important;">
+    <img src="{% if facility_page.closing_decoration_image %}{{ facility_page.closing_decoration_image.url }}{% else %}{% static 'gravior/facilities/closing-decoration.webp' %}{% endif %}" class="position-absolute left-0px top-minus-100px d-none d-lg-block" alt="" aria-hidden="true" loading="lazy">
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-12"><img src="{% if facility_page.closing_banner_image %}{{ facility_page.closing_banner_image.url }}{% else %}{% static 'gravior/facilities/closing-banner.webp' %}{% endif %}" class="w-100" alt="{{ facility_page.closing_heading|default:'Infraestructura GRAVIOR' }}" loading="lazy"></div>
+        </div>
+        <div class="container position-relative xs-pe-0 xs-ps-0">
+            <div class="row g-0 justify-content-center align-items-center">
+                <div class="col-md-12 col-xxl-10 col-xl-11 text-center position-absolute xs-position-relative bottom-130px lg-bottom-20px xs-bottom-0px border-radius-6px box-shadow-double-large bg-white p-25px last-paragraph-no-margin xs-border-radius-0">
+                    <h5 class="ls-minus-1px alt-font text-dark-gray d-inline-block align-middle mb-0"><img src="{% if facility_page.closing_icon_image %}{{ facility_page.closing_icon_image.url }}{% else %}{% static 'gravior/facilities/closing-icon.webp' %}{% endif %}" class="align-middle h-50px me-15px" alt="" loading="lazy">{{ facility_page.closing_heading|default:"Infraestructura y equipo trabajando bajo una misma visión" }}</h5>
+                    <div class="separator-line-1px bg-extra-medium-gray d-inline-block align-middle w-130px ms-20px me-20px mt-5px d-none d-lg-inline-block"></div>
+                    {% if facility_page.closing_cta_text and facility_page.closing_cta_url %}<a href="{{ facility_page.closing_cta_url }}" class="fs-32 lh-32 ls-minus-1px alt-font text-dark-gray d-inline-block align-middle">{{ facility_page.closing_cta_text }}<i class="fa-solid fa-arrow-right align-middle icon-small ms-5px"></i></a>{% endif %}
                 </div>
             </div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-12 filter-content">
-                        <ul class="portfolio-clean portfolio-wrapper grid-loading grid grid-3col xxl-grid-3col xl-grid-3col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-large">
-                            <li class="grid-sizer"></li>
-                            {% for facility in facilities %}
-                            <!-- start portfolio item -->
-                            <li class="grid-item cat-{{ facility.category.slug }} transition-inner-all" id="{{ facility.slug }}">
-                                <div class="portfolio-box">
-                                    {# Lightbox de Crafto: los enlaces con el mismo data-group forman la galería de la instalación. #}
-                                    <a href="{{ facility.main_image.url }}" data-group="instalacion-{{ facility.slug }}" title="{{ facility.title }}{% if facility.public_location %} · {{ facility.public_location }}{% endif %} — {{ facility.summary }}">
-                                        <div class="portfolio-image">
-                                            <img src="{{ facility.main_image.url }}" alt="{{ facility.title }}" />
-                                        </div>
-                                        <div class="portfolio-hover d-flex justify-content-end align-items-end flex-column ps-35px pe-35px pt-5px pb-5px lg-ps-15px lg-pe-15px">
-                                            <div class="d-flex align-items-center justify-content-start flex-wrap text-left w-100">
-                                                <div class="fs-17 alt-font fw-600 text-dark-gray portfolio-title">{{ facility.title }}</div>
-                                                <i class="line-icon-Arrow-OutRight icon-large align-middle text-dark-gray"></i>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    {% for photo in facility.active_gallery %}
-                                    <a href="{{ photo.image.url }}" data-group="instalacion-{{ facility.slug }}" title="{% firstof photo.caption facility.title %}" class="d-none" aria-hidden="true" tabindex="-1"></a>
-                                    {% endfor %}
-                                </div>
-                            </li>
-                            <!-- end portfolio item -->
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- end section -->
-        {% endif %}
+        </div>
+    </div>
+</section>
+<!-- FIN IN-07 | INSTALACIONES -->
 {% endblock %}

@@ -1,8 +1,9 @@
 from django.apps import AppConfig
 
-
 class CoreConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'apps.core'
-    label = 'core'  # se conserva el label original: migraciones, tablas y django_migrations no cambian
+    label = 'core'
     verbose_name = 'Configuración'
+    def ready(self):
+        import apps.core.image_cleanup

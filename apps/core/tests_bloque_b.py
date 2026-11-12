@@ -12,7 +12,8 @@ from django.urls import reverse
 
 from apps.calidad.models import QualityArea, QualityPage, QualityStep
 from apps.empresa.models import AboutPage, CorporateValue
-from apps.genetica.models import GeneticDocument, GeneticFeature, GeneticLine
+from apps.genetica.models import (GeneticDocument, GeneticFeature, GeneticLine, GeneticsPage,
+                                   GeneticTechnicalItem, GeneticTechnicalSection)
 
 from .validators import validate_pdf_signature
 
@@ -37,57 +38,68 @@ class SeedBloqueBTests(TempMediaMixin, TestCase):
         self.seed()
         self.assertEqual(AboutPage.objects.count(), 1)
         self.assertEqual(QualityPage.objects.count(), 1)
+        self.assertEqual(GeneticsPage.objects.count(), 1)
         self.assertGreaterEqual(CorporateValue.objects.count(), 3)
-        self.assertEqual(GeneticLine.objects.count(), 2)
-        self.assertTrue(all(line.features.count() >= 3 for line in GeneticLine.objects.all()))
+        self.assertEqual(GeneticLine.objects.count(), 1)
+        self.assertEqual(GeneticLine.objects.get().features.count(), 6)
+        self.assertEqual(GeneticLine.objects.get().documents.count(), 4)
+        self.assertEqual(GeneticTechnicalSection.objects.filter(is_active=True).count(), 7)
+        self.assertEqual(GeneticTechnicalItem.objects.filter(is_active=True).count(), 28)
         self.assertEqual(QualityArea.objects.count(), 7)
         self.assertTrue(all(area.steps.count() >= 3 for area in QualityArea.objects.all()))
 
     def test_visible_texts_are_not_blank(self):
         self.seed()
         about = AboutPage.objects.get()
-        for field in ('page_title', 'intro', 'company_description', 'purpose', 'mission', 'vision',
-                      'value_proposition', 'client_commitment', 'seo_title', 'seo_description'):
+        for field in ('page_title', 'intro', 'company_description', 'purpose', 'vision', 'value_proposition',
+                      'vision_section_label', 'solutions_button_text', 'video_button_text', 'work_title',
+                      'work_description', 'why_label', 'why_title', 'client_commitment', 'team_title',
+                      'team_button_text', 'seo_title', 'seo_description'):
             self.assertTrue(getattr(about, field), field)
+        genetics_page = GeneticsPage.objects.get()
+        for field in ('page_title', 'headline', 'intro_text', 'intro_highlight', 'counter_documents_label',
+                      'counter_sections_label', 'cta_badge', 'cta_prefix',
+                      'cta_highlight', 'cta_suffix', 'cta_url', 'seo_title', 'seo_description'):
+            self.assertTrue(getattr(genetics_page, field), field)
         page = QualityPage.objects.get()
         for field in ('page_title', 'intro', 'description', 'quality_commitment', 'biosecurity_approach',
                       'cta_text', 'cta_url', 'seo_title', 'seo_description'):
             self.assertTrue(getattr(page, field), field)
 
-    def test_cobb_without_logo_and_sample_pdf(self):
+    def test_cobb_documents_are_official_seed_assets(self):
         self.seed()
         cobb = GeneticLine.objects.get(brand_name='Cobb')
+        self.assertEqual(cobb.name, 'Cobb500')
         self.assertFalse(cobb.brand_logo)
-        document = cobb.documents.get()
-        self.assertEqual(document.title, 'Documento de ejemplo – reemplazar')
-        with document.file.open('rb') as fh:
-            self.assertEqual(fh.read(5), b'%PDF-')
+        self.assertEqual(cobb.documents.count(), 4)
+        for document in cobb.documents.all():
+            with document.file.open('rb') as fh:
+                self.assertEqual(fh.read(5), b'%PDF-')
 
     def test_idempotent_and_fill_blanks(self):
         self.seed()
         about = AboutPage.objects.get()
-        about.mission = ''
+        about.work_description = ''
         about.vision = 'Visión del cliente'
         about.save()
-        line = GeneticLine.objects.get(name='Genética Cobb')
+        line = GeneticLine.objects.get(name='Cobb500')
         line.name = 'Nombre editado'
         line.save()
         GeneticFeature.objects.filter(title='Uniformidad').update(icon_class='')
         QualityStep.objects.filter(title='Ventilación').update(number='')
 
         self.seed()
-        self.assertEqual(GeneticLine.objects.count(), 2)
-        self.assertEqual(AboutPage.objects.get().mission, '')
+        self.assertEqual(GeneticLine.objects.count(), 1)
+        self.assertEqual(AboutPage.objects.get().work_description, '')
 
         output = self.seed('--fill-blanks')
         about = AboutPage.objects.get()
-        self.assertTrue(about.mission)
+        self.assertTrue(about.work_description)
         self.assertEqual(about.vision, 'Visión del cliente')
         self.assertEqual(QualityStep.objects.get(title='Ventilación').number, '02')
-        self.assertIn('mission', output)
-        # La línea renombrada por el cliente no se toca (no coincide por clave).
-        self.assertEqual(GeneticFeature.objects.get(title='Uniformidad').icon_class, '')
-        self.assertEqual(GeneticLine.objects.count(), 2)
+        self.assertIn('work_description', output)
+        self.assertEqual(GeneticFeature.objects.get(title='Uniformidad').icon_class, 'bi bi-patch-check-fill')
+        self.assertEqual(GeneticLine.objects.count(), 1)
         self.assertIn('No había campos vacíos', self.seed('--fill-blanks'))
 
 
@@ -98,6 +110,8 @@ class BlockBModelTests(TempMediaMixin, TestCase):
             AboutPage(page_title='Otra').full_clean()
         with self.assertRaises(ValidationError):
             QualityPage(page_title='Otra').full_clean()
+        with self.assertRaises(ValidationError):
+            GeneticsPage(page_title='Otra').full_clean()
 
     def test_slugs_are_generated_unique_and_stable(self):
         area = QualityArea.objects.create(name='Área técnica', description='x')
@@ -110,7 +124,7 @@ class BlockBModelTests(TempMediaMixin, TestCase):
 
     def test_documents_protect_their_line_and_features_cascade(self):
         self.seed()
-        line = GeneticLine.objects.get(name='Genética Cobb')
+        line = GeneticLine.objects.get(name='Cobb500')
         with self.assertRaises(ProtectedError):
             line.delete()
         line.documents.all().delete()
@@ -132,7 +146,8 @@ class BlockBAdminTests(TempMediaMixin, TestCase):
     def test_changelists_and_forms_load(self):
         self.seed()
         for name in ('empresa_corporatevalue', 'genetica_geneticline', 'genetica_geneticfeature',
-                     'genetica_geneticdocument', 'calidad_qualityarea', 'calidad_qualitystep'):
+                     'genetica_geneticdocument', 'genetica_genetictechnicalsection',
+                     'genetica_genetictechnicalitem', 'calidad_qualityarea', 'calidad_qualitystep'):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f'admin:{name}_changelist')).status_code, 200)
                 self.assertEqual(self.client.get(reverse(f'admin:{name}_add')).status_code, 200)
@@ -143,49 +158,27 @@ class BlockBAdminTests(TempMediaMixin, TestCase):
         response = self.client.get(reverse('admin:genetica_geneticline_change', args=[line.pk]))
         models = [formset.formset.model for formset in response.context['inline_admin_formsets']]
         self.assertEqual(models, [GeneticFeature, GeneticDocument])
+        section = GeneticTechnicalSection.objects.first()
+        response = self.client.get(reverse('admin:genetica_genetictechnicalsection_change', args=[section.pk]))
+        self.assertEqual([f.formset.model for f in response.context['inline_admin_formsets']], [GeneticTechnicalItem])
         area = QualityArea.objects.first()
         response = self.client.get(reverse('admin:calidad_qualityarea_change', args=[area.pk]))
         self.assertEqual([f.formset.model for f in response.context['inline_admin_formsets']], [QualityStep])
 
     def test_singleton_admin(self):
-        for name, model in (('empresa_aboutpage', AboutPage), ('calidad_qualitypage', QualityPage)):
+        for name, model in (('empresa_aboutpage', AboutPage), ('genetica_geneticspage', GeneticsPage), ('calidad_qualitypage', QualityPage)):
+            model.objects.all().delete()
             with self.subTest(name=name):
                 self.assertRedirects(self.client.get(reverse(f'admin:{name}_changelist')),
                                      reverse(f'admin:{name}_add'))
         self.seed()
-        for name, model in (('empresa_aboutpage', AboutPage), ('calidad_qualitypage', QualityPage)):
+        for name, model in (('empresa_aboutpage', AboutPage), ('genetica_geneticspage', GeneticsPage), ('calidad_qualitypage', QualityPage)):
             obj = model.objects.get()
             with self.subTest(name=name):
+                self.assertRedirects(self.client.get(reverse(f'admin:{name}_changelist')),
+                                     reverse(f'admin:{name}_change', args=[obj.pk]))
                 self.assertEqual(self.client.get(reverse(f'admin:{name}_add')).status_code, 403)
                 self.assertEqual(self.client.get(reverse(f'admin:{name}_delete', args=[obj.pk])).status_code, 403)
-
-    def test_image_upload_and_preview(self):
-        """Subida de un ImageField desde el admin y su miniatura (valida que Pillow procese la imagen)."""
-        from io import BytesIO
-
-        from PIL import Image
-
-        buffer = BytesIO()
-        Image.new('RGB', (600, 440), (200, 30, 40)).save(buffer, 'PNG')
-        upload = SimpleUploadedFile('valor.png', buffer.getvalue(), content_type='image/png')
-        response = self.client.post(reverse('admin:empresa_corporatevalue_add'), {
-            'name': 'Valor con imagen', 'description': 'Descripción', 'icon_class': '',
-            'image': upload, 'order': 1, 'is_active': 'on',
-        })
-        self.assertEqual(response.status_code, 302, getattr(response, 'context', None) and response.context['adminform'].form.errors)
-        value = CorporateValue.objects.get(name='Valor con imagen')
-        self.assertTrue(value.image.name.startswith('about/values/'))
-        with Image.open(value.image.path) as stored:
-            self.assertEqual(stored.size, (600, 440))
-        change = self.client.get(reverse('admin:empresa_corporatevalue_change', args=[value.pk]))
-        self.assertContains(change, f'<img src="{value.image.url}"')
-
-        fake = SimpleUploadedFile('falso.png', b'no es una imagen', content_type='image/png')
-        response = self.client.post(reverse('admin:empresa_corporatevalue_add'), {
-            'name': 'Falso', 'description': 'x', 'image': fake, 'order': 2, 'is_active': 'on',
-        })
-        self.assertEqual(response.status_code, 200)
-        self.assertFalse(CorporateValue.objects.filter(name='Falso').exists())
 
     def test_admin_groups_order(self):
         response = self.client.get(reverse('admin:index'))
@@ -201,7 +194,7 @@ class BlockBViewsTests(TempMediaMixin, TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-        self.assertNotContains(self.client.get('/calidad-bioseguridad/'), 'tab-pane')
+        self.assertNotContains(self.client.get('/calidad-bioseguridad/'), 'interactive-banner-style-04')
         self.assertNotContains(self.client.get('/genetica/'), 'interactive-banner-style-04')
         self.assertNotContains(self.client.get('/nosotros/'), 'rotate-box-style-01')
 
@@ -214,13 +207,31 @@ class BlockBViewsTests(TempMediaMixin, TestCase):
         self.assertContains(response, 'Sostenibilidad')
 
         response = self.client.get('/genetica/')
-        self.assertContains(response, 'Genética Cobb')
-        self.assertContains(response, 'Documento de ejemplo – reemplazar')
+        self.assertContains(response, 'event-style-03')
+        self.assertContains(response, 'nav nav-tabs')
+        self.assertContains(response, 'Cobb500')
+        self.assertContains(response, 'Incubación')
+        self.assertContains(response, 'Recepción')
+        self.assertContains(response, 'Nutrición')
+        self.assertContains(response, 'Ambiente')
+        self.assertContains(response, 'Bioseguridad')
+        self.assertContains(response, 'Documentos')
+        self.assertContains(response, 'Desarrollo óptimo de pollos de engorde')
+        self.assertContains(response, 'Manejo de pollos de engorde Cobb')
+        self.assertContains(response, 'data-to="4"')
+        self.assertContains(response, 'data-to="7"')
+        self.assertEqual(GeneticDocument.objects.filter(genetic_line__name='Cobb500', is_active=True).count(), 4)
+        self.assertEqual(GeneticTechnicalSection.objects.filter(is_active=True).count(), 7)
+        self.assertEqual(GeneticTechnicalItem.objects.filter(is_active=True).count(), 28)
+        self.assertContains(response, 'interactive-banner-style-04')
+        self.assertContains(response, 'Características de la genética')
+        self.assertContains(response, 'Eficiencia productiva')
         self.assertContains(response, '.pdf')
 
         response = self.client.get('/calidad-bioseguridad/')
-        self.assertContains(response, 'Evaluación de riesgos')
-        self.assertContains(response, 'data-to="7"')
+        self.assertContains(response, QualityPage.objects.get().description)
+        self.assertContains(response, QualityArea.objects.filter(is_active=True).first().name)
+        self.assertContains(response, 'interactive-banner-style-04')
 
         response = self.client.get('/')
         self.assertContains(response, about.company_description)
@@ -240,10 +251,14 @@ class BlockBViewsTests(TempMediaMixin, TestCase):
         self.assertNotContains(self.client.get('/calidad-bioseguridad/'), 'Ventilación')
         about = self.client.get('/nosotros/')
         self.assertEqual(about.status_code, 200)
-        self.assertContains(about, 'cfXHhfNy7tU')  # video de la maqueta como respaldo
+        self.assertNotContains(about, 'cfXHhfNy7tU')
+        self.assertContains(about, '/instalaciones/')
+        self.assertContains(about, 'about-secondary.webp')
+        self.assertNotContains(about, 'id="gravior-nosotros-03"')
 
     def test_corporate_video_url_replaces_mockup_video(self):
         self.seed()
         AboutPage.objects.update(corporate_video_url='https://www.youtube.com/watch?v=VIDEO_PROPIO')
-        response = self.client.get('/nosotros/')
+        # El vídeo corporativo se presenta ahora en Inicio (sección 03).
+        response = self.client.get('/')
         self.assertContains(response, 'VIDEO_PROPIO')

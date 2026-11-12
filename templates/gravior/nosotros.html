@@ -4,7 +4,8 @@
 {% block content %}
         {% if about %}
         <!-- start page title -->
-        <section class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-01 | Cabecera / Introducción de la empresa -->
+        <section id="gravior-nosotros-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
             <div class="container">
                 <div class="row justify-content-center small-screen">
                     <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
@@ -12,41 +13,42 @@
                         <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ about.intro }}<span class="text-base-color">.</span></h2>
                     </div>
                     <div class="col-md-6">
-                        <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" style="background-image: url('{{ about.main_image.url }}');"></div>
+                        <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" style="background-image: url('{% if about.main_image %}{{ about.main_image.url }}{% else %}{% static 'crafto/gravior/about/about-main.webp' %}{% endif %}');"></div>
                     </div>
                 </div>
             </div>
         </section>
         <!-- end page title -->
         <!-- start section -->
-        <section class="position-relative pb-0">
+        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-02 | Nuestra visión / Propuesta de valor -->
+        <section id="gravior-nosotros-02" class="position-relative pb-0">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-lg-6 col-xl-6 order-2 order-lg-1 align-self-end position-relative" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <img src="{% if about.secondary_image %}{{ about.secondary_image.url }}{% else %}{{ about.main_image.url }}{% endif %}" alt="{{ about.page_title }}" />
-                        <img src="https://placehold.co/280x280" alt="" class="position-absolute right-minus-20px top-100px lg-w-45 lg-top-60px md-w-35 md-right-100px sm-right-20px xs-right-0px" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" />
+                        <img src="{% if about.secondary_image %}{{ about.secondary_image.url }}{% else %}{% static 'crafto/gravior/about/about-secondary.webp' %}{% endif %}" alt="{{ about.page_title }}" />
+                        <img src="{% static 'crafto/gravior/about/about-decoration-01.webp' %}" alt="" class="position-absolute right-minus-20px top-100px lg-w-45 lg-top-60px md-w-35 md-right-100px sm-right-20px xs-right-0px" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" />
                     </div>
                     <div class="col-lg-6 col-xxl-4 col-xl-5 offset-xl-1 order-1 order-lg-2 md-mb-50px sm-mb-30px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-30px">Nuestra visión</span>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-30px">{{ about.vision_section_label }}</span>
                         <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ about.value_proposition }}<span class="text-base-color">.</span></h2>
                         {% if about.vision %}<p class="mb-30px">{{ about.vision }}</p>{% endif %}
-                        <a href="{% url 'genetica:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">Conoce nuestras soluciones<span class="bg-white"></span></a>
-                        <a href="{% firstof about.corporate_video_url 'https://www.youtube.com/watch?v=cfXHhfNy7tU' %}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray popup-youtube pb-0"><i class="bi bi-play-circle align-middle lh-normal icon-extra-medium me-5px"></i>Conoce nuestras instalaciones</a>
+                        <a href="{% url 'genetica:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ about.solutions_button_text }}<span class="bg-white"></span></a>
                     </div>
                 </div>
             </div>
         </section>
         <!-- end section -->
         {% if about.purpose %}
-        <!-- start section --> 
-        <section class="bg-gradient-very-light-gray border-bottom border-color-extra-medium-gray position-relative pt-20px pb-20px">
-            <img src="https://placehold.co/236x262" class="position-absolute right-0px bottom-90px lg-w-15 md-w-20 d-none d-md-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)" alt="">
+        <!-- start section -->
+        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-03 | Propósito institucional -->
+        <section id="gravior-nosotros-03" class="bg-gradient-very-light-gray border-bottom border-color-extra-medium-gray position-relative pt-20px pb-20px">
+            <img src="{% static 'crafto/gravior/home/respaldo-tecnico.png' %}" class="position-absolute right-0px bottom-90px lg-w-15 md-w-20 d-none d-md-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)" alt="">
             <div class="container">
                 <div class="row align-items-center justify-content-center g-0">
                     <div class="col-auto align-items-center d-block d-sm-flex text-center text-sm-start" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <img src="https://placehold.co/197x87" class="me-5px xs-me-0" alt="" />
+                        <img src="{% static 'crafto/gravior/about/about-purpose-graphic.webp' %}" class="me-5px xs-me-0" alt="" />
                         <div class="ls-0px fs-24 lh-28 fw-500 alt-font text-dark-gray last-paragraph-no-margin">
-                            <p>{{ about.purpose }}<a href="#" aria-label="{{ site_config.company_name }}"><img src="https://placehold.co/120x25" class="h-25px md-h-20px align-middle ms-15px" alt="{{ site_config.company_name }}"></a></p>
+                            <p>{{ about.purpose }}<a href="{% url 'empresa:index' %}" aria-label="{{ site_config.company_name|default:'GRAVIOR' }}"><img src="{{ logo_url }}" class="h-25px md-h-20px align-middle ms-15px" alt="{{ site_config.company_name|default:'GRAVIOR' }}"></a></p>
                         </div>
                     </div>
                 </div>
@@ -57,12 +59,13 @@
         {% endif %}
         {% if corporate_values %}
         <!-- start section -->
-        <section class="pb-0">
+        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-04 | Lo que hacemos / Valores corporativos -->
+        <section id="gravior-nosotros-04" class="pb-0">
             <div class="container">
                 <div class="row justify-content-center mb-3">
                     <div class="col-xl-5 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">Lo que hacemos</h2>
-                        <p>Soluciones pensadas para acompañar la producción avícola de forma integral.</p>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ about.work_title }}</h2>
+                        <p>{{ about.work_description }}</p>
                     </div>
                 </div>
                 <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center" data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration":600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
@@ -72,11 +75,11 @@
                         <div class="rm-rotate-box text-center">
                             <div class="flipper to-left">
                                 <div class="thumb-wrap">
-                                    <div class="front overflow-hidden h-280px border-radius-4px"{% if value.image %} style="background-image:url('{{ value.image.url }}')"{% endif %}> 
+                                    <div class="front overflow-hidden h-280px border-radius-4px" style="background-image:url('{% if value.image %}{{ value.image.url }}{% else %}{% static 'crafto/gravior/about/about-value-default.webp' %}{% endif %}')">
                                     </div>
                                     <div class="back border-radius-4px overflow-hidden">
                                         <div class="box-overlay bg-dark-gray"></div>
-                                        <div class="content-wrap p-40px sm-p-30px last-paragraph-no-margin"> 
+                                        <div class="content-wrap p-40px sm-p-30px last-paragraph-no-margin">
                                             {% if value.icon_class %}<i class="{{ value.icon_class }} icon-extra-large text-white d-inline-block mb-15px"></i>{% endif %}
                                             <p class="text-white opacity-5">{{ value.description }}</p>
                                         </div>
@@ -94,13 +97,14 @@
         <!-- end section -->
         {% endif %}
         <!-- start section -->
-        <section class="position-relative pb-0 z-index-0">
-            <img src="https://placehold.co/180x218" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" >
+        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-05 | Por qué GRAVIOR / Diferenciales -->
+        <section id="gravior-nosotros-05" class="position-relative pb-0 z-index-0" style="margin-bottom: 80px!important;">
+            <img src="{% static 'crafto/gravior/about/a' %}" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" >
             <div class="container">
                 <div class="row">
                     <div class="col-xl-4 col-md-6 col-lg-5 order-2 order-lg-1 pt-70px pb-70px sm-pt-0 sm-pb-40px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">¿Por qué GRAVIOR?</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">Decisiones técnicas con visión productiva<span class="text-base-color">.</span></h2>
+                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ about.why_label }}</span>
+                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ about.why_title }}<span class="text-base-color">.</span></h2>
                         {% if about.client_commitment %}<p class="w-85 xl-w-100">{{ about.client_commitment }}</p>{% endif %}
                         {% with cta=ctas.about_contact %}{% if cta %}
                         <div class="d-flex align-items-center">
@@ -108,9 +112,15 @@
                         </div>
                         {% endif %}{% endwith %}
                     </div>
-                    <div class="col-xl-4 col-md-6 col-lg-3 order-2 order-lg-1 align-self-end text-center" data-anime='{ "scale":[0.9,1], "opacity": [0,1], "duration": 1500, "delay": 100, "staggervalue": 100, "easing": "easeOutQuad" }'>
-                        <img src="https://placehold.co/306x616" alt="" >
-                    </div>
+
+                        <div class="col-xl-4 col-md-6 col-lg-3 order-2 order-lg-1 align-self-end text-center"
+                             data-anime='{ "scale":[0.9,1], "opacity":[0,1], "duration":1500, "delay":100, "staggervalue":100, "easing":"easeOutQuad" }'>
+                            <img
+                                src="{% if about.why_image %}{{ about.why_image.url }}{% else %}{% static 'crafto/gravior/about/pollito.png' %}{% endif %}"
+                                alt="{{ about.why_title|default:'GRAVIOR - Calidad y confianza' }}"
+                                class="img-fluid">
+                        </div>
+
                     <div class="col-md-12 col-lg-4 order-1 order-lg-2 pt-70px pb-70px md-pt-0 sm-pb-40px">
                         <div class="accordion accordion-style-01" id="accordion-style-01" data-active-icon="fa-angle-down" data-inactive-icon="fa-angle-right" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                             {% for differential in differentials %}
@@ -135,34 +145,5 @@
             </div>
         </section>
         <!-- end section -->
-        {% if statistics %}
-        <!-- start section -->
-        <section class="border-top border-color-extra-medium-gray half-section">
-            <div class="container">
-{% include "includes/statistics.html" %}
-            </div>
-        </section>
-        <!-- end section -->
-        {% endif %}
-        <!-- start section -->
-        <section class="p-0 position-relative">
-            <img src="https://placehold.co/110x297" class="position-absolute left-0px top-minus-100px d-none d-lg-block" alt="">
-            <div class="container-fluid p-0">
-                <div class="row g-0">
-                    <div class="col-12">
-                        <img src="https://placehold.co/1920x793" class="w-100" alt="" >
-                    </div>
-                </div>
-                <div class="container position-relative xs-pe-0 xs-ps-0">
-                    <div class="row g-0 justify-content-center align-items-center">
-                        <div class="col-md-12 col-xxl-10 col-xl-11 text-center position-absolute xs-position-relative bottom-130px lg-bottom-20px xs-bottom-0px border-radius-6px box-shadow-double-large bg-white p-25px last-paragraph-no-margin xs-border-radius-0">
-                            <h5 class="ls-minus-1px alt-font text-dark-gray d-inline-block align-middle mb-0"><img src="https://placehold.co/88x88" class="align-middle h-50px me-15px" alt="" >Conocimiento aplicado para acompañar el desarrollo avícola</h5>
-                            <div class="separator-line-1px bg-extra-medium-gray d-inline-block align-middle w-130px ms-20px me-20px mt-5px d-none d-lg-inline-block"></div>
-                            <a href="{% url 'equipo:index' %}" class="fs-32 lh-32 ls-minus-1px alt-font text-dark-gray d-inline-block align-middle">Conoce nuestro equipo técnico<i class="fa-solid fa-arrow-right align-middle icon-small ms-5px"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- end section -->
+
 {% endblock %}

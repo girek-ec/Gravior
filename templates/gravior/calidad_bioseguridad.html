@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<!-- ============================================================
+     CA-01 | PORTADA PRINCIPAL
+     Modelo: QualityPage
+     Campos: page_title, intro, main_image
+     ============================================================ -->
+<section id="gravior-calidad-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <!-- CA-01.A | Títulos principales -->
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ quality_page.page_title|default:"Calidad y bioseguridad" }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ quality_page.intro|default:"Calidad y bioseguridad que generan confianza" }}<span class="text-base-color">.</span></h2>
+            </div>
+            <!-- CA-01.B | Fotografía principal -->
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ quality_page.page_title|default:'Calidad y bioseguridad' }}" style="background-image: url('{% if quality_page.main_image %}{{ quality_page.main_image.url }}{% else %}{% static 'crafto/gravior/quality/placeholder-hero.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN CA-01 | PORTADA PRINCIPAL -->
+<!-- ============================================================
+     CA-02 | NUESTRO COMPROMISO
+     Modelo: QualityPage
+     Campos: decoration_image, intro_image, intro_eyebrow,
+     intro_heading, description, quality_commitment,
+     biosecurity_approach, cta_text, cta_url,
+     secondary_cta_text, secondary_cta_url, proof_image,
+     proof_highlight, proof_caption
+     ============================================================ -->
+<section id="gravior-calidad-02" class="position-relative">
+    <!-- CA-02.A | Imagen decorativa con animación -->
+    <img src="{% if quality_page.decoration_image %}{{ quality_page.decoration_image.url }}{% else %}{% static 'crafto/gravior/quality/placeholder-decoration.png' %}{% endif %}" class="position-absolute left-0px bottom-30px d-none d-lg-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" aria-hidden="true">
+    <div class="container">
+        <div class="row align-items-center">
+            <!-- CA-02.B | Fotografía introductoria -->
+            <div class="col-lg-6 md-mb-30px text-center" data-anime='{ "opacity": [0,1], "duration": 1000, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <img src="{% if quality_page.intro_image %}{{ quality_page.intro_image.url }}{% else %}{% static 'crafto/gravior/genetics/bio2.png' %}{% endif %}" class="img-fluid" alt="{{ quality_page.intro_heading|default:'Compromiso con la calidad y bioseguridad' }}" loading="lazy">
+            </div>
+            <!-- CA-02.C | Textos corporativos -->
+            <div class="col-xl-5 col-lg-6 offset-xl-1" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ quality_page.intro_eyebrow|default:"Nuestro compromiso" }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ quality_page.intro_heading|default:"Comprometidos con la calidad y la bioseguridad" }}<span class="text-base-color">.</span></h2>
+                <p class="w-85 mb-30px xl-w-100">{% firstof quality_page.description quality_page.quality_commitment quality_page.biosecurity_approach "Un enfoque basado en calidad, bioseguridad y eficiencia productiva para nuestros clientes." %}</p>
+                <!-- CA-02.D | Botones de contacto -->
+                <a href="{{ quality_page.cta_url|default:'/contacto/' }}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ quality_page.cta_text|default:"Solicitar información" }}<span class="bg-white"></span></a>
+                <!-- CA-02.E | Franja inferior de respaldo corporativo -->
+                <div class="h-1px w-100 bg-extra-medium-gray mt-40px mb-20px md-mt-30px md-mb-10px"></div>
+                <div class="d-sm-flex align-items-center text-center text-sm-start">
+                    <div class="me-15px flex-shrink-0 xs-me-0">
+                        <img src="{% if quality_page.proof_image %}{{ quality_page.proof_image.url }}{% else %}{% static 'crafto/gravior/genetics/bio.webp' %}{% endif %}" alt="" loading="lazy">
+                    </div>
+                    <div class="fs-22 lh-26 fw-500 alt-font text-dark-gray w-40 xs-w-100"><span class="fw-700">{{ quality_page.proof_highlight|default:"Compromiso" }}</span> {{ quality_page.proof_caption|default:"con calidad y bioseguridad en cada etapa." }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN CA-02 | NUESTRO COMPROMISO -->
+<!-- ============================================================
+     CA-03 | ÁREAS DE CALIDAD Y BIOSEGURIDAD
+     Modelos: QualityPage y QualityArea
+     QualityPage: cards_heading, cards_description
+     QualityArea: image, icon_image, icon_class, name,
+     card_description, description, link_url
+     ============================================================ -->
+<section id="gravior-calidad-03" class="pt-0">
+    <div class="container">
+        <!-- CA-03.A | Encabezado de tarjetas -->
+        <div class="row justify-content-center mb-3">
+            <div class="col-lg-5 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ quality_page.cards_heading|default:"Calidad y bioseguridad" }}</h2>
+                <p>{{ quality_page.cards_description|default:"Nuestro enfoque en los procesos de producción avícola." }}</p>
+            </div>
+        </div>
+        <!-- CA-03.B | Tarjetas dinámicas de QualityArea -->
+
+<div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale":[0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
+    {% for area in quality_areas %}
+    <!-- CA-03.C | Inicio de tarjeta dinámica -->
+    <div class="col{% if forloop.counter <= 3 %} mb-30px{% elif forloop.counter == 4 %} lg-mb-30px{% elif forloop.counter == 5 %} sm-mb-30px{% endif %}">
+        <div class="interactive-banner-style-04 transition-inner-all">
+            <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
+                <!-- Fotografía principal de la tarjeta -->
+                <img src="{% if area.image %}{{ area.image.url }}{% else %}{% static 'crafto/gravior/quality/placeholder-card.webp' %}{% endif %}" alt="{{ area.name }}" loading="lazy">
+                <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
+                <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
+                    <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
+                        <div class="position-relative z-index-1">
+
+                            <!-- CA-03.E | Nombre, descripción y enlace -->
+                            <a href="{{ area.link_url|default:quality_page.cta_url|default:'/contacto/' }}" class="d-block alt-font fw-500 text-white text-dark-gray-hover box-title fs-24 mb-5px">{{ area.name }}</a>
+                            <p class="text-white opacity-6 fw-500">{{ area.card_description|default:area.description|truncatechars:135 }}</p>
+                            <a href="{{ area.link_url|default:quality_page.cta_url|default:'/contacto/' }}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="Más información sobre {{ area.name }}"><i class="fa-solid fa-arrow-right text-dark-gray icon-small" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="box-overlay bg-base-color border-radius-6px"></div>
+                    </div>
+                    <!-- CA-03.F | Nombre inferior de la tarjeta -->
+                    <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ area.name }}</div>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+    <!-- CA-03.C | Fin de tarjeta dinámica -->
+    {% endfor %}
+</div>
+
+    </div>
+</section>
+<!-- FIN CA-03 | ÁREAS DE CALIDAD Y BIOSEGURIDAD -->
+{% endblock content %}

@@ -1,0 +1,35 @@
+{% extends "gravior/buzon/base.html" %}
+{% block title %}{{ contact_message.name }} | Buzón GRAVIOR{% endblock %}
+{% block heading %}Detalle del mensaje{% endblock %}
+{% block subheading %}Consulta recibida desde el formulario web{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'contacto:buzon' %}">← Volver a la bandeja</a>
+<div class="detail-grid">
+    <article class="message-card">
+        <div class="message-head">
+            <div><h2>{{ contact_message.name }}</h2><p>{{ contact_message.email }}{% if contact_message.company %} · {{ contact_message.company }}{% endif %}</p></div>
+            <div class="meta">{{ contact_message.created_at|date:"d/m/Y H:i" }}<br>{% if contact_message.is_answered %}<span class="badge badge-green">Respondido</span>{% elif contact_message.is_archived %}<span class="badge badge-gray">Archivado</span>{% else %}<span class="badge badge-wine">Pendiente</span>{% endif %}</div>
+        </div>
+        <div class="message-body">{{ contact_message.message }}</div>
+        <div class="action-row">
+            <a class="btn btn-wine" href="mailto:{{ contact_message.email }}?subject=Respuesta%20a%20su%20consulta%20en%20GRAVIOR">Responder por correo</a>
+            {% if whatsapp_url %}<a class="btn btn-light" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Abrir WhatsApp</a>{% endif %}
+            <form action="{% url 'contacto:buzon_action' contact_message.pk %}" method="post">{% csrf_token %}{% if contact_message.is_answered %}<input type="hidden" name="action" value="pending"><button class="btn btn-light" type="submit">Marcar pendiente</button>{% else %}<input type="hidden" name="action" value="answered"><button class="btn btn-light" type="submit">Marcar respondido</button>{% endif %}</form>
+            <form action="{% url 'contacto:buzon_action' contact_message.pk %}" method="post">{% csrf_token %}{% if contact_message.is_read %}<input type="hidden" name="action" value="unread"><button class="btn btn-light" type="submit">Marcar no leído</button>{% else %}<input type="hidden" name="action" value="read"><button class="btn btn-light" type="submit">Marcar leído</button>{% endif %}</form>
+            <form action="{% url 'contacto:buzon_action' contact_message.pk %}" method="post">{% csrf_token %}{% if contact_message.is_archived %}<input type="hidden" name="action" value="restore"><button class="btn btn-dark" type="submit">Restaurar</button>{% else %}<input type="hidden" name="action" value="archive"><button class="btn btn-dark" type="submit">Archivar</button>{% endif %}</form>
+        </div>
+    </article>
+    <aside class="info-card">
+        <h3>Información del contacto</h3>
+        <div class="info-item"><span>Motivo</span>{{ contact_message.reason.name|default:"Consulta general" }}</div>
+        <div class="info-item"><span>Nombre</span>{{ contact_message.name }}</div>
+        {% if contact_message.company %}<div class="info-item"><span>Empresa</span>{{ contact_message.company }}</div>{% endif %}
+        {% if contact_message.position %}<div class="info-item"><span>Cargo</span>{{ contact_message.position }}</div>{% endif %}
+        {% if contact_message.city %}<div class="info-item"><span>Ciudad</span>{{ contact_message.city }}</div>{% endif %}
+        <div class="info-item"><span>Correo</span><a href="mailto:{{ contact_message.email }}">{{ contact_message.email }}</a></div>
+        {% if contact_message.phone %}<div class="info-item"><span>Teléfono</span><a href="tel:{{ contact_message.phone }}">{{ contact_message.phone }}</a></div>{% endif %}
+        {% if contact_message.whatsapp %}<div class="info-item"><span>WhatsApp</span>{{ contact_message.whatsapp }}</div>{% endif %}
+        <div class="info-item"><span>Privacidad</span>{% if contact_message.privacy_accepted %}Aceptada{% else %}No registrada{% endif %}</div>
+    </aside>
+</div>
+{% endblock %}

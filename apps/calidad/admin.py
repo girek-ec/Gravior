@@ -7,19 +7,50 @@ from .models import QualityArea, QualityPage, QualityStep
 
 @admin.register(QualityPage)
 class QualityPageAdmin(SingletonAdminMixin, admin.ModelAdmin):
-    readonly_fields = ('main_preview', 'created_at', 'updated_at')
+    readonly_fields = (
+        'main_preview', 'intro_preview', 'decoration_preview', 'proof_preview', 'created_at', 'updated_at'
+    )
     fieldsets = (
-        ('Cabecera', {'fields': ('page_title', 'intro')}),
-        ('Contenido', {'fields': ('description', ('main_image', 'main_preview'),
-                                  'quality_commitment', 'biosecurity_approach')}),
-        ('Llamado a la acción', {'fields': ('cta_text', 'cta_url')}),
+        ('01 · Cabecera Crafto (960 × 489)', {
+            'fields': ('page_title', 'intro', ('main_image', 'main_preview')),
+        }),
+        ('02 · Presentación (578 × 691)', {
+            'fields': ('intro_eyebrow', 'intro_heading', ('intro_image', 'intro_preview'), 'description'),
+        }),
+        ('03 · Botones', {
+            'fields': (('cta_text', 'cta_url'), ('secondary_cta_text', 'secondary_cta_url')),
+        }),
+        ('04 · Respaldo inferior (197 × 87)', {
+            'fields': (('proof_image', 'proof_preview'), 'proof_highlight', 'proof_caption'),
+        }),
+        ('05 · Cabecera de tarjetas', {
+            'fields': ('cards_heading', 'cards_description'),
+        }),
+        ('06 · Imagen decorativa lateral (110 × 297)', {
+            'classes': ('collapse',), 'fields': (('decoration_image', 'decoration_preview'),),
+        }),
+        ('Contenido existente · preservado', {
+            'classes': ('collapse',), 'fields': ('quality_commitment', 'biosecurity_approach'),
+        }),
         ('SEO', {'fields': ('seo_title', 'seo_description')}),
         ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
     )
 
-    @admin.display(description='vista previa')
+    @admin.display(description='vista previa · cabecera')
     def main_preview(self, obj):
-        return image_preview(obj.main_image)
+        return image_preview(obj.main_image, height=70)
+
+    @admin.display(description='vista previa · presentación')
+    def intro_preview(self, obj):
+        return image_preview(obj.intro_image, height=85)
+
+    @admin.display(description='vista previa · decoración')
+    def decoration_preview(self, obj):
+        return image_preview(obj.decoration_image, height=75)
+
+    @admin.display(description='vista previa · respaldo')
+    def proof_preview(self, obj):
+        return image_preview(obj.proof_image, height=50)
 
 
 class QualityStepInline(admin.TabularInline):
@@ -30,19 +61,31 @@ class QualityStepInline(admin.TabularInline):
 
 @admin.register(QualityArea)
 class QualityAreaAdmin(admin.ModelAdmin):
-    list_display = ('image_preview', 'name', 'icon_class', 'order', 'is_active')
+    list_display = ('image_preview', 'icon_preview', 'name', 'icon_class', 'order', 'is_active')
     list_display_links = ('image_preview', 'name')
     list_editable = ('order', 'is_active')
     list_filter = ('is_active',)
-    search_fields = ('name', 'description')
+    search_fields = ('name', 'description', 'card_description')
     prepopulated_fields = {'slug': ('name',)}
-    readonly_fields = ('image_preview',)
-    fields = ('name', 'slug', 'description', 'icon_class', ('image', 'image_preview'), 'order', 'is_active')
+    readonly_fields = ('image_preview', 'icon_preview')
+    fieldsets = (
+        ('Tarjeta interactiva Crafto', {
+            'fields': ('name', 'slug', 'description', 'card_description', 'link_url'),
+        }),
+        ('Fotografía 600 × 672 e icono 108 × 102', {
+            'fields': (('image', 'image_preview'), ('icon_image', 'icon_preview'), 'icon_class'),
+        }),
+        ('Publicación y orden', {'fields': ('order', 'is_active')}),
+    )
     inlines = (QualityStepInline,)
 
-    @admin.display(description='imagen')
+    @admin.display(description='foto')
     def image_preview(self, obj):
         return image_preview(obj.image, height=50)
+
+    @admin.display(description='icono')
+    def icon_preview(self, obj):
+        return image_preview(obj.icon_image, height=45)
 
 
 @admin.register(QualityStep)
