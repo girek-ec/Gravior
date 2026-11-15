@@ -72,6 +72,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -180,12 +181,11 @@ USE_TZ = True
 # Archivos estáticos (assets de Crafto en static/)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Archivos subidos desde el admin (subcarpetas por módulo dentro de media/)
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
@@ -224,3 +224,7 @@ CONTACT_RATE_WINDOW = int(os.getenv('CONTACT_RATE_WINDOW', '3600'))
 # Dominio público canónico para enlaces SEO y tarjetas sociales (sin barra final).
 # Ej.: SEO_SITE_URL=https://www.dominio.com; si está vacío usa el host de la petición.
 SEO_SITE_URL = os.getenv('SEO_SITE_URL', '').strip().rstrip('/')
+
+# Permite servir MEDIA mediante Django cuando se habilite expresamente.
+# Solución temporal; para tráfico elevado se recomienda servir MEDIA con Nginx.
+SERVE_MEDIA_WITH_DJANGO = env_bool('SERVE_MEDIA_WITH_DJANGO', default=False)
