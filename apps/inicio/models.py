@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 from django.core.exceptions import ValidationError
 
@@ -95,7 +96,7 @@ class ProcessStep(TimeStampedModel):
         return f'{self.number} · {self.title}'
 
 
-class HomePageContent(SingletonModel, TimeStampedModel):
+class HomePageContent(PageSEOFields, SingletonModel, TimeStampedModel):
     """Contenido exclusivo de Inicio IN-02/03/04, sin duplicar AboutPage."""
 
     marquee_message_1 = models.CharField('IN-02 · Mensaje 1', max_length=110, default='Genética avícola de alto valor')

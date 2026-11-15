@@ -2,87 +2,90 @@
 {% load static %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
+<style>
+/* PR-03 | Fotografía lateral y hover corporativo, sin modificar CSS Crafto */
+#gravior-productos-03 .gravior-product-body { --franja-ancho: 120px; padding-right: 145px !important; }
+#gravior-productos-03 .gravior-product-side { width: var(--franja-ancho) !important; background-image: var(--gravior-side-image) !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; filter: none !important; opacity: 1 !important; mix-blend-mode: normal !important; z-index: 2; }
+#gravior-productos-03 .pricing-table-style-10:hover .gravior-product-side { background-image: linear-gradient(rgba(136,41,32,.28),rgba(136,41,32,.28)),var(--gravior-side-image) !important; filter: none !important; opacity: 1 !important; }
+@media (max-width:767px) { #gravior-productos-03 .gravior-product-body { --franja-ancho: 85px; padding-right: 100px !important; } }
+</style>
 {% endblock %}
 {% block content %}
-<!-- PR-01 | Portada: título y fotografía dinámica con respaldo estático -->
-        <section id="gravior-productos-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
-            <div class="container">
-                <div class="row justify-content-center small-screen">
-                    <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Productos</h1>
-                        <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 xl-w-85 mb-0 lg-w-100 sm-w-70 xs-w-100 lg-fs-60">Soluciones avícolas presentadas de forma clara y profesional<span class="text-base-color">.</span></h2>
+<!-- PR-01 | Portada de productos -->
+<section id="gravior-productos-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
+    <div class="container">
+        <div class="row justify-content-center small-screen">
+            <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Productos</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 xl-w-85 mb-0 lg-w-100 sm-w-70 xs-w-100 lg-fs-60">Soluciones avícolas presentadas de forma clara y profesional<span class="text-base-color">.</span></h2>
+            </div>
+            <div class="col-md-6">
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="Productos GRAVIOR" style="background-image: url('{% if hero_image %}{{ hero_image.url }}{% else %}{% static 'gravior/products/placeholder-hero.webp' %}{% endif %}');"></div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- PR-02 | Propuesta -->
+<section id="gravior-productos-02">
+    <div class="container">
+        <div class="row">
+            <div class="col-xxl-3 col-lg-4 md-mb-30px">
+                <h2 class="fw-700 alt-font text-dark-gray mb-0" data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>Nuestra propuesta de productos<span class="text-base-color">.</span></h2>
+            </div>
+            <div class="col-lg-8 offset-xxl-1">
+                <div class="row row-cols-1 row-cols-md-2">
+                    <div class="col">
+                        <ul class="p-0 m-0 list-style-02 fw-500 text-dark-gray" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                            {% for text in proposal_left %}<li class="pb-5px"><i class="feather icon-feather-arrow-right-circle fs-20 text-base-color me-10px"></i>{{ text }}</li>{% endfor %}
+                        </ul>
                     </div>
-                    <div class="col-md-6">
-                        <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="Productos GRAVIOR" style="background-image: url('{% if hero_image %}{{ hero_image.url }}{% else %}{% static 'gravior/products/placeholder-hero.webp' %}{% endif %}');"></div>
+                    <div class="col">
+                        <ul class="p-0 m-0 list-style-02 fw-500 text-dark-gray" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                            {% for text in proposal_right %}<li class="pb-5px"><i class="feather icon-feather-arrow-right-circle fs-20 text-base-color me-10px"></i>{{ text }}</li>{% endfor %}
+                        </ul>
                     </div>
                 </div>
             </div>
-        </section>
-        <!-- Fin PR-01 -->
-        <!-- PR-02 | Propuesta de productos: textos procedentes de la vista -->
-        <section id="gravior-productos-02">
-            <div class="container">
-                <div class="row">
-                    <div class="col-xxl-3 col-lg-4 md-mb-30px">
-                        <h2 class="fw-700 alt-font text-dark-gray mb-0" data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>Nuestra propuesta de productos<span class="text-base-color">.</span></h2>
+        </div>
+    </div>
+</section>
+<!-- PR-03 | Tarjetas de productos -->
+<section id="gravior-productos-03" class="pt-0">
+    <div class="container">
+        {% if product_categories %}
+        <nav class="d-flex justify-content-center flex-wrap gap-2 mb-35px" aria-label="Filtrar productos por categoría">
+            <a href="{% url 'productos:index' %}#gravior-productos-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">Todos</a>
+            {% for category in product_categories %}<a href="{% url 'productos:index' %}?categoria={{ category.slug }}#gravior-productos-03" class="btn btn-small btn-round-edge {% if selected_category.pk == category.pk %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">{{ category.name }}</a>{% endfor %}
+        </nav>
+        {% endif %}
+        <div class="row row-cols-1 row-cols-lg-2 justify-content-center" data-anime='{"el": "childs", "translateX": [-30, 0], "opacity": [0,1], "delay": 500, "staggervalue": 100, "easing": "easeOutQuad" }'>
+            {% for card in product_cards %}
+            <!-- PR-03.A | Tarjeta dinámica -->
+            <div class="col pricing-table-style-10{% if card.product.is_featured %} position-relative{% endif %}{% if not forloop.last %} md-mb-30px{% endif %}">
+                {% if card.product.is_featured %}<div class="popular-label fs-20 fw-600 alt-font text-uppercase text-white bg-base-color box-shadow-double-large border-radius-100">Destacado</div>{% endif %}
+                <div class="gravior-product-body bg-very-light-gray p-50px lg-p-25px{% if not card.product.is_featured %} sm-mb-50px{% endif %} border-radius-6px overflow-hidden position-relative">
+                    <!-- PR-03.A | Logo REAL desde Genética; no requiere card.brand_logo_url -->
+                    {% if card.product.genetic_line.brand_logo %}
+                    <div class="d-flex align-items-center mb-25px position-relative" style="width:150px;max-width:100%;height:65px;z-index:3;">
+                        <img src="{{ card.product.genetic_line.brand_logo.url }}" alt="Logo de {{ card.product.genetic_line.brand_name|default:card.product.genetic_line.name }}" style="display:block;width:100%;height:100%;object-fit:contain;object-position:left center;" loading="lazy">
                     </div>
-                    <div class="col-lg-8 offset-xxl-1">
-                        <div class="row row-cols-1 row-cols-md-2">
-                            <div class="col">
-                                <ul class="p-0 m-0 list-style-02 fw-500 text-dark-gray" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                                    {% for text in proposal_left %}
-                                    <li class="pb-5px"><i class="feather icon-feather-arrow-right-circle fs-20 text-base-color me-10px"></i>{{ text }}</li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                            <div class="col">
-                                <ul class="p-0 m-0 list-style-02 fw-500 text-dark-gray" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                                    {% for text in proposal_right %}
-                                    <li class="pb-5px"><i class="feather icon-feather-arrow-right-circle fs-20 text-base-color me-10px"></i>{{ text }}</li>
-                                    {% endfor %}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    {% endif %}
+                    <h2 class="h1 {% if card.product.is_featured %}lh-50{% else %}ls-minus-1px{% endif %} fw-700 alt-font text-dark-gray mb-0">{{ forloop.counter|stringformat:"02d" }}</h2>
+                    <span class="d-block mb-20px text-uppercase fs-15 fw-600 text-dark-gray">{{ card.product.name }}</span>
+                    <ul class="list-style-02 p-0 mb-30px fw-500">
+                        {% for point in card.points %}
+                        <li class="pb-10px text-dark-gray"><span class="d-flex align-items-center justify-content-center box-shadow-small bg-white h-25px w-25px border-radius-100 me-10px mt-5px"><i class="bi bi-check icon-small text-green"></i></span>{% if point.href %}<a href="{{ point.href }}" target="_blank" rel="noopener noreferrer" class="text-dark-gray text-decoration-none">{{ point.text|truncatechars:100 }}</a>{% else %}{{ point.text|truncatechars:100 }}{% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                    <!-- PR-03.A | Consulta individual por producto -->
+                    <a href="{% if card.sales_whatsapp_url %}{{ card.sales_whatsapp_url }}{% elif whatsapp_url %}{{ whatsapp_url }}{% else %}/contacto/{% endif %}"{% if card.sales_whatsapp_url or whatsapp_url %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ card.product.inquiry_button_text|default:"Solicitar información" }}<span class="bg-very-light-gray"></span></a>
+                    <div class="gravior-product-side cover-background position-absolute right-0px top-0px h-100" style="--gravior-side-image: url('{% if card.product.card_side_image %}{{ card.product.card_side_image.url }}{% else %}{% static 'gravior/products/placeholder-card-side.webp' %}{% endif %}');"></div>
                 </div>
             </div>
-        </section>
-        <!-- Fin PR-02 -->
-        <!-- PR-03 | Tarjetas de productos: datos dinámicos y franja lateral con respaldo estático -->
-        <section id="gravior-productos-03" class="pt-0">
-            <div class="container">
-                {% if product_categories %}
-                <nav class="d-flex justify-content-center flex-wrap gap-2 mb-35px" aria-label="Filtrar productos por categoría">
-                    <a href="{% url 'productos:index' %}#gravior-productos-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">Todos</a>
-                    {% for category in product_categories %}
-                    <a href="{% url 'productos:index' %}?categoria={{ category.slug }}#gravior-productos-03" class="btn btn-small btn-round-edge {% if selected_category.pk == category.pk %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">{{ category.name }}</a>
-                    {% endfor %}
-                </nav>
-                {% endif %}
-                <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 justify-content-center" data-anime='{"el": "childs", "translateX": [-30, 0], "opacity": [0,1], "delay": 500, "staggervalue": 100, "easing": "easeOutQuad" }'>
-                    {% for card in product_cards %}
-                    <!-- PR-03.A | Tarjeta dinámica -->
-                    <div class="col pricing-table-style-10{% if card.product.is_featured %} position-relative{% endif %}{% if not forloop.last %} md-mb-30px{% endif %}">
-                        {% if card.product.is_featured %}
-                        <div class="popular-label fs-20 fw-600 alt-font text-uppercase text-white bg-base-color box-shadow-double-large border-radius-100">Destacado</div>
-                        {% endif %}
-                        <div class="bg-very-light-gray p-50px lg-p-25px{% if not card.product.is_featured %} sm-mb-50px{% endif %} border-radius-6px overflow-hidden position-relative">
-                            <span class="fs-14 lh-normal fw-600 text-dark-gray text-uppercase bg-white box-shadow-small border-radius-26px d-inline-block pt-10px pb-10px ps-20px pe-20px mb-30px">{% firstof card.product.reference card.product.category.name %}</span>
-                            <h2 class="h1 {% if card.product.is_featured %}lh-50{% else %}ls-minus-1px{% endif %} fw-700 alt-font text-dark-gray mb-0"><sub class="fs-30 bottom-0px"></sub>{{ forloop.counter|stringformat:"02d" }}</h2>
-                            <span class="d-block mb-20px text-uppercase fs-15 fw-600 text-dark-gray">{{ card.product.name }}</span>
-                            <ul class="list-style-02 p-0 mb-30px fw-500">
-                                {% for point in card.points %}
-                                <li class="pb-10px text-dark-gray"><span class="d-flex align-items-center justify-content-center box-shadow-small bg-white h-25px w-25px border-radius-100 me-10px mt-5px"><i class="bi bi-check icon-small text-green"></i></span>{% if point.href %}<a href="{{ point.href }}" target="_blank" rel="noopener noreferrer" class="text-dark-gray text-decoration-none">{{ point.text|truncatechars:100 }}</a>{% else %}{{ point.text|truncatechars:100 }}{% endif %}</li>
-                                {% endfor %}
-                            </ul>
-                            <a href="{% if whatsapp_url %}{{ whatsapp_url }}{% else %}/contacto/{% endif %}"{% if whatsapp_url %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ card.product.inquiry_button_text|default:"Solicitar información" }}<span class="bg-very-light-gray"></span></a>
-                            <div class="cover-background background-position-center-bottom position-absolute right-0px top-0px h-100 w-65px" style="background-image: url('{% if card.product.card_side_image %}{{ card.product.card_side_image.url }}{% else %}{% static 'gravior/products/placeholder-card-side.webp' %}{% endif %}');"></div>
-                        </div>
-                    </div>
-                    <!-- Fin PR-03.A | Tarjeta dinámica -->
-                    {% endfor %}
-                </div>
-            </div>
-        </section>
-        <!-- Fin PR-03 -->
+            <!-- Fin PR-03.A -->
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- Fin PR-03 -->
 {% endblock %}

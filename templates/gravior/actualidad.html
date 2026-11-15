@@ -1,10 +1,11 @@
+
 {% extends "base.html" %}
 {% load static %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
 {% endblock %}
 {% block content %}
-<!-- AC-01 | Portada | NewsPage: page_title, hero_heading, hero_image -->
+<!-- AC-01 | PORTADA -->
 <section id="gravior-actualidad-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
     <div class="container">
         <div class="row justify-content-center small-screen">
@@ -13,93 +14,205 @@
                 <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 mb-0 lg-w-100">{{ news_page.hero_heading|default:"Noticias, novedades y conocimiento del sector" }}<span class="text-base-color">.</span></h2>
             </div>
             <div class="col-md-6">
-                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ news_page.page_title|default:'Actualidad' }}" style="background-image: url('{% if news_page.hero_image %}{{ news_page.hero_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}');"></div>
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ news_page.page_title|default:'Actualidad' }}" style="background-image:url('{% if news_page.hero_image %}{{ news_page.hero_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}');"></div>
             </div>
         </div>
     </div>
 </section>
 <!-- FIN AC-01 -->
-<!-- AC-02 | Presentación | NewsPage: textos, imágenes, botones y sello -->
-<section id="gravior-actualidad-02" class="position-relative">
-    <img src="{% if news_page.decoration_image %}{{ news_page.decoration_image.url }}{% else %}{% static 'gravior/news/decoration-default.webp' %}{% endif %}" class="position-absolute left-0px bottom-30px d-none d-lg-inline-block" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" aria-hidden="true">
+
+
+<!-- AC-02 | Biblioteca documental PDF. Se conserva ID original por CSS y enlaces existentes. -->
+{% if pdf_documents %}
+<style>
+    /* AC-DOC | Tarjetas compactas */
+    #gravior-actualidad-documentos .grv-pdf-slider {width:100%;overflow:hidden;}
+    #gravior-actualidad-documentos .swiper-slide {min-width:0;height:auto;}
+    #gravior-actualidad-documentos .grv-pdf-card {width:100%;max-width:200px;margin:0 auto;text-align:center;}
+    /* AC-DOC | Portadas cuadradas proporcionales */
+    #gravior-actualidad-documentos .grv-pdf-cover {display:flex;justify-content:center;align-items:center;width:100%;aspect-ratio:1/1;height:auto;background:#f4f4f4;border-radius:6px;overflow:hidden;}
+    #gravior-actualidad-documentos .grv-pdf-cover img {display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s ease;}
+    #gravior-actualidad-documentos .grv-pdf-card:hover .grv-pdf-cover img {transform:scale(1.035);}
+    /* AC-DOC | Títulos y enlaces */
+    #gravior-actualidad-documentos .grv-pdf-title {min-height:42px;margin:10px 0 5px;color:#232323;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:break-word;}
+    #gravior-actualidad-documentos .grv-pdf-link {color:#882920;font-size:12px;font-weight:700;text-decoration:none;}
+    #gravior-actualidad-documentos .grv-pdf-link:hover {text-decoration:underline;}
+    /* AC-DOC | Navegación */
+    #gravior-actualidad-documentos .grv-pdf-nav {display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px;}
+    #gravior-actualidad-documentos .grv-pdf-prev,
+    #gravior-actualidad-documentos .grv-pdf-next {display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #882920;border-radius:50%;background:#fff;color:#882920;cursor:pointer;}
+    #gravior-actualidad-documentos .grv-pdf-prev:hover,
+    #gravior-actualidad-documentos .grv-pdf-next:hover {background:#882920;color:#fff;}
+    #gravior-actualidad-documentos .swiper-button-disabled {opacity:.35;cursor:default;}
+    #gravior-actualidad-documentos .grv-pdf-pagination {position:static;width:auto;}
+    /* AC-DOC | Ajustes móviles */
+    @media (max-width:575px) {
+        #gravior-actualidad-documentos .grv-pdf-title {font-size:12px;min-height:50px;}
+        #gravior-actualidad-documentos .grv-pdf-link {font-size:11px;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+        #gravior-actualidad-documentos .grv-pdf-cover img {transition:none;}
+    }
+</style>
+<section id="gravior-actualidad-documentos" class="pt-50px pb-50px">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6 md-mb-30px text-center" data-anime='{ "opacity": [0,1], "duration": 1000, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                <img src="{% if news_page.intro_image %}{{ news_page.intro_image.url }}{% else %}{% static 'gravior/news/intro-default.webp' %}{% endif %}" class="img-fluid" alt="{{ news_page.intro_heading|default:'Actualidad GRAVIOR' }}" loading="lazy">
+        <!-- AC-DOC.1 | Encabezado -->
+        <div class="row justify-content-center mb-3">
+            <div class="col-lg-7 text-center">
+                <span class="fs-16 fw-600 text-base-color d-block mb-10px">Biblioteca documental</span>
             </div>
-            <div class="col-xl-5 col-lg-6 offset-xl-1" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ news_page.intro_eyebrow|default:"Actualidad GRAVIOR" }}</span>
-                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ news_page.intro_heading|default:"Información para mantenernos conectados con el sector avícola" }}<span class="text-base-color">.</span></h2>
-                <p class="w-85 mb-30px xl-w-100">{{ news_page.intro_description|default:"Compartimos novedades, conocimiento técnico y noticias relevantes para el sector avícola." }}</p>
-                <!-- AC-02.A | Botones administrables -->
-                <a href="{{ news_page.primary_button_url|default:'#gravior-actualidad-03' }}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ news_page.primary_button_text|default:"Ver publicaciones" }}<span class="bg-white"></span></a>
-                <a href="{{ news_page.secondary_button_url|default:'/contacto/' }}" class="btn btn-link hover-text-light btn-extra-large text-dark-gray pb-0"><i class="bi bi-calendar-check lh-normal icon-extra-medium me-10px" aria-hidden="true"></i>{{ news_page.secondary_button_text|default:"Contactarnos" }}</a>
-                <!-- AC-02.B | Franja corporativa sin referencias externas -->
-                <div class="h-1px w-100 bg-extra-medium-gray mt-40px mb-20px md-mt-30px md-mb-10px"></div>
-                <div class="d-sm-flex align-items-center text-center text-sm-start">
-                    <div class="me-15px flex-shrink-0 xs-me-0"><img src="{% if news_page.proof_image %}{{ news_page.proof_image.url }}{% else %}{% static 'gravior/news/proof-default.webp' %}{% endif %}" style="max-width:140px;max-height:90px;object-fit:contain" alt="" loading="lazy"></div>
-                    <div class="fs-22 lh-26 fw-500 alt-font text-dark-gray w-40 xs-w-100"><span class="fw-700">{{ news_page.proof_highlight|default:"GRAVIOR" }}</span> {{ news_page.proof_caption|default:"Información y conocimiento al servicio del sector avícola." }}</div>
+        </div>
+        <!-- AC-DOC.2 | Carrusel responsive: 2, 3, 4, 5, 6 y 7 documentos -->
+<div class="swiper slider-four-slide grv-pdf-slider" data-slider-options='{ "slidesPerView": 2, "spaceBetween": 10, "loop": true, "speed": 3000, "centerInsufficientSlides": true, "watchOverflow": true, "autoplay": { "delay": 6000, "disableOnInteraction": false, "pauseOnMouseEnter": true }, "navigation": { "nextEl": ".grv-pdf-next", "prevEl": ".grv-pdf-prev" }, "pagination": { "el": ".grv-pdf-pagination", "clickable": true }, "keyboard": { "enabled": true, "onlyInViewport": true }, "breakpoints": { "576": { "slidesPerView": 3, "spaceBetween": 12 }, "768": { "slidesPerView": 4, "spaceBetween": 12 }, "992": { "slidesPerView": 5, "spaceBetween": 12 }, "1200": { "slidesPerView": 6, "spaceBetween": 12 }, "1400": { "slidesPerView": 7, "spaceBetween": 12 } }, "effect": "slide" }'>
+            <div class="swiper-wrapper">
+                {% for document in pdf_documents %}
+                <div class="swiper-slide">
+                    <article class="grv-pdf-card">
+                        <!-- AC-DOC.2.A | Portada PDF -->
+                        <a href="{{ document.pdf_file.url }}" target="_blank" rel="noopener noreferrer" class="grv-pdf-cover" aria-label="Ver PDF: {{ document.title }}">
+                            {% if document.cover_image %}
+                            <img src="{{ document.cover_image.url }}" alt="Portada del documento {{ document.title }}" loading="lazy">
+                            {% else %}
+                            <i class="bi bi-file-earmark-pdf fs-40 text-base-color" aria-hidden="true"></i>
+                            {% endif %}
+                        </a>
+                        <!-- AC-DOC.2.B | Título -->
+                        <h3 class="grv-pdf-title">{{ document.title|truncatechars:65 }}</h3>
+                        <!-- AC-DOC.2.C | Enlace -->
+                        <a href="{{ document.pdf_file.url }}" target="_blank" rel="noopener noreferrer" class="grv-pdf-link">
+                            Ver PDF <i class="fa-solid fa-arrow-up-right-from-square ms-5px" aria-hidden="true"></i>
+                        </a>
+                    </article>
                 </div>
+                {% endfor %}
             </div>
+        </div>
+        <!-- AC-DOC.3 | Controles -->
+        <div class="grv-pdf-nav">
+            <button type="button" class="grv-pdf-prev" aria-label="Documento anterior">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="swiper-pagination grv-pdf-pagination"></div>
+            <button type="button" class="grv-pdf-next" aria-label="Siguiente documento">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
 </section>
+{% endif %}
 <!-- FIN AC-02 -->
-<!-- AC-03 | Noticias y artículos reales | NewsPage, Post y PostCategory -->
+
+
+
+
+
+<!-- AC-03 | NOTICIAS Y ARTÍCULOS: ESTILO PORTAFOLIO CRAFTO -->
+<style>
+    /* AC-03 | Filtros */
+    #gravior-actualidad-03 .grv-news-filters {display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;padding:0 0 36px;margin:0;list-style:none;border:0;}
+    #gravior-actualidad-03 .grv-news-filters a {display:inline-block;padding:8px 2px;color:#555;font-size:15px;font-weight:600;text-decoration:none;border-bottom:2px solid transparent;transition:color .25s,border-color .25s;}
+    #gravior-actualidad-03 .grv-news-filters a:hover,#gravior-actualidad-03 .grv-news-filters a.active {color:#882920;border-color: rgb(255 255 255 / 0.35);}
+    /* AC-03 | Cuadrícula */
+    #gravior-actualidad-03 .grv-news-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;list-style:none;padding:0;margin:0;}
+    #gravior-actualidad-03 .grv-news-item {min-width:0;width:auto!important;margin:0!important;float:none!important;}
+    #gravior-actualidad-03 .grv-news-image {position:relative;aspect-ratio:800/635;overflow:hidden;border-radius:6px;background:#efefef;}
+    #gravior-actualidad-03 .grv-news-image > img {display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .4s ease;}
+    /* AC-03 | Efecto hover */
+    #gravior-actualidad-03 .grv-news-hover {position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background: rgb(136 41 32 / 0.11);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;}
+    #gravior-actualidad-03 .grv-news-actions {display:flex;justify-content:center;gap:12px;}
+    #gravior-actualidad-03 .grv-news-action {display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#232323;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .25s ease,background-color .25s ease,color .25s ease;}
+    #gravior-actualidad-03 .grv-news-action:hover {background:#882920;color:#fff;transform:translateY(-3px);}
+    #gravior-actualidad-03 .grv-news-item:hover .grv-news-hover,#gravior-actualidad-03 .grv-news-item:focus-within .grv-news-hover {opacity:1;visibility:visible;}
+    #gravior-actualidad-03 .grv-news-item:hover .grv-news-image > img {transform:scale(1.04);}
+    /* AC-03 | Textos */
+    #gravior-actualidad-03 .grv-news-caption {padding:17px 3px 10px;text-align:center;}
+    #gravior-actualidad-03 .grv-news-title {display:block;color:#232323;font-size:18px;font-weight:600;line-height:1.4;text-decoration:none;}
+    #gravior-actualidad-03 .grv-news-title:hover {color:#882920;}
+    #gravior-actualidad-03 .grv-news-meta {display:block;margin-top:8px;color:#777;font-size:13px;line-height:1.5;}
+    #gravior-actualidad-03 .grv-news-excerpt {margin:8px auto 0;max-width:320px;color:#666;font-size:13px;line-height:1.55;}
+    /* AC-03 | Responsive */
+    @media (max-width:1199px) {#gravior-actualidad-03 .grv-news-grid {grid-template-columns:repeat(3,minmax(0,1fr));}}
+    @media (max-width:991px) {#gravior-actualidad-03 .grv-news-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media (max-width:575px) {#gravior-actualidad-03 .grv-news-grid {grid-template-columns:minmax(0,1fr);gap:20px;}#gravior-actualidad-03 .grv-news-item {max-width:460px;margin:0 auto!important;width:100%!important;}}
+    @media (hover:none) {#gravior-actualidad-03 .grv-news-hover {opacity:1;visibility:visible;background:linear-gradient(to top,rgba(0,0,0,.36),transparent 55%);align-items:flex-end;padding-bottom:12px;}#gravior-actualidad-03 .grv-news-action {width:43px;height:43px;}}
+    @media (prefers-reduced-motion:reduce) {#gravior-actualidad-03 .grv-news-hover,#gravior-actualidad-03 .grv-news-image > img,#gravior-actualidad-03 .grv-news-action {transition:none;}}
+</style>
 <section id="gravior-actualidad-03" class="pt-0">
     <div class="container">
-        <div class="row justify-content-center mb-3">
+        <!-- AC-03.1 | Encabezado -->
+        <div class="row justify-content-center mb-1">
             <div class="col-lg-6 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                 <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-0">{{ news_page.cards_heading|default:"Actualidad" }}</h2>
                 <p>{{ news_page.cards_description|default:"Novedades corporativas, artículos técnicos y noticias del sector." }}</p>
             </div>
         </div>
-        <!-- AC-03.A | Filtro de categorías con publicaciones vigentes -->
+        <!-- AC-03.2 | Filtros dinámicos de Django -->
         {% if post_categories %}
-        <div class="row justify-content-center mb-30px">
-            <div class="col-12 text-center">
-                <a href="{% url 'actualidad:index' %}#gravior-actualidad-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %} mb-10px me-5px">Todas</a>
+        <nav aria-label="Filtrar noticias por categoría">
+            <ul class="grv-news-filters alt-font">
+                <li><a href="{% url 'actualidad:index' %}#gravior-actualidad-03" {% if not selected_category %}class="active" aria-current="page"{% endif %}>Todas</a></li>
                 {% for category in post_categories %}
-                <a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}#gravior-actualidad-03" class="btn btn-small btn-round-edge {% if selected_category.pk == category.pk %}btn-dark-gray{% else %}btn-very-light-gray{% endif %} mb-10px me-5px">{{ category.name }}</a>
+                <li><a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}#gravior-actualidad-03" {% if selected_category.pk == category.pk %}class="active" aria-current="page"{% endif %}>{{ category.name }}</a></li>
                 {% endfor %}
-            </div>
-        </div>
+            </ul>
+        </nav>
         {% endif %}
-        <!-- AC-03.B | Tarjetas dinámicas: no se publican ejemplos ficticios -->
+        <!-- AC-03.3 | Tarjetas dinámicas tipo portafolio -->
         {% if posts %}
-        <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale": [0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
+        <ul class="portfolio-simple grv-news-grid">
             {% for post in posts %}
-            <div class="col mb-30px">
-                <div class="interactive-banner-style-04 transition-inner-all">
-                    <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
+            <li class="grv-news-item transition-inner-all">
+                <article class="portfolio-box">
+                    <!-- Fotografía -->
+                    <div class="portfolio-image grv-news-image">
                         <img src="{% if post.card_image %}{{ post.card_image.url }}{% else %}{% static 'gravior/news/card-default.webp' %}{% endif %}" alt="{{ post.title }}" loading="lazy">
-                        <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
-                        <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
-                            <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
-                                <div class="position-relative z-index-1">
-                                    <span class="d-block text-white fw-600 fs-14 mb-10px">{{ post.category.name }} · {{ post.published_at|date:"d/m/Y" }}</span>
-                                    <a href="{{ post.get_absolute_url }}" class="d-block alt-font fw-500 text-white box-title fs-24">{{ post.title|truncatechars:90 }}</a>
-                                    <p class="text-white opacity-6 fw-500">{{ post.excerpt|truncatechars:135 }}</p>
-                                    <a href="{{ post.get_absolute_url }}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="Leer {{ post.title }}"><i class="fa-solid fa-arrow-right text-dark-gray icon-small" aria-hidden="true"></i></a>
-                                </div>
-                                <div class="box-overlay bg-base-color border-radius-6px"></div>
+                        <!-- Capa roja al pasar el cursor -->
+                        <div class="portfolio-hover grv-news-hover">
+                            <div class="portfolio-icon grv-news-actions">
+                                <!-- Abrir la fotografía completa -->
+                                {% if post.card_image %}
+                                <a href="{{ post.card_image.url }}" target="_blank" rel="noopener noreferrer" class="grv-news-action" title="Ver imagen de {{ post.title }}" aria-label="Ver fotografía de {{ post.title }}">
+                                    <i class="feather icon-feather-search fw-600" aria-hidden="true"></i>
+                                </a>
+                                {% else %}
+                                <a href="{% static 'gravior/news/card-default.webp' %}" target="_blank" rel="noopener noreferrer" class="grv-news-action" title="Ver imagen de {{ post.title }}" aria-label="Ver imagen de {{ post.title }}">
+                                    <i class="feather icon-feather-search fw-600" aria-hidden="true"></i>
+                                </a>
+                                {% endif %}
+                                <!-- Leer el artículo -->
+                                <a href="{{ post.get_absolute_url }}" class="grv-news-action" title="Leer {{ post.title }}" aria-label="Leer {{ post.title }}">
+                                    <i class="feather icon-feather-link fw-600" aria-hidden="true"></i>
+                                </a>
                             </div>
-                            <div class="fs-20 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ post.category.name }}</div>
-                        </figcaption>
-                    </figure>
-                </div>
-            </div>
+                        </div>
+                    </div>
+                    <!-- Textos debajo de la fotografía -->
+                    <div class="portfolio-caption grv-news-caption">
+                        <a href="{{ post.get_absolute_url }}" class="grv-news-title alt-font">{{ post.title|truncatechars:90 }}</a>
+                        <span class="grv-news-meta " style="color: #882920!important;">{{ post.category.name }} · {{ post.published_at|date:"d/m/Y" }}</span>
+
+                    </div>
+                </article>
+            </li>
             {% endfor %}
-        </div>
+        </ul>
         {% else %}
-        <div class="row justify-content-center"><div class="col-lg-8 text-center"><p class="fs-18 mb-0">Aún no hay publicaciones disponibles.</p></div></div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <p class="fs-18 mb-0">Aún no hay publicaciones disponibles.</p>
+            </div>
+        </div>
         {% endif %}
-        <!-- AC-03.C | Paginación del listado, conserva la categoría -->
+        <!-- AC-03.4 | Paginación -->
         {% if is_paginated %}
         <nav class="d-flex justify-content-center mt-30px" aria-label="Páginas de noticias">
-            {% if page_obj.has_previous %}<a class="btn btn-small btn-round-edge btn-dark-gray me-15px" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#gravior-actualidad-03">Anterior</a>{% endif %}
+            {% if page_obj.has_previous %}
+            <a class="btn btn-small btn-round-edge btn-dark-gray me-15px" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#gravior-actualidad-03">Anterior</a>
+            {% endif %}
             <span class="align-self-center fw-600 text-dark-gray">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-            {% if page_obj.has_next %}<a class="btn btn-small btn-round-edge btn-dark-gray ms-15px" href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.next_page_number }}#gravior-actualidad-03">Siguiente</a>{% endif %}
+            {% if page_obj.has_next %}
+            <a class="btn btn-small btn-round-edge btn-dark-gray ms-15px"  href="?{% if selected_category %}categoria={{ selected_category.slug }}&amp;{% endif %}page={{ page_obj.next_page_number }}#gravior-actualidad-03">Siguiente</a>
+            {% endif %}
         </nav>
         {% endif %}
     </div>

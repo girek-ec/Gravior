@@ -11,7 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.actualidad.models import Post, PostCategory
-from apps.contacto.models import ContactChannel, ContactMessage, ContactReason
+from apps.contacto.models import ContactMessage, ContactReason
 
 from .models import CorporateEmail, SiteConfiguration
 from .tests_bloque_b import TempMediaMixin
@@ -213,17 +213,13 @@ class ContactPageTests(TestCase):
             business_hours='Horario de prueba', google_maps_url='https://maps.example.com/lugar')
         CorporateEmail.objects.create(label='Comercial', email='comercial@example.com')
         response = self.client.get(reverse('contacto:index'))
-        # Sin ContactChannel la sección de pestañas no inventa datos; el footer conserva contactos globales.
-        self.assertNotContains(response, 'id="tab_eight1"')
+        # Las pestañas surgen de Configuración general; no dependen de ContactChannel.
+        self.assertContains(response, 'id="tab_eight1"')
         for text in ('mailto:comercial@example.com', 'tel:+593000000001',
                      'https://wa.me/593000000000', 'https://maps.example.com/lugar', 'Horario de prueba'):
             self.assertContains(response, text)
 
-        # Los canales editoriales autorizados sí aparecen como pestañas públicas.
-        ContactChannel.objects.create(name='Comercial', email='comercial@example.com',
-                                      phone='+593 00 000 0001', order=1)
-        response = self.client.get(reverse('contacto:index'))
-        self.assertContains(response, 'id="tab_eight1"')
+        # El correo comercial proviene únicamente de CorporateEmail.
         self.assertContains(response, 'mailto:comercial@example.com')
 
 

@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 from apps.core.image_utils import optimize_uploaded_image
 from apps.core.models import SingletonModel, TimeStampedModel
@@ -5,7 +6,7 @@ from apps.core.validators import image_validators
 
 ICON_HELP = ('Clase de icono incluida en la plantilla (Bootstrap Icons, Font Awesome o Line Icons), por ejemplo "bi bi-shield-check".')
 
-class AboutPage(SingletonModel, TimeStampedModel):
+class AboutPage(PageSEOFields, SingletonModel, TimeStampedModel):
     """Contenido administrable de la página Quiénes somos, respetando la maqueta Crafto existente."""
     page_title = models.CharField('título de página', max_length=80, default='Nosotros')
     intro = models.TextField('introducción', max_length=300, help_text='Frase principal de la cabecera de Nosotros y del bloque "Sobre GRAVIOR" del inicio.')

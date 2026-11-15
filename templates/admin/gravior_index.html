@@ -1,9 +1,0 @@
-{% extends 'admin/index.html' %}
-{% block content %}
-<div style="max-width:900px;padding:18px;margin-bottom:22px;border:1px solid var(--hairline-color,#ddd);border-left:5px solid #882920;border-radius:8px;background:var(--body-bg,#fff)">
-  <h2 style="margin:0 0 8px">GRAVIOR · Contenido Web</h2>
-  <p style="margin-bottom:14px">Entra a una página, elige su sección y edita el contenido correspondiente. También puedes usar los modelos originales de Django Admin que aparecen abajo.</p>
-  <a class="button" href="{% url 'admin:gravior_content_web' %}">Abrir panel por páginas y secciones</a>
-</div>
-{{ block.super }}
-{% endblock %}

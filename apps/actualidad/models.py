@@ -1,4 +1,6 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
+from django.core.validators import FileExtensionValidator
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
@@ -29,7 +31,7 @@ class PublishedPostQuerySet(models.QuerySet):
         return self.filter(is_published=True, published_at__lte=timezone.now(), category__is_active=True)
 
 
-class Post(PostImageMixin, SlugFromNameMixin, TimeStampedModel):
+class Post(PageSEOFields, PostImageMixin, SlugFromNameMixin, TimeStampedModel):
     IMAGE_FIELDS = ('main_image', 'thumbnail')
     slug_source = 'title'
 
@@ -81,7 +83,35 @@ class Post(PostImageMixin, SlugFromNameMixin, TimeStampedModel):
         return [block for block in blocks if block]
 
 
-class NewsPage(PostImageMixin, TimeStampedModel):
+
+# DOCUMENTOS PDF | Colección independiente de las noticias.
+class PDFDocument(PostImageMixin, TimeStampedModel):
+    """Título, portada y PDF visibles en el carrusel de Actualidad."""
+    IMAGE_FIELDS = ('cover_image',)
+
+    title = models.CharField('título del documento', max_length=160)
+    cover_image = models.ImageField(
+        'imagen de portada', upload_to='blog/documents/covers/',
+        help_text='Portada que se muestra en el carrusel. Se procesa con PostImageMixin.'
+    )
+    pdf_file = models.FileField(
+        'archivo PDF', upload_to='blog/documents/pdfs/',
+        validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
+        help_text='Archivo .pdf que se abrirá al hacer clic en Ver PDF.'
+    )
+    order = models.PositiveIntegerField('orden de aparición', default=0)
+    is_active = models.BooleanField('visible en la web', default=True)
+
+    class Meta:
+        verbose_name = 'documento PDF'
+        verbose_name_plural = 'documentos PDF'
+        ordering = ['order', 'pk']
+
+    def __str__(self):
+        return self.title
+
+
+class NewsPage(PageSEOFields, PostImageMixin, TimeStampedModel):
     """Contenido administrable de Actualidad, secciones AC-01, AC-02 y AC-03."""
     IMAGE_FIELDS = ('hero_image', 'decoration_image', 'intro_image', 'proof_image')
     # AC-01 | Cabecera
@@ -119,6 +149,7 @@ class NewsPage(PostImageMixin, TimeStampedModel):
 
 @receiver(post_delete, sender=Post)
 @receiver(post_delete, sender=NewsPage)
+@receiver(post_delete, sender=PDFDocument)
 def delete_news_images_on_delete(sender, instance, **kwargs):
     for field_name in instance.IMAGE_FIELDS:
         f = getattr(instance, field_name)

@@ -69,6 +69,88 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
         'mensaje inicial de WhatsApp', max_length=200, blank=True,
         help_text='Texto que aparece escrito al abrir el chat.')
     whatsapp_enabled = models.BooleanField('mostrar botón de WhatsApp', default=True)
+    # CG-WA-01 | WhatsApp por departamento
+    whatsapp_sales_number = models.CharField(
+        'WhatsApp · Ventas', max_length=30, blank=True,
+        validators=[validate_phone]
+    )
+    whatsapp_general_image = models.ImageField(
+        'Imagen de WhatsApp · Información general', upload_to='site/whatsapp/', blank=True,
+        help_text='CO-02 · Contacto. Si queda vacía, utiliza el respaldo STATIC gravior/contact/contacto.webp.'
+    )
+    whatsapp_sales_message = models.CharField(
+        'Mensaje predeterminado · Ventas', max_length=500, blank=True
+    )
+    whatsapp_sales_image = models.ImageField(
+        'Imagen de WhatsApp · Ventas', upload_to='site/whatsapp/', blank=True,
+        help_text='CO-02 · Contacto. Si queda vacía, utiliza el respaldo STATIC gravior/contact/contacto.webp.'
+    )
+    whatsapp_administration_number = models.CharField(
+        'WhatsApp · Administración', max_length=30, blank=True,
+        validators=[validate_phone]
+    )
+    whatsapp_administration_message = models.CharField(
+        'Mensaje predeterminado · Administración', max_length=500, blank=True
+    )
+    whatsapp_administration_image = models.ImageField(
+        'Imagen de WhatsApp · Administración', upload_to='site/whatsapp/', blank=True,
+        help_text='CO-02 · Contacto. Si queda vacía, utiliza el respaldo STATIC gravior/contact/contacto.webp.'
+    )
+    whatsapp_logistics_number = models.CharField(
+        'WhatsApp · Logística', max_length=30, blank=True,
+        validators=[validate_phone]
+    )
+    whatsapp_logistics_message = models.CharField(
+        'Mensaje predeterminado · Logística', max_length=500, blank=True
+    )
+    whatsapp_logistics_image = models.ImageField(
+        'Imagen de WhatsApp · Logística', upload_to='site/whatsapp/', blank=True,
+        help_text='CO-02 · Contacto. Si queda vacía, utiliza el respaldo STATIC gravior/contact/contacto.webp.'
+    )
+    whatsapp_distribution_number = models.CharField(
+        'WhatsApp · Distribución', max_length=30, blank=True,
+        validators=[validate_phone]
+    )
+    whatsapp_distribution_message = models.CharField(
+        'Mensaje predeterminado · Distribución', max_length=500, blank=True
+    )
+    whatsapp_distribution_image = models.ImageField(
+        'Imagen de WhatsApp · Distribución', upload_to='site/whatsapp/', blank=True,
+        help_text='CO-02 · Contacto. Si queda vacía, utiliza el respaldo STATIC gravior/contact/contacto.webp.'
+    )
+    # CO-02 | Pestañas de Contacto: una sola fuente de configuración (CG).
+    # CO-02 | Botones independientes por departamento; no duplican WhatsApp.
+    # CG-03 usa el teléfono general existente (phone); los demás tienen teléfono propio.
+    contact_informacion_show_whatsapp = models.BooleanField('CO-02 · Mostrar botón WhatsApp · Información general', default=True)
+    contact_informacion_show_phone = models.BooleanField('CO-02 · Mostrar botón Llamar · Información general', default=True)
+    contact_ventas_phone = models.CharField('Teléfono para llamadas · Ventas', max_length=30, blank=True, validators=[validate_phone], help_text='CO-02 · Llamadas directas de Ventas. Independiente del número WhatsApp.')
+    contact_ventas_show_whatsapp = models.BooleanField('CO-02 · Mostrar botón WhatsApp · Ventas', default=True)
+    contact_ventas_show_phone = models.BooleanField('CO-02 · Mostrar botón Llamar · Ventas', default=True)
+    contact_administracion_phone = models.CharField('Teléfono para llamadas · Administración', max_length=30, blank=True, validators=[validate_phone], help_text='CO-02 · Llamadas directas de Administración. Independiente del número WhatsApp.')
+    contact_administracion_show_whatsapp = models.BooleanField('CO-02 · Mostrar botón WhatsApp · Administración', default=True)
+    contact_administracion_show_phone = models.BooleanField('CO-02 · Mostrar botón Llamar · Administración', default=True)
+    contact_logistica_phone = models.CharField('Teléfono para llamadas · Logística', max_length=30, blank=True, validators=[validate_phone], help_text='CO-02 · Llamadas directas de Logística. Independiente del número WhatsApp.')
+    contact_logistica_show_whatsapp = models.BooleanField('CO-02 · Mostrar botón WhatsApp · Logística', default=True)
+    contact_logistica_show_phone = models.BooleanField('CO-02 · Mostrar botón Llamar · Logística', default=True)
+    contact_distribucion_phone = models.CharField('Teléfono para llamadas · Distribución', max_length=30, blank=True, validators=[validate_phone], help_text='CO-02 · Llamadas directas de Distribución. Independiente del número WhatsApp.')
+    contact_distribucion_show_whatsapp = models.BooleanField('CO-02 · Mostrar botón WhatsApp · Distribución', default=True)
+    contact_distribucion_show_phone = models.BooleanField('CO-02 · Mostrar botón Llamar · Distribución', default=True)
+    contact_informacion_heading = models.CharField('CO-02 · Título Información general', max_length=140, blank=True, default='Atención e información general')
+    contact_informacion_description = models.TextField('CO-02 · Descripción Información general', max_length=500, blank=True, default='Estamos disponibles para atender consultas generales y orientar sus solicitudes.')
+    contact_informacion_enabled = models.BooleanField('CO-02 · Mostrar Información general', default=True)
+    contact_ventas_heading = models.CharField('CO-02 · Título Ventas', max_length=140, blank=True, default='Asesoría comercial y productos')
+    contact_ventas_description = models.TextField('CO-02 · Descripción Ventas', max_length=500, blank=True, default='Información sobre productos avícolas, líneas genéticas y disponibilidad.')
+    contact_ventas_enabled = models.BooleanField('CO-02 · Mostrar Ventas', default=True)
+    contact_administracion_heading = models.CharField('CO-02 · Título Administración', max_length=140, blank=True, default='Gestiones administrativas')
+    contact_administracion_description = models.TextField('CO-02 · Descripción Administración', max_length=500, blank=True, default='Consultas relacionadas con pagos, facturación y documentación.')
+    contact_administracion_enabled = models.BooleanField('CO-02 · Mostrar Administración', default=True)
+    contact_logistica_heading = models.CharField('CO-02 · Título Logística', max_length=140, blank=True, default='Coordinación logística')
+    contact_logistica_description = models.TextField('CO-02 · Descripción Logística', max_length=500, blank=True, default='Coordinación de pedidos, transporte y procesos logísticos.')
+    contact_logistica_enabled = models.BooleanField('CO-02 · Mostrar Logística', default=True)
+    contact_distribucion_heading = models.CharField('CO-02 · Título Distribución', max_length=140, blank=True, default='Entregas y distribución')
+    contact_distribucion_description = models.TextField('CO-02 · Descripción Distribución', max_length=500, blank=True, default='Información sobre entregas, rutas y seguimiento de distribución.')
+    contact_distribucion_enabled = models.BooleanField('CO-02 · Mostrar Distribución', default=True)
+    contact_legacy_archive = models.JSONField('Respaldo interno de canales anteriores', default=list, blank=True, editable=False)
     main_email = models.EmailField('correo general', blank=True)
     address = models.CharField('dirección', max_length=255, blank=True,
                                help_text='Solo si es publicable.')
@@ -129,6 +211,64 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
         if message:
             url += f'?text={quote(message)}'
         return url
+
+    # CG-WA-02 | Mensajes y WhatsApp por departamento
+    def whatsapp_department_url(self, department='ventas', *, seccion='Contacto', producto='', linea='', referencia=''):
+        """Enlace a WhatsApp del departamento con contexto de la pagina y producto."""
+        departments = {
+            'ventas': ('whatsapp_sales_number', 'whatsapp_sales_message', 'Ventas'),
+            'administracion': ('whatsapp_administration_number', 'whatsapp_administration_message', 'Administración'),
+            'logistica': ('whatsapp_logistics_number', 'whatsapp_logistics_message', 'Logística'),
+            'distribucion': ('whatsapp_distribution_number', 'whatsapp_distribution_message', 'Distribución'),
+        }
+        if department not in departments:
+            return ''
+        number_field, message_field, label = departments[department]
+        number = getattr(self, number_field, '') or self.whatsapp_number
+        digits = self._digits(number)
+        if not self.whatsapp_enabled or not digits:
+            return ''
+
+        seccion = str(seccion or 'Contacto')
+        producto = str(producto or '')
+        linea = str(linea or '')
+        referencia = str(referencia or '')
+        values = {
+            'departamento': label,
+            'seccion': seccion,
+            'producto': producto,
+            'linea': linea,
+            'referencia': referencia,
+        }
+        template = (getattr(self, message_field, '') or '').strip()
+        if template:
+            try:
+                message = template.format_map(values)
+            except (KeyError, ValueError, AttributeError):
+                message = ''
+        else:
+            message = ''
+        if not message:
+            if producto:
+                message = f'Hola, quisiera información sobre el producto {producto}.'
+                if linea:
+                    message += f' Línea genética: {linea}.'
+                if referencia:
+                    message += f' Referencia: {referencia}.'
+                message += f' Consulta desde {seccion}. ¿Podrían indicarme disponibilidad, precio y condiciones de entrega? Gracias.'
+            else:
+                message = f'Hola, quisiera comunicarme con {label} de GRAVIOR desde la sección {seccion}.'
+        else:
+            # Si el mensaje administrable no contiene estas variables, se añade el contexto relevante.
+            if producto and '{producto}' not in template:
+                message += f' Producto: {producto}.'
+            if linea and '{linea}' not in template:
+                message += f' Línea genética: {linea}.'
+            if referencia and '{referencia}' not in template:
+                message += f' Referencia: {referencia}.'
+            if '{seccion}' not in template:
+                message += f' Sección: {seccion}.'
+        return f'https://wa.me/{digits}?text={quote(message)}'
 
     @property
     def location_text(self):

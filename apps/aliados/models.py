@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -33,7 +34,7 @@ class Partner(PartnerImageMixin, SlugFromNameMixin, TimeStampedModel):
     def __str__(self):
         return self.name
 
-class PartnerPage(PartnerImageMixin, TimeStampedModel):
+class PartnerPage(PageSEOFields, PartnerImageMixin, TimeStampedModel):
     """Contenido editorial de AL-01, AL-02 y AL-03, un único registro."""
     IMAGE_FIELDS = ('hero_image', 'intro_image', 'decoration_image', 'proof_image')
     # AL-01 · Portada

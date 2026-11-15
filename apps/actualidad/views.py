@@ -1,7 +1,7 @@
 from .public_context import public_news_context
 from django.views.generic import DetailView, ListView
 
-from .models import Post, PostCategory
+from .models import Post, PostCategory, PDFDocument
 
 RELATED_POSTS = 3
 
@@ -27,6 +27,7 @@ class PostListView(ListView):
         context = super().get_context_data(**kwargs)
         context.update(post_categories=self.categories, selected_category=self.selected_category)
         context.update(public_news_context())
+        context['pdf_documents'] = PDFDocument.objects.filter(is_active=True).order_by('order', 'pk')
         return context
 
 

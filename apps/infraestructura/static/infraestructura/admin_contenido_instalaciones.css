@@ -1,0 +1,62 @@
+/* GRAVIOR | Contenido de instalaciones: admin compacto y comparacion MEDIA / STATIC */
+body.app-infraestructura.model-facilitypage.change-form #content-main,
+body.app-infraestructura.model-facilitypage.change-form #content-main form,
+body.app-infraestructura.model-facilitypage.change-form #content-main fieldset {
+    width: 100%;max-width: none;box-sizing: border-box;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned .form-row {
+    width:100%;max-width:none;box-sizing:border-box;padding-top:11px;padding-bottom:11px;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned .form-row > div {
+    width:100%;max-width:none;box-sizing:border-box;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned .form-row .flex-container {
+    display:flex;align-items:flex-start;gap:14px;width:100%;min-width:0;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned .form-row .flex-container > label {
+    flex:0 0 180px;max-width:180px;padding-top:7px;margin:0;box-sizing:border-box;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned input[type="text"],
+body.app-infraestructura.model-facilitypage.change-form .aligned input[type="url"],
+body.app-infraestructura.model-facilitypage.change-form .aligned textarea {
+    box-sizing:border-box;flex:1 1 auto;width:100%!important;max-width:none!important;min-width:0;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned textarea.grv-compact-textarea {
+    min-height:55px;padding:8px 10px;resize:vertical;line-height:1.45;
+}
+body.app-infraestructura.model-facilitypage.change-form .aligned .file-upload {overflow-wrap:anywhere;}
+body.app-infraestructura.model-facilitypage.change-form .grv-compare {
+    display:flex;gap:14px;flex-wrap:wrap;width:100%;max-width:100%;margin:4px 0 5px;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-tile {
+    width:225px;max-width:100%;min-width:0;border:1px solid #dedede;background:#fff;
+    padding:9px;border-radius:7px;box-sizing:border-box;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-tile-top {
+    display:flex;justify-content:space-between;align-items:center;gap:5px;
+    font-size:11px;margin-bottom:7px;flex-wrap:wrap;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-state {
+    color:#882920;font-size:10px;border:1px solid #dcc3c0;border-radius:4px;padding:1px 5px;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-thumb {
+    display:flex;align-items:center;justify-content:center;min-height:115px;
+    border:1px solid #f0f0f0;background:#f8f8f8;border-radius:5px;overflow:hidden;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-thumb img {
+    display:block;width:100%;max-width:205px;height:112px;object-fit:contain;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-empty {
+    text-align:center;padding:15px 5px;color:#777;font-size:12px;
+}
+body.app-infraestructura.model-facilitypage.change-form .grv-note {
+    font-size:10px;color:#777;overflow-wrap:anywhere;line-height:1.35;margin-top:6px;
+}
+@media (max-width:900px) {
+    body.app-infraestructura.model-facilitypage.change-form .aligned .form-row .flex-container {
+        flex-wrap:wrap;gap:6px;
+    }
+    body.app-infraestructura.model-facilitypage.change-form .aligned .form-row .flex-container > label {
+        flex:0 0 100%;max-width:100%;padding:0;
+    }
+}

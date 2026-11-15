@@ -1,4 +1,5 @@
-"""GRAVIOR | Instalaciones: página editorial, áreas, acordeón, indicadores e imágenes WebP."""
+from apps.core.seo_fields import PageSEOFields
+"""GRAVIOR | Instalaciones: categorías unificadas, contenido editorial e imágenes WebP."""
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.signals import post_delete
@@ -27,20 +28,29 @@ class FacilityImageMixin:
                 schedule_unused_facility_image_deletion(old, type(self)._meta.get_field(name).storage)
         return result
 
-class FacilityCategory(SlugFromNameMixin, TimeStampedModel):
-    name = models.CharField('categoría', max_length=60, help_text='Ej.: Infraestructura, Bioseguridad, Tecnología.')
-    slug = models.SlugField('identificador', max_length=80, unique=True, blank=True, help_text='Se genera automáticamente desde el nombre. Se usa en el filtro de la galería.')
+class FacilityCategory(FacilityImageMixin, SlugFromNameMixin, TimeStampedModel):
+    """Única ficha visible del catálogo de áreas de instalaciones."""
+    IMAGE_FIELDS = ('main_image',)
+    name = models.CharField('categoría', max_length=60)
+    title = models.CharField('título corto de la tarjeta', max_length=120, blank=True)
+    slug = models.SlugField('identificador', max_length=80, unique=True, blank=True,
+                            help_text='Se genera a partir del nombre. Se utiliza en el filtro de la página.')
+    summary = models.TextField('texto breve', max_length=200, blank=True)
+    description = models.TextField('descripción ampliada', blank=True)
+    main_image = models.ImageField('fotografía principal', upload_to='facilities/', blank=True,
+                                   help_text='Fotografía de la categoría. Se almacena en WebP optimizado.')
+    video_url = models.URLField('vídeo oficial', max_length=500, blank=True)
     order = models.PositiveIntegerField('orden', default=0)
     is_active = models.BooleanField('activo', default=True)
     class Meta:
         verbose_name = 'categoría de instalaciones'
-        verbose_name_plural = 'categorías'
+        verbose_name_plural = 'categorías de instalaciones'
         ordering = ['order', 'pk']
     def __str__(self):
         return self.name
 
 class Facility(FacilityImageMixin, SlugFromNameMixin, TimeStampedModel):
-    """Tarjeta de instalación. No introducir cifras no verificadas o ubicaciones sensibles."""
+    """LEGADO: fichas originales conservadas para trasladar datos y evitar borrados."""
     slug_source = 'title'
     IMAGE_FIELDS = ('main_image', 'icon_image')
     category = models.ForeignKey(FacilityCategory, on_delete=models.PROTECT, related_name='facilities', verbose_name='categoría')
@@ -62,6 +72,7 @@ class Facility(FacilityImageMixin, SlugFromNameMixin, TimeStampedModel):
     def __str__(self):
         return self.title
 
+# LEGADO: se conserva la galería antigua para no borrar fotografías ni archivos.
 class FacilityGallery(FacilityImageMixin, TimeStampedModel):
     IMAGE_FIELDS = ('image',)
     facility = models.ForeignKey(Facility, on_delete=models.CASCADE, related_name='gallery', verbose_name='instalación')
@@ -76,7 +87,7 @@ class FacilityGallery(FacilityImageMixin, TimeStampedModel):
     def __str__(self):
         return self.caption or f'Foto de {self.facility}'
 
-class FacilityPage(FacilityImageMixin, TimeStampedModel):
+class FacilityPage(PageSEOFields, FacilityImageMixin, TimeStampedModel):
     """Único registro de contenido de las secciones IN-01 a IN-07 de Instalaciones."""
     IMAGE_FIELDS = ('hero_image', 'intro_image', 'intro_decoration_image', 'strip_decoration_image',
                     'strip_icon_image', 'purpose_decoration_image', 'purpose_figure_image',
@@ -130,6 +141,7 @@ class FacilityPage(FacilityImageMixin, TimeStampedModel):
             instance, _ = cls.objects.get_or_create(pk=1)
         return instance
 
+# LEGADO: oculto del administrador. No borrar el modelo hasta actualizar public_context.py.
 class FacilityAccordionItem(TimeStampedModel):
     title = models.CharField('título del acordeón', max_length=120)
     description = models.TextField('descripción', max_length=450)
@@ -143,6 +155,7 @@ class FacilityAccordionItem(TimeStampedModel):
     def __str__(self):
         return self.title
 
+# LEGADO: oculto del administrador. No borrar el modelo hasta actualizar public_context.py.
 class FacilityMetric(TimeStampedModel):
     label = models.CharField('nombre del indicador', max_length=120)
     value = models.PositiveIntegerField('cifra verificada', help_text='No introducir cifras de ejemplo o sin autorización.')
@@ -167,6 +180,7 @@ def _image_paths_query(fields, name):
         query |= Q(**{field: name})
     return query
 
+@receiver(post_delete, sender=FacilityCategory)
 @receiver(post_delete, sender=FacilityPage)
 @receiver(post_delete, sender=Facility)
 @receiver(post_delete, sender=FacilityGallery)

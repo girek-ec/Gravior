@@ -1,0 +1,1901 @@
+[
+{
+  "model": "genetica.geneticspage",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T22:11:00.658Z",
+    "updated_at": "2026-11-15T03:10:50.260Z",
+    "seo_social_title": "",
+    "seo_social_description": "",
+    "seo_image": "",
+    "seo_focus_x": 50,
+    "seo_focus_y": 50,
+    "seo_noindex": false,
+    "page_title": "Genética avícola",
+    "headline": "Potencial genético respaldado por información técnica",
+    "hero_image": "genetics/page/ross-308-ap-69dadf2cb415.webp",
+    "intro_icon": "genetics/page/iconopollo-86de1ed8714c.webp",
+    "intro_text": "Genética respaldada por",
+    "intro_highlight": "producción avícola.",
+    "intro_image": "genetics/page/pollo2-83f301265c89.webp",
+    "counter_documents_label": "Documentos técnicos",
+    "counter_sections_label": "Áreas técnicas",
+    "cta_badge": "Soporte técnico",
+    "cta_prefix": "Consulta la documentación técnica y conoce más sobre",
+    "cta_highlight": "Cobb500",
+    "cta_suffix": "con el equipo de GRAVIOR.",
+    "cta_url": "/contacto/",
+    "line_section_label": "Genética Cobb500",
+    "line_section_title": "Genética de alto valor para una producción eficiente",
+    "line_primary_button_text": "Solicitar información",
+    "line_primary_button_url": "/contacto/",
+    "line_secondary_button_text": "Ver documentación",
+    "line_secondary_button_url": "#genetica-tecnica",
+    "line_support_value": "Cobb500",
+    "line_support_text": "genética respaldada por documentación y manejo técnico.",
+    "features_section_title": "Características de la genética",
+    "features_section_description": "Atributos técnicos que acompañan el potencial productivo de Cobb500.",
+    "line_decoration_image": "genetics/page/decor/0bf45ecf-1211-4b45-91c1-a5256c991feb-fe0007372b0a.webp",
+    "seo_title": "Genética avícola | GRAVIOR",
+    "seo_description": "Conoce la genética avícola Cobb500 con información técnica de desempeño, nutrición y manejo disponible a través de GRAVIOR."
+  }
+},
+{
+  "model": "genetica.geneticline",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.451Z",
+    "updated_at": "2026-11-14T02:27:07.596Z",
+    "name": "Cobb500",
+    "slug": "genetica-cobb",
+    "brand_name": "Cobb",
+    "brand_logo": "genetics/brands/cobb-c8c9f0851b1a.webp",
+    "summary": "Eficiencia, productividad, robustez y uniformidad para expresar el potencial genético",
+    "description": "GRAVIOR trabaja con genética Cobb500 para pollo de engorde. La documentación técnica de Cobb establece objetivos de desempeño y rendimiento, recomendaciones nutricionales y lineamientos de manejo destinados a ayudar a expresar el potencial de la línea bajo condiciones productivas adecuadas. El desempeño puede variar según las condiciones locales, por lo que el manejo, la nutrición, el ambiente y el acompañamiento técnico son determinantes.",
+    "main_image": "genetics/pollo2-e84a5b922ed2.webp",
+    "secondary_image": "genetics/features/4d17f3d5-c977-4659-aa8c-ec09ee452bec-39fc40211d82.webp",
+    "intro_icon": "genetics/lines/intro/icons/01_cobb500_circular_300x200-601111f296ae.webp",
+    "intro_text": "",
+    "intro_highlight": "",
+    "intro_image": "genetics/lines/intro/pollo2-3d5b15d840c5.webp",
+    "counter_documents_label": "Documentos técnicos",
+    "counter_sections_label": "Áreas técnicas",
+    "features_section_title": "",
+    "features_section_description": "",
+    "cta_badge": "",
+    "cta_prefix": "",
+    "cta_highlight": "",
+    "cta_suffix": "",
+    "cta_url": "",
+    "application": "Genética Cobb500 orientada a pollo de engorde, respaldada por objetivos de desempeño, nutrición y manejo técnico.",
+    "is_featured": true,
+    "order": 1,
+    "is_active": true,
+    "seo_title": "Cobb500 | Genética avícola GRAVIOR",
+    "seo_description": "Información sobre genética Cobb500, objetivos de desempeño, nutrición y manejo técnico para pollo de engorde."
+  }
+},
+{
+  "model": "genetica.geneticline",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.520Z",
+    "updated_at": "2026-11-14T01:33:52.181Z",
+    "name": "Ross",
+    "slug": "ross",
+    "brand_name": "Ross AP",
+    "brand_logo": "genetics/brands/aviagenlogo_ross_400__fitwzqwmcw0mdbd-3eac60805a4a.webp",
+    "summary": "Una línea preparada para presentar nuevas soluciones genéticas con información autorizada",
+    "description": "Espacio para una nueva línea genética. Su descripción, imágenes y documentos se publicarán con la información oficial aprobada por GRAVIOR y, cuando corresponda, por la marca genética.",
+    "main_image": "genetics/02_ross_adulto_1536x1024-a0945ef27fac.webp",
+    "secondary_image": "genetics/features/b69ff818-5fe2-4f6d-9f26-a693b5a8ed08-b7b524231484.webp",
+    "intro_icon": "genetics/lines/intro/icons/01_ross_circular_300x200-32101fe004c8.webp",
+    "intro_text": "",
+    "intro_highlight": "",
+    "intro_image": "genetics/lines/intro/pollo2-e6231e096fec.webp",
+    "counter_documents_label": "Documentos técnicos",
+    "counter_sections_label": "Áreas técnicas",
+    "features_section_title": "",
+    "features_section_description": "",
+    "cta_badge": "",
+    "cta_prefix": "",
+    "cta_highlight": "",
+    "cta_suffix": "",
+    "cta_url": "",
+    "application": "Operaciones avícolas que buscan desempeño, adaptación y acompañamiento técnico continuo.",
+    "is_featured": true,
+    "order": 2,
+    "is_active": true,
+    "seo_title": "Línea genética | GRAVIOR",
+    "seo_description": "Líneas genéticas de GRAVIOR con acompañamiento técnico en cada etapa productiva."
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.522Z",
+    "updated_at": "2026-11-14T02:27:07.604Z",
+    "genetic_line": 1,
+    "title": "Uniformidad",
+    "description": "La documentación técnica de Cobb destaca una mayor uniformidad corporal como parte de los avances de la genética avícola moderna.",
+    "icon_class": "bi bi-patch-check-fill",
+    "image": "",
+    "icon_image": "genetics/features/icons/4d17f3d5-c977-4659-aa8c-ec09ee452bec-353062d2b24a.webp",
+    "link_url": "#genetica-tecnica",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.527Z",
+    "updated_at": "2026-11-02T05:24:08.527Z",
+    "genetic_line": 2,
+    "title": "Desempeño",
+    "description": "Orientación a resultados productivos consistentes bajo un manejo adecuado.",
+    "icon_class": "bi bi-graph-up-arrow",
+    "image": "",
+    "icon_image": "",
+    "link_url": "#genetica-tecnica",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.526Z",
+    "updated_at": "2026-11-14T02:27:07.601Z",
+    "genetic_line": 1,
+    "title": "Eficiencia productiva",
+    "description": "Avances genéticos relacionados con crecimiento, ganancia de peso y conversión alimenticia, siempre vinculados a un manejo adecuado.",
+    "icon_class": "bi bi-graph-up-arrow",
+    "image": "",
+    "icon_image": "genetics/features/icons/9b02a226-ada8-400b-a373-d9b9182bc8a4-86593626673e.webp",
+    "link_url": "#genetica-tecnica",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.527Z",
+    "updated_at": "2026-11-02T23:54:52.391Z",
+    "genetic_line": 1,
+    "title": "Manejo técnico",
+    "description": "La guía de manejo Cobb integra bioseguridad, preparación de caseta, recibo, crecimiento, nutrición, agua y ventilación como factores esenciales para expresar el potencial genético.",
+    "icon_class": "bi bi-people-fill",
+    "image": "",
+    "icon_image": "",
+    "link_url": "#genetica-tecnica",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.429Z",
+    "updated_at": "2026-11-13T18:39:35.430Z",
+    "genetic_line": 2,
+    "title": "Uniformidad y monitoreo",
+    "description": "El seguimiento periódico del peso y la uniformidad ayuda a detectar variaciones y a definir ajustes oportunos de manejo.",
+    "icon_class": "bi bi-check-circle",
+    "image": "",
+    "icon_image": "",
+    "link_url": "#genetica-tecnica",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticfeature",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.431Z",
+    "updated_at": "2026-11-13T18:39:35.431Z",
+    "genetic_line": 2,
+    "title": "Bienestar y bioseguridad",
+    "description": "La higiene, el control de accesos y las condiciones ambientales forman parte del cuidado diario de las aves.",
+    "icon_class": "bi bi-check-circle",
+    "image": "",
+    "icon_image": "",
+    "link_url": "#genetica-tecnica",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticdocument",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.530Z",
+    "updated_at": "2026-11-13T17:35:56.197Z",
+    "genetic_line": 2,
+    "title": "Documento de ejemplo – reemplazar",
+    "document_type": "ficha",
+    "file": "genetics/documents/documento-de-ejemplo_BzkgrxD.pdf",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticdocument",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.573Z",
+    "updated_at": "2026-11-02T23:54:52.392Z",
+    "genetic_line": 1,
+    "title": "Cobb500 Pollo de Engorde – Suplemento Informativo Sobre Rendimiento y Nutrición (2022)",
+    "document_type": "ficha",
+    "file": "genetics/documents/cobb500-rendimiento-nutricion-2022.pdf",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticdocument",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.606Z",
+    "updated_at": "2026-11-02T23:54:52.393Z",
+    "genetic_line": 1,
+    "title": "Desarrollo óptimo de pollos de engorde",
+    "document_type": "guia",
+    "file": "genetics/documents/desarrollo-optimo-pollos-engorde.pdf",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticdocument",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.635Z",
+    "updated_at": "2026-11-02T23:54:52.394Z",
+    "genetic_line": 1,
+    "title": "Guía de crianza para el óptimo desarrollo de aves reproductoras",
+    "document_type": "guia",
+    "file": "genetics/documents/guia-crianza-aves-reproductoras.pdf",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.geneticdocument",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-02T22:11:07.763Z",
+    "updated_at": "2026-11-02T23:54:52.395Z",
+    "genetic_line": 1,
+    "title": "Guía de manejo – Pollos de engorde Cobb",
+    "document_type": "manual",
+    "file": "genetics/documents/guia-manejo-pollos-engorde-cobb.pdf",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.028Z",
+    "updated_at": "2026-11-11T19:07:16.427Z",
+    "title": "Cobb500",
+    "slug": "cobb500",
+    "genetic_line": 1,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.033Z",
+    "updated_at": "2026-11-11T19:07:16.433Z",
+    "title": "Incubación",
+    "slug": "incubacion",
+    "genetic_line": 1,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.037Z",
+    "updated_at": "2026-11-11T19:07:53.701Z",
+    "title": "Recepción",
+    "slug": "recepcion",
+    "genetic_line": 1,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.042Z",
+    "updated_at": "2026-11-11T19:07:53.706Z",
+    "title": "Nutrición",
+    "slug": "nutricion",
+    "genetic_line": 1,
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.048Z",
+    "updated_at": "2026-11-11T19:07:53.708Z",
+    "title": "Ambiente",
+    "slug": "ambiente",
+    "genetic_line": 1,
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.053Z",
+    "updated_at": "2026-11-11T19:07:53.709Z",
+    "title": "Bioseguridad",
+    "slug": "bioseguridad",
+    "genetic_line": 1,
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.057Z",
+    "updated_at": "2026-11-11T19:07:53.710Z",
+    "title": "Documentos",
+    "slug": "documentos",
+    "genetic_line": 1,
+    "order": 8,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.435Z",
+    "updated_at": "2026-11-13T18:49:28.292Z",
+    "title": "Ross",
+    "slug": "ross-perfil-de-la-linea",
+    "genetic_line": 2,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.442Z",
+    "updated_at": "2026-11-13T18:49:28.308Z",
+    "title": "Recepción",
+    "slug": "ross-recepcion-y-crianza",
+    "genetic_line": 2,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.447Z",
+    "updated_at": "2026-11-13T18:49:28.315Z",
+    "title": "Ambiente",
+    "slug": "ross-ambiente-y-bienestar",
+    "genetic_line": 2,
+    "order": 50,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.452Z",
+    "updated_at": "2026-11-13T18:49:28.312Z",
+    "title": "Nutrición",
+    "slug": "ross-nutricion-y-agua",
+    "genetic_line": 2,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.456Z",
+    "updated_at": "2026-11-13T18:49:28.319Z",
+    "title": "Bioseguridad",
+    "slug": "ross-control-y-bioseguridad",
+    "genetic_line": 2,
+    "order": 60,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.301Z",
+    "updated_at": "2026-11-13T18:49:28.301Z",
+    "title": "Incubación",
+    "slug": "ross-incubacion",
+    "genetic_line": 2,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalsection",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.324Z",
+    "updated_at": "2026-11-13T18:49:28.324Z",
+    "title": "Documentos",
+    "slug": "ross-documentos",
+    "genetic_line": 2,
+    "order": 70,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.030Z",
+    "updated_at": "2026-11-03T18:08:22.941Z",
+    "section": 1,
+    "label": "RENDIMIENTO",
+    "title": "Objetivos de desempeño",
+    "badge_text": "COBB500",
+    "source_name": "Cobb",
+    "source_role": "Rendimiento y nutrición",
+    "image": "genetics/topics/01_rendimiento_objetivos_desempeno.webp",
+    "description": "El suplemento Cobb500 reúne metas de desempeño y rendimiento para pollo de engorde y las presenta como referencias técnicas que deben interpretarse según las condiciones locales.",
+    "document": 3,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.031Z",
+    "updated_at": "2026-11-03T18:08:37.577Z",
+    "section": 1,
+    "label": "EFICIENCIA",
+    "title": "Crecimiento y conversión alimenticia",
+    "badge_text": "COBB500",
+    "source_name": "Cobb",
+    "source_role": "Rendimiento y nutrición",
+    "image": "genetics/topics/02_eficiencia_crecimiento_conversion.webp",
+    "description": "El desempeño productivo integra crecimiento, ganancia de peso, consumo y conversión alimenticia; estos indicadores deben analizarse junto con el manejo y la nutrición del lote.",
+    "document": 3,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.032Z",
+    "updated_at": "2026-11-03T18:09:00.801Z",
+    "section": 1,
+    "label": "UNIFORMIDAD",
+    "title": "Uniformidad y robustez",
+    "badge_text": "COBB500",
+    "source_name": "Cobb",
+    "source_role": "Genética avícola",
+    "image": "genetics/topics/03_uniformidad_robustez.webp",
+    "description": "La documentación de Cobb relaciona el progreso genético con mayor uniformidad corporal, resistencia esquelética y aves más eficientes, productivas y robustas.",
+    "document": 3,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.033Z",
+    "updated_at": "2026-11-03T18:09:15.730Z",
+    "section": 1,
+    "label": "BIENESTAR",
+    "title": "Viabilidad, bienestar y calidad",
+    "badge_text": "COBB500",
+    "source_name": "Cobb",
+    "source_role": "Genética avícola",
+    "image": "genetics/topics/04_bienestar_viabilidad_calidad.webp",
+    "description": "La selección genética moderna también considera viabilidad, bienestar animal, función cardiovascular y características de calidad de carne.",
+    "document": 3,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.034Z",
+    "updated_at": "2026-11-03T18:10:17.967Z",
+    "section": 2,
+    "label": "CALIDAD",
+    "title": "Calidad del pollito",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Desarrollo óptimo",
+    "image": "genetics/topics/01_calidad_calidad_pollito_rpgcRhx.webp",
+    "description": "La calidad inicial del pollito condiciona su arranque. La guía técnica revisa actividad, color, emplume, ombligo, patas y otros criterios de evaluación.",
+    "document": 4,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.035Z",
+    "updated_at": "2026-11-03T18:10:32.497Z",
+    "section": 2,
+    "label": "TEMPERATURA",
+    "title": "Temperatura embrionaria",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Desarrollo óptimo",
+    "image": "genetics/topics/02_temperatura_embrionaria.webp",
+    "description": "El control de la temperatura durante la incubación es determinante para la eclosión, la calidad del pollito y su desempeño posterior.",
+    "document": 4,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.036Z",
+    "updated_at": "2026-11-03T18:10:46.779Z",
+    "section": 2,
+    "label": "ECLOSIÓN",
+    "title": "Ventana de eclosión",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Desarrollo óptimo",
+    "image": "genetics/topics/03_eclosion_ventana_eclosion.webp",
+    "description": "La ventana de eclosión permite evaluar el momento de nacimiento y su relación con hidratación, peso y condición del pollito al salir de la planta.",
+    "document": 4,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.037Z",
+    "updated_at": "2026-11-03T18:10:59.812Z",
+    "section": 2,
+    "label": "EVALUACIÓN",
+    "title": "Evaluación de la calidad",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Desarrollo óptimo",
+    "image": "genetics/topics/04_evaluacion_calidad.webp",
+    "description": "La evaluación técnica considera reflejo, ombligo, patas, jarrete y defectos para clasificar la condición del pollito y orientar decisiones de manejo.",
+    "document": 4,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.038Z",
+    "updated_at": "2026-11-03T18:11:35.266Z",
+    "section": 3,
+    "label": "PREPARACIÓN",
+    "title": "Preparación antes de la llegada",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/01_preparacion_antes_llegada.webp",
+    "description": "Un buen recibo comienza antes de la llegada de las aves: limpieza, bioseguridad, cama, agua, equipos y condiciones ambientales deben estar preparados.",
+    "document": 5,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.039Z",
+    "updated_at": "2026-11-03T18:11:53.213Z",
+    "section": 3,
+    "label": "RECIBO",
+    "title": "Recibo y adaptación",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Manejo de pollitos",
+    "image": "genetics/topics/02_recibo_adaptacion.webp",
+    "description": "Los primeros días son una etapa crítica. El objetivo es facilitar una transición rápida entre incubadora y granja, con acceso inmediato a agua, alimento y confort.",
+    "document": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.041Z",
+    "updated_at": "2026-11-03T18:12:09.964Z",
+    "section": 3,
+    "label": "CONSUMO",
+    "title": "Control de buche y acceso",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/03_consumo_control_buche_acceso.webp",
+    "description": "La observación del llenado de buche ayuda a verificar que los pollitos hayan encontrado alimento y agua después del encasetamiento.",
+    "document": 5,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.042Z",
+    "updated_at": "2026-11-03T18:12:32.547Z",
+    "section": 3,
+    "label": "CONFORT",
+    "title": "Termorregulación inicial",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/04_confort_termorregulacion_inicial.webp",
+    "description": "Durante los primeros días las aves dependen del ambiente para mantener su temperatura, por lo que precalentamiento, piso, cama y comportamiento deben revisarse con atención.",
+    "document": 5,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.044Z",
+    "updated_at": "2026-11-03T18:13:12.448Z",
+    "section": 4,
+    "label": "ALIMENTO",
+    "title": "Manejo del alimento",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/01_alimento_manejo_alimento.webp",
+    "description": "La disponibilidad temprana de alimento, su presentación y el espacio de comedero influyen en consumo, crecimiento y uniformidad del lote.",
+    "document": 5,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.045Z",
+    "updated_at": "2026-11-03T18:13:33.242Z",
+    "section": 4,
+    "label": "AGUA",
+    "title": "Manejo del agua",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/02_agua_manejo_agua.webp",
+    "description": "El agua es un nutriente esencial y debe estar fresca, limpia y disponible desde el alojamiento, con presión y altura adecuadas en los sistemas de bebida.",
+    "document": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.046Z",
+    "updated_at": "2026-11-03T18:13:50.723Z",
+    "section": 4,
+    "label": "SISTEMAS",
+    "title": "Sistemas de alimentación",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/03_sistemas_alimentacion.webp",
+    "description": "La guía de manejo incluye configuración y operación de sistemas de alimentación como parte de la preparación de la caseta y el desarrollo del lote.",
+    "document": 6,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.047Z",
+    "updated_at": "2026-11-03T18:14:11.130Z",
+    "section": 4,
+    "label": "CALIDAD",
+    "title": "Calidad y sanitización del agua",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/04_calidad_sanitizacion_agua.webp",
+    "description": "La sanitización, limpieza del sistema y análisis del agua forman parte del programa de manejo para sostener un suministro adecuado y reducir riesgos.",
+    "document": 6,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.049Z",
+    "updated_at": "2026-11-03T18:14:55.111Z",
+    "section": 5,
+    "label": "TEMPERATURA",
+    "title": "Temperatura y confort",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Manejo ambiental",
+    "image": "genetics/topics/01_temperatura_confort.webp",
+    "description": "El manejo de temperatura debe acompañar la edad, densidad, humedad y comportamiento de las aves para mantener condiciones de confort.",
+    "document": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.050Z",
+    "updated_at": "2026-11-03T18:15:07.854Z",
+    "section": 5,
+    "label": "AIRE",
+    "title": "Calidad del aire",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Crianza",
+    "image": "genetics/topics/02_aire_calidad_aire.webp",
+    "description": "La calidad del aire depende de ventilación, humedad y control de gases. La guía de crianza presenta parámetros de referencia para evaluar el ambiente.",
+    "document": 5,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 19,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.051Z",
+    "updated_at": "2026-11-03T18:15:27.427Z",
+    "section": 5,
+    "label": "MÍNIMA",
+    "title": "Ventilación mínima",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/03_minima_ventilacion_minima.webp",
+    "description": "La ventilación mínima permite renovar aire y controlar humedad y gases sin generar corrientes perjudiciales para las aves jóvenes.",
+    "document": 6,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 20,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.052Z",
+    "updated_at": "2026-11-03T18:15:42.504Z",
+    "section": 5,
+    "label": "TÚNEL",
+    "title": "Ventilación de transición y túnel",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/04_tunel_ventilacion_transicion.webp",
+    "description": "La guía describe ventilación de transición, túnel, enfriamiento evaporativo y ventilación natural como estrategias según edad y condiciones ambientales.",
+    "document": 6,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 21,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.054Z",
+    "updated_at": "2026-11-03T18:16:13.339Z",
+    "section": 6,
+    "label": "BIOSEGURIDAD",
+    "title": "Bioseguridad de la granja",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/01_bioseguridad_granja.webp",
+    "description": "La bioseguridad reúne medidas orientadas a prevenir la introducción y propagación de agentes infecciosos dentro de la operación avícola.",
+    "document": 6,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 22,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.055Z",
+    "updated_at": "2026-11-03T18:16:26.709Z",
+    "section": 6,
+    "label": "SANITIZACIÓN",
+    "title": "Sanitización de la granja",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/02_sanitizacion_granja.webp",
+    "description": "La limpieza y sanitización forman parte de la preparación entre lotes y deben integrarse con procedimientos consistentes de manejo.",
+    "document": 6,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.056Z",
+    "updated_at": "2026-11-03T18:16:41.807Z",
+    "section": 6,
+    "label": "VACUNACIÓN",
+    "title": "Vacunación",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/03_vacunacion.webp",
+    "description": "La vacunación aparece integrada dentro del programa general de salud, bioseguridad y manejo de la granja.",
+    "document": 6,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.057Z",
+    "updated_at": "2026-11-03T18:17:08.242Z",
+    "section": 6,
+    "label": "REGISTROS",
+    "title": "Registros y seguimiento",
+    "badge_text": "COBB",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/04_registros_seguimiento.webp",
+    "description": "El mantenimiento de registros permite documentar condiciones, consumos, resultados y eventos para facilitar seguimiento y toma de decisiones.",
+    "document": 6,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 25,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.059Z",
+    "updated_at": "2026-11-03T18:17:49.999Z",
+    "section": 7,
+    "label": "PDF 01",
+    "title": "Rendimiento y nutrición Cobb500",
+    "badge_text": "PDF",
+    "source_name": "Cobb",
+    "source_role": "Suplemento 2022",
+    "image": "genetics/topics/01_pdf_rendimiento_nutricion_cobb500_YgPIgzN.webp",
+    "description": "Objetivos de desempeño, rendimiento y recomendaciones nutricionales para pollos de engorde Cobb500.",
+    "document": 3,
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.059Z",
+    "updated_at": "2026-11-03T18:18:14.662Z",
+    "section": 7,
+    "label": "PDF 02",
+    "title": "Desarrollo óptimo de pollos de engorde",
+    "badge_text": "PDF",
+    "source_name": "Cobb",
+    "source_role": "Guía práctica",
+    "image": "genetics/topics/02_pdf_desarrollo_optimo_engorde.webp",
+    "description": "Guía sobre incubación, transporte, crianza, ambiente, alimentación, agua, iluminación y control del desarrollo temprano.",
+    "document": 4,
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.060Z",
+    "updated_at": "2026-11-03T18:18:54.071Z",
+    "section": 7,
+    "label": "PDF 03",
+    "title": "Crianza de aves reproductoras",
+    "badge_text": "PDF",
+    "source_name": "Cobb",
+    "source_role": "Guía de crianza",
+    "image": "genetics/topics/03_pdf_crianza_reproductoras.webp",
+    "description": "Documento técnico sobre recepción, alimentación, agua, luz, temperatura, ventilación y desarrollo de aves reproductoras.",
+    "document": 5,
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 28,
+  "fields": {
+    "created_at": "2026-11-02T23:12:03.061Z",
+    "updated_at": "2026-11-03T18:19:09.378Z",
+    "section": 7,
+    "label": "PDF 04",
+    "title": "Manejo de pollos de engorde Cobb",
+    "badge_text": "PDF",
+    "source_name": "Cobb",
+    "source_role": "Guía de manejo",
+    "image": "genetics/topics/04_pdf_manejo_pollos_engorde_cobb.webp",
+    "description": "Manual integral con bioseguridad, preparación de caseta, recibo, crecimiento, nutrición, agua, ventilación, captura y registros.",
+    "document": 6,
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 34,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.438Z",
+    "updated_at": "2026-11-13T18:39:35.438Z",
+    "section": 12,
+    "label": "Identificación",
+    "title": "Identificación genética",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Registrar la denominación comercial exacta de la variedad Ross empleada en la granja. Verificar que las guías de manejo y de objetivos productivos correspondan a esa variedad y a su versión vigente.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 35,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.439Z",
+    "updated_at": "2026-11-13T18:39:35.439Z",
+    "section": 12,
+    "label": "Planificación",
+    "title": "Objetivos de producción",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Definir indicadores de seguimiento de acuerdo con el propósito productivo, el sistema de crianza y las recomendaciones técnicas aplicables. No utilizar metas de otra línea genética como referencia.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 36,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.440Z",
+    "updated_at": "2026-11-13T18:39:35.440Z",
+    "section": 12,
+    "label": "Indicadores",
+    "title": "Lectura de resultados",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Analizar conjuntamente peso, uniformidad, consumo, conversión alimenticia y mortalidad. Interpretar cambios con el historial sanitario y ambiental de cada lote.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 37,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.441Z",
+    "updated_at": "2026-11-13T18:39:35.441Z",
+    "section": 12,
+    "label": "Documentos",
+    "title": "Fuentes técnicas vigentes",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Consultar los manuales oficiales de manejo y los objetivos productivos de la variedad Ross seleccionada. Revisar su fecha y región de aplicación antes de incorporarlos al programa de trabajo.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 38,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.443Z",
+    "updated_at": "2026-11-13T18:39:35.443Z",
+    "section": 13,
+    "label": "Preparación",
+    "title": "Preparación del alojamiento",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Antes de recibir el lote, revisar limpieza, cama, bebederos, comederos, ventilación y equipos de calefacción. Confirmar que el ambiente esté estable y que los suministros estén disponibles.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 39,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.444Z",
+    "updated_at": "2026-11-13T18:39:35.444Z",
+    "section": 13,
+    "label": "Recepción",
+    "title": "Recepción de pollitos",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Organizar una descarga cuidadosa, verificar el estado general de los pollitos y distribuirlos sin demoras en un área preparada. Registrar fecha, procedencia y observaciones iniciales.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 40,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.445Z",
+    "updated_at": "2026-11-13T18:39:35.445Z",
+    "section": 13,
+    "label": "Agua",
+    "title": "Acceso temprano al agua",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Mantener agua limpia y accesible desde el inicio. Comprobar altura, funcionamiento y distribución de los bebederos y verificar que las aves los utilicen correctamente.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 41,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.445Z",
+    "updated_at": "2026-11-13T18:39:35.445Z",
+    "section": 13,
+    "label": "Observación",
+    "title": "Evaluación del arranque",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Observar actividad, distribución de las aves, consumo y condiciones de la cama durante los primeros días. Registrar hallazgos para corregir oportunamente las condiciones de crianza.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 42,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.447Z",
+    "updated_at": "2026-11-13T18:39:35.447Z",
+    "section": 14,
+    "label": "Ambiente",
+    "title": "Temperatura y humedad",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Vigilar las condiciones ambientales y el comportamiento de las aves para identificar incomodidad térmica. Ajustar la operación conforme a la etapa de crecimiento y a la guía vigente.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 43,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.449Z",
+    "updated_at": "2026-11-13T18:39:35.449Z",
+    "section": 14,
+    "label": "Ventilación",
+    "title": "Ventilación y aire",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Mantener una renovación de aire suficiente y evitar corrientes perjudiciales sobre las aves. Prestar atención a humedad, polvo y acumulación de gases dentro del alojamiento.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 44,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.450Z",
+    "updated_at": "2026-11-13T18:39:35.450Z",
+    "section": 14,
+    "label": "Luz",
+    "title": "Programa de iluminación",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Aplicar un programa de luz y oscuridad acorde con la etapa productiva, el bienestar y las recomendaciones de la variedad. Revisar distribución y funcionamiento de las luminarias.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 45,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.451Z",
+    "updated_at": "2026-11-13T18:39:35.451Z",
+    "section": 14,
+    "label": "Cama",
+    "title": "Cama y espacio disponible",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Revisar humedad, compactación y limpieza de la cama. Comprobar que el espacio y el acceso a equipos permitan una distribución adecuada de las aves.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 46,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.453Z",
+    "updated_at": "2026-11-13T18:39:35.453Z",
+    "section": 15,
+    "label": "Alimento",
+    "title": "Fases de alimentación",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Coordinar el plan alimenticio con un profesional de nutrición avícola y adaptar las fases a la variedad, edad y objetivos del lote, utilizando recomendaciones técnicas vigentes.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 47,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.453Z",
+    "updated_at": "2026-11-13T18:39:35.453Z",
+    "section": 15,
+    "label": "Calidad",
+    "title": "Conservación del alimento",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Verificar condiciones de almacenamiento, rotación y limpieza de silos y comederos. Evitar humedad y contaminación que puedan afectar la calidad del alimento suministrado.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 48,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.454Z",
+    "updated_at": "2026-11-13T18:39:35.454Z",
+    "section": 15,
+    "label": "Hidratación",
+    "title": "Calidad y suministro de agua",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Controlar disponibilidad, limpieza y funcionamiento de la red de agua. Registrar consumos y atender cambios anormales en coordinación con el responsable técnico.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 49,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.455Z",
+    "updated_at": "2026-11-13T18:39:35.455Z",
+    "section": 15,
+    "label": "Consumo",
+    "title": "Seguimiento de consumo",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Registrar alimento y agua consumidos de manera periódica. Comparar tendencias con el comportamiento y los demás indicadores del lote, sin sacar conclusiones de un dato aislado.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 50,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.457Z",
+    "updated_at": "2026-11-13T18:39:35.457Z",
+    "section": 16,
+    "label": "Accesos",
+    "title": "Control de ingreso",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Definir medidas de acceso para visitantes, personal, equipos y vehículos. Mantener registros y seguir el protocolo de bioseguridad establecido para las instalaciones.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 51,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.458Z",
+    "updated_at": "2026-11-13T18:39:35.458Z",
+    "section": 16,
+    "label": "Higiene",
+    "title": "Limpieza y desinfección",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Aplicar procedimientos documentados de limpieza y desinfección entre lotes y durante la operación cuando corresponda. Verificar su ejecución con el responsable de bioseguridad.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 52,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.459Z",
+    "updated_at": "2026-11-13T18:39:35.459Z",
+    "section": 16,
+    "label": "Pesajes",
+    "title": "Peso y uniformidad",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Realizar muestreos representativos con un procedimiento consistente. Registrar pesos y dispersión para comparar resultados con los objetivos vigentes de la variedad utilizada.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 53,
+  "fields": {
+    "created_at": "2026-11-13T18:39:35.461Z",
+    "updated_at": "2026-11-13T18:39:35.461Z",
+    "section": 16,
+    "label": "Registros",
+    "title": "Trazabilidad y mejora continua",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Conservar datos de ingreso, mortalidad, consumo, ambiente y crecimiento. Revisar tendencias con el equipo técnico y documentar las acciones correctivas aplicadas.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 54,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.302Z",
+    "updated_at": "2026-11-13T18:49:28.302Z",
+    "section": 17,
+    "label": "Planificación",
+    "title": "Planificación de incubación",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Verificar que los huevos para incubar provengan del programa reproductivo y del proveedor correspondiente. Seguir los procedimientos aprobados para la variedad Ross utilizada y registrar la información de origen del lote.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 55,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.303Z",
+    "updated_at": "2026-11-13T18:49:28.303Z",
+    "section": 17,
+    "label": "Trazabilidad",
+    "title": "Recepción y almacenamiento de huevos",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Comprobar identificación, limpieza e integridad de los huevos. Controlar y registrar las condiciones de almacenamiento y manejo según el protocolo de incubación vigente.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 56,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.305Z",
+    "updated_at": "2026-11-13T18:49:28.305Z",
+    "section": 17,
+    "label": "Proceso",
+    "title": "Seguimiento de incubadoras",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Supervisar los equipos y los registros de temperatura, humedad, ventilación y volteo conforme al programa técnico autorizado. Documentar desviaciones y acciones correctivas.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 57,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.306Z",
+    "updated_at": "2026-11-13T18:49:28.306Z",
+    "section": 17,
+    "label": "Nacimiento",
+    "title": "Evaluación del nacimiento",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Registrar resultados de nacimiento y calidad inicial de los pollitos mediante criterios previamente definidos. Relacionar las observaciones con la trazabilidad y las condiciones del proceso.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 58,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.325Z",
+    "updated_at": "2026-11-13T18:49:28.325Z",
+    "section": 18,
+    "label": "Manuales",
+    "title": "Guía de manejo Ross",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Incorporar el manual oficial vigente correspondiente a la variedad Ross comercializada. Registrar su edición y verificar su alcance antes de utilizar sus recomendaciones en la granja.",
+    "document": null,
+    "order": 10,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 59,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.326Z",
+    "updated_at": "2026-11-13T18:49:28.326Z",
+    "section": 18,
+    "label": "Rendimiento",
+    "title": "Objetivos de rendimiento",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Consultar y cargar únicamente las tablas oficiales de objetivos productivos que correspondan a la variedad Ross y al sistema de crianza. Evitar mezclar parámetros de otras líneas.",
+    "document": null,
+    "order": 20,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 60,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.327Z",
+    "updated_at": "2026-11-13T18:49:28.327Z",
+    "section": 18,
+    "label": "Incubación",
+    "title": "Documentación de incubación",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Incluir guías de incubación autorizadas que correspondan al origen de los huevos y al proceso utilizado. Verificar fecha, versión y condiciones de aplicación.",
+    "document": null,
+    "order": 30,
+    "is_active": true
+  }
+},
+{
+  "model": "genetica.genetictechnicalitem",
+  "pk": 61,
+  "fields": {
+    "created_at": "2026-11-13T18:49:28.328Z",
+    "updated_at": "2026-11-13T18:49:28.328Z",
+    "section": 18,
+    "label": "Control",
+    "title": "Actualización y trazabilidad documental",
+    "badge_text": "ROSS",
+    "source_name": "GRAVIOR",
+    "source_role": "Orientación técnica general",
+    "image": "",
+    "description": "Revisar periódicamente que los documentos técnicos estén actualizados y aprobados para su distribución. Mantener una referencia de edición y retirar los archivos obsoletos.",
+    "document": null,
+    "order": 40,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productcategory",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.582Z",
+    "updated_at": "2026-11-02T05:24:08.582Z",
+    "name": "Genética",
+    "slug": "genetica",
+    "description": "Genética orientada a productividad y uniformidad, integrada con manejo, ambiente y sanidad.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productcategory",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.583Z",
+    "updated_at": "2026-11-02T05:24:08.583Z",
+    "name": "Bioseguridad",
+    "slug": "bioseguridad",
+    "description": "Enfoque preventivo en calidad y bioseguridad para proteger la continuidad de la operación.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productcategory",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.583Z",
+    "updated_at": "2026-11-02T05:24:08.583Z",
+    "name": "Soporte técnico",
+    "slug": "soporte-tecnico",
+    "description": "Acompañamiento técnico aplicado a campo y soporte especializado para fortalecer resultados.",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productcategory",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-09T19:17:51.529Z",
+    "updated_at": "2026-11-09T19:17:51.529Z",
+    "name": "Genética avícola",
+    "slug": "genetica-avicola",
+    "description": "Presentación informativa de soluciones genéticas del sector avícola. Disponibilidad, especificaciones y documentación sujetos a confirmación comercial.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.product",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.612Z",
+    "updated_at": "2026-11-14T04:23:25.621Z",
+    "category": 4,
+    "genetic_line": 1,
+    "name": "Cobb500",
+    "slug": "linea-genetica",
+    "brand": "Marca por confirmar",
+    "reference": "EJ-01",
+    "summary": "Potencial productivo",
+    "description": "Solución genética orientada a expresar el potencial productivo de cada operación, acompañada de recomendaciones de manejo y seguimiento técnico.",
+    "main_image": "products/cbd18490-ee68-4c99-9c51-20118c2bce6e-414c164f58cb.webp",
+    "banner_image": "products/banners/98027ce3-b8c9-4364-af54-c402dddd6639-67e622b3c575.webp",
+    "card_side_image": "products/cards/c7affb3b-4c64-474f-b3df-55e9b1363ba1-49c02f4ced68.webp",
+    "application": "Operaciones avícolas que buscan uniformidad y eficiencia bajo un manejo adecuado.",
+    "benefits": "Selección genética, uniformidad de los lotes y acompañamiento técnico durante el ciclo productivo.",
+    "inquiry_button_text": "Solicitar información",
+    "is_featured": false,
+    "order": 1,
+    "is_active": true,
+    "seo_title": "Línea genética | GRAVIOR",
+    "seo_description": "Solución genética de GRAVIOR con acompañamiento técnico para una producción eficiente."
+  }
+},
+{
+  "model": "productos.product",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.644Z",
+    "updated_at": "2026-11-14T04:14:29.081Z",
+    "category": 4,
+    "genetic_line": 2,
+    "name": "Ross",
+    "slug": "ross",
+    "brand": "GRAVIOR",
+    "reference": "EJ-02",
+    "summary": "Prevención y seguridad",
+    "description": "Acompañamiento para revisar y fortalecer las prácticas de bioseguridad de la operación, con foco en prevención, control y seguimiento.",
+    "main_image": "products/yoez450ahczldsuiiruick-c2aaa5a18766.webp",
+    "banner_image": "products/banners/b93f5257-c4eb-48d5-b272-717fcffc2238-d47557e72e31.webp",
+    "card_side_image": "products/cards/f893edd6-e59e-4870-b830-995546c7a195-875c1ba4c924.webp",
+    "application": "Granjas y operaciones avícolas que buscan fortalecer sus prácticas preventivas.",
+    "benefits": "Protocolos ordenados, prevención de riesgos y seguimiento de las medidas implementadas.",
+    "inquiry_button_text": "Solicitar información",
+    "is_featured": false,
+    "order": 2,
+    "is_active": true,
+    "seo_title": "Control sanitario | GRAVIOR",
+    "seo_description": "Acompañamiento de GRAVIOR en bioseguridad: prevención, control y buenas prácticas."
+  }
+},
+{
+  "model": "productos.product",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.681Z",
+    "updated_at": "2026-11-13T17:33:07.041Z",
+    "category": 3,
+    "genetic_line": null,
+    "name": "Asesoría técnica",
+    "slug": "asesoria-tecnica",
+    "brand": "GRAVIOR",
+    "reference": "EJ-03",
+    "summary": "Acompañamiento integral",
+    "description": "Soporte técnico desde el diagnóstico hasta el seguimiento de resultados, con recomendaciones aplicadas a la realidad productiva de cada cliente.",
+    "main_image": "products/solution-technical-960x640-1e7176c1ec9d.webp",
+    "banner_image": "",
+    "card_side_image": "",
+    "application": "Productores y empresas avícolas que necesitan respaldo técnico en cada etapa.",
+    "benefits": "Diagnóstico productivo, recomendaciones de manejo y seguimiento de resultados.",
+    "inquiry_button_text": "Hablar con un asesor",
+    "is_featured": false,
+    "order": 3,
+    "is_active": false,
+    "seo_title": "Asesoría técnica | GRAVIOR",
+    "seo_description": "Asesoría técnica de GRAVIOR para acompañar cada etapa de la producción avícola."
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.614Z",
+    "updated_at": "2026-11-02T05:24:08.614Z",
+    "product": 1,
+    "title": "Selección genética",
+    "description": "Genética orientada a productividad y uniformidad.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.615Z",
+    "updated_at": "2026-11-02T05:24:08.615Z",
+    "product": 1,
+    "title": "Uniformidad y desempeño",
+    "description": "Lotes consistentes que facilitan el manejo y la planificación.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.615Z",
+    "updated_at": "2026-11-02T05:24:08.615Z",
+    "product": 1,
+    "title": "Eficiencia productiva",
+    "description": "Enfoque en el aprovechamiento de recursos y en resultados sostenibles.",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.615Z",
+    "updated_at": "2026-11-02T05:24:08.615Z",
+    "product": 1,
+    "title": "Manejo según programa",
+    "description": "Recomendaciones de manejo acordes con cada etapa productiva.",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.615Z",
+    "updated_at": "2026-11-02T05:24:08.615Z",
+    "product": 1,
+    "title": "Soporte según necesidad",
+    "description": "Acompañamiento técnico ajustado a la realidad de cada operación.",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.645Z",
+    "updated_at": "2026-11-02T05:24:08.645Z",
+    "product": 2,
+    "title": "Protocolos de bioseguridad",
+    "description": "Criterios de acceso, circulación y control dentro de la operación.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.646Z",
+    "updated_at": "2026-11-02T05:24:08.646Z",
+    "product": 2,
+    "title": "Prevención de riesgos",
+    "description": "Identificación de puntos críticos y oportunidades de mejora.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.646Z",
+    "updated_at": "2026-11-02T05:24:08.646Z",
+    "product": 2,
+    "title": "Buenas prácticas sanitarias",
+    "description": "Rutinas de limpieza y desinfección más ordenadas y consistentes.",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.646Z",
+    "updated_at": "2026-11-02T05:24:08.646Z",
+    "product": 2,
+    "title": "Control de procesos",
+    "description": "Seguimiento de las medidas aplicadas en campo.",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.647Z",
+    "updated_at": "2026-11-02T05:24:08.647Z",
+    "product": 2,
+    "title": "Seguimiento técnico",
+    "description": "Ajustes propuestos según las condiciones observadas.",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.683Z",
+    "updated_at": "2026-11-02T05:24:08.683Z",
+    "product": 3,
+    "title": "Diagnóstico productivo",
+    "description": "Conocemos las necesidades y objetivos de cada operación.",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.683Z",
+    "updated_at": "2026-11-02T05:24:08.683Z",
+    "product": 3,
+    "title": "Recomendaciones de manejo",
+    "description": "Propuestas técnicas acordes con la realidad productiva.",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.683Z",
+    "updated_at": "2026-11-02T05:24:08.683Z",
+    "product": 3,
+    "title": "Seguimiento de resultados",
+    "description": "Revisión de avances y oportunidades de ajuste.",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.683Z",
+    "updated_at": "2026-11-02T05:24:08.683Z",
+    "product": 3,
+    "title": "Capacitación técnica",
+    "description": "Espacios para fortalecer criterios de trabajo del equipo de campo.",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productfeature",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.684Z",
+    "updated_at": "2026-11-02T05:24:08.684Z",
+    "product": 3,
+    "title": "Asistencia especializada",
+    "description": "Respaldo técnico ante las necesidades de cada etapa.",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productdocument",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.618Z",
+    "updated_at": "2026-11-02T05:24:08.618Z",
+    "product": 1,
+    "title": "Documento de ejemplo – reemplazar",
+    "document_type": "ficha",
+    "file": "products/documents/documento-de-ejemplo.pdf",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productdocument",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.654Z",
+    "updated_at": "2026-11-02T05:24:08.654Z",
+    "product": 2,
+    "title": "Documento de ejemplo – reemplazar",
+    "document_type": "ficha",
+    "file": "products/documents/documento-de-ejemplo_nId34ez.pdf",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "productos.productdocument",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-02T05:24:08.691Z",
+    "updated_at": "2026-11-02T05:24:08.691Z",
+    "product": 3,
+    "title": "Documento de ejemplo – reemplazar",
+    "document_type": "ficha",
+    "file": "products/documents/documento-de-ejemplo_gWFYIq3.pdf",
+    "order": 1,
+    "is_active": true
+  }
+}
+]

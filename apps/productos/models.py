@@ -1,3 +1,5 @@
+from apps.core.seo_fields import PageSEOFields
+from apps.core.seo_fields import PageSEOFields
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.signals import post_delete
@@ -27,15 +29,24 @@ class ProductCategory(SlugFromNameMixin, TimeStampedModel):
 
 class Product(SlugFromNameMixin, TimeStampedModel):
     """Producto o solución del catálogo informativo: sin precio, carrito, stock ni pago."""
-
-    # PROTECT: no se borra una categoría que tiene productos (sección 21.3).
+    # PROTECT: no se borra una categoría que tiene productos.
     category = models.ForeignKey(ProductCategory, on_delete=models.PROTECT, related_name='products',
                                  verbose_name='categoría')
+    # PR-03 | Relación directa con Genética para reutilizar su logotipo.
+    genetic_line = models.ForeignKey(
+        'genetica.GeneticLine',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='products',
+        verbose_name='línea genética',
+    )
     name = models.CharField('nombre', max_length=120,
                             help_text='Se muestra en grande en la tarjeta del catálogo: preferir nombres cortos (una o dos palabras).')
     slug = models.SlugField('identificador para URL', max_length=140, unique=True, blank=True,
                             help_text='Se genera automáticamente desde el nombre. Reservado para la futura página de detalle.')
-    brand = models.CharField('marca', max_length=80, blank=True, help_text='Solo si aplica. Aún no se muestra en la web (no hay página de detalle).')
+    brand = models.CharField('marca', max_length=80, blank=True,
+                             help_text='Solo si aplica. Aún no se muestra en la web (no hay página de detalle).')
     reference = models.CharField('código / referencia', max_length=40, blank=True)
     summary = models.TextField('resumen', max_length=200, help_text='Texto breve para la tarjeta del catálogo.')
     description = models.TextField('descripción completa', help_text='Aún no se muestra en la web (no hay página de detalle).')
@@ -56,7 +67,8 @@ class Product(SlugFromNameMixin, TimeStampedModel):
     benefits = models.TextField('beneficios', blank=True, help_text='Aún no se muestra en la web (no hay página de detalle).')
     inquiry_button_text = models.CharField(
         'texto del botón de consulta', max_length=40, blank=True,
-        help_text='Ej.: Solicitar información. Abre WhatsApp si está activo en la configuración general; si no, Contacto.')
+        help_text='Ej.: Solicitar información. Abre WhatsApp si está activo en la configuración general; si no, Contacto.'
+    )
     is_featured = models.BooleanField('destacar', default=False, help_text='Aparece en las pestañas del inicio.')
     order = models.PositiveIntegerField('orden', default=0)
     is_active = models.BooleanField('activo', default=True)
@@ -159,3 +171,19 @@ def remove_product_images_after_delete(sender, instance, **kwargs):
         name = getattr(instance, field_name).name
         if name:
             _schedule_unused_image_deletion(name, field_name)
+
+
+class ProductCatalogSEO(PageSEOFields, TimeStampedModel):
+    """Único SEO de /productos/, sin alterar productos ni sus futuros detalles."""
+    class Meta:
+        verbose_name = 'SEO de la página Productos'
+        verbose_name_plural = 'SEO de la página Productos'
+
+    def __str__(self):
+        return 'PR-SEO · Página Productos'
+
+    def clean(self):
+        super().clean()
+        if not self.pk and type(self).objects.exists():
+            from django.core.exceptions import ValidationError
+            raise ValidationError('Ya existe la configuración SEO del catálogo; edita la ficha existente.')

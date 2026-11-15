@@ -1,0 +1,63 @@
+/* GRAVIOR · IN-04: admin compacto, ancho horizontal y miniaturas. Solo categorías. */
+body.app-infraestructura.model-facilitycategory.change-form #content-main,
+body.app-infraestructura.model-facilitycategory.change-form #content-main form,
+body.app-infraestructura.model-facilitycategory.change-form #content-main fieldset,
+body.app-infraestructura.model-facilitycategory.change-form #content-main fieldset .form-row {
+    width: 100%; max-width: none; box-sizing: border-box;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row > div {
+    box-sizing: border-box; width: 100%; max-width: none; min-width: 0;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container {
+    display: flex; width: 100%; max-width: none; align-items: flex-start; gap: 12px; min-width: 0;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container > label {
+    float: none; flex: 0 0 175px; max-width: 175px; padding: 8px 0 0; margin: 0;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned input[type="text"],
+body.app-infraestructura.model-facilitycategory.change-form .aligned input[type="url"],
+body.app-infraestructura.model-facilitycategory.change-form .aligned input.vTextField,
+body.app-infraestructura.model-facilitycategory.change-form .aligned input.vURLField,
+body.app-infraestructura.model-facilitycategory.change-form .aligned textarea {
+    box-sizing: border-box; flex: 1 1 auto; width: 100% !important; max-width: none !important; min-width: 0;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned textarea.gravior-compact-textarea {
+    resize: vertical; overflow: auto; line-height: 1.45; padding: 8px 10px;
+}
+body.app-infraestructura.model-facilitycategory.change-form .field-summary textarea {
+    height: 70px; min-height: 58px;
+}
+body.app-infraestructura.model-facilitycategory.change-form .field-description textarea {
+    height: 100px; min-height: 72px;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .help {
+    margin-left: 187px; max-width: none;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .fieldBox {
+    flex: 1; min-width: 0;
+}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .fieldBox .flex-container > label {
+    flex-basis: 105px; max-width: 105px;
+}
+body.app-infraestructura.model-facilitycategory.change-form .field-main_image .flex-container,
+body.app-infraestructura.model-facilitycategory.change-form .field-image_preview .flex-container {
+    align-items: flex-start;
+}
+body.app-infraestructura.model-facilitycategory.change-form .field-image_preview img {
+    max-width: 260px; max-height: 155px; object-fit: contain;
+}
+body.app-infraestructura.model-facilitycategory.change-form .field-main_image .file-upload {
+    flex: 1; min-width: 0; overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+    body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container {
+        flex-wrap: wrap; gap: 6px;
+    }
+    body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container > label,
+    body.app-infraestructura.model-facilitycategory.change-form .aligned .fieldBox .flex-container > label {
+        flex: 0 0 100%; max-width: 100%;
+    }
+    body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .help {
+        margin-left: 0;
+    }
+}

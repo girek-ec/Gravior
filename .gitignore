@@ -26,3 +26,14 @@ staticfiles/
 
 # Logs
 *.log
+
+# Copias de seguridad y archivos temporales
+backups/
+*.bak
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.zip
+# Respaldos locales de desarrollo
+/_patch_gravior/
+/backups_admin_organizado/

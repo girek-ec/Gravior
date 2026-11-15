@@ -11,22 +11,22 @@ class QualityPageAdmin(SingletonAdminMixin, admin.ModelAdmin):
         'main_preview', 'intro_preview', 'decoration_preview', 'proof_preview', 'created_at', 'updated_at'
     )
     fieldsets = (
-        ('01 · Cabecera Crafto (960 × 489)', {
+        ('CA-01 · Portada (960 × 489)', {
             'fields': ('page_title', 'intro', ('main_image', 'main_preview')),
         }),
-        ('02 · Presentación (578 × 691)', {
+        ('CA-02 · Nuestro compromiso (578 × 691)', {
             'fields': ('intro_eyebrow', 'intro_heading', ('intro_image', 'intro_preview'), 'description'),
         }),
-        ('03 · Botones', {
+        ('CA-02 · Botones', {
             'fields': (('cta_text', 'cta_url'), ('secondary_cta_text', 'secondary_cta_url')),
         }),
-        ('04 · Respaldo inferior (197 × 87)', {
+        ('CA-02 · Franja inferior de respaldo (197 × 87)', {
             'fields': (('proof_image', 'proof_preview'), 'proof_highlight', 'proof_caption'),
         }),
-        ('05 · Cabecera de tarjetas', {
+        ('CA-03 · Encabezado de áreas', {
             'fields': ('cards_heading', 'cards_description'),
         }),
-        ('06 · Imagen decorativa lateral (110 × 297)', {
+        ('CA-02 · Imagen decorativa lateral (110 × 297)', {
             'classes': ('collapse',), 'fields': (('decoration_image', 'decoration_preview'),),
         }),
         ('Contenido existente · preservado', {
@@ -69,10 +69,10 @@ class QualityAreaAdmin(admin.ModelAdmin):
     prepopulated_fields = {'slug': ('name',)}
     readonly_fields = ('image_preview', 'icon_preview')
     fieldsets = (
-        ('Tarjeta interactiva Crafto', {
+        ('CA-03 · Tarjeta de área', {
             'fields': ('name', 'slug', 'description', 'card_description', 'link_url'),
         }),
-        ('Fotografía 600 × 672 e icono 108 × 102', {
+        ('CA-03 · Fotografía e icono', {
             'fields': (('image', 'image_preview'), ('icon_image', 'icon_preview'), 'icon_class'),
         }),
         ('Publicación y orden', {'fields': ('order', 'is_active')}),

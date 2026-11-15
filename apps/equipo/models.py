@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -45,7 +46,7 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
         return ('+' + digits if self.phone.strip().startswith('+') else digits) if digits else ''
 
 
-class TeamPage(TeamImageMixin, TimeStampedModel):
+class TeamPage(PageSEOFields, TeamImageMixin, TimeStampedModel):
     """Contenido institucional de las tres secciones públicas de Equipo."""
     IMAGE_FIELDS = ('hero_image', 'intro_decoration_image', 'intro_round_image', 'section_decoration_image')
     # EQ-01 · Portada

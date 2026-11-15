@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
+{% load static contact_content %}
+{% contact_editor_page as contact_page %}
+
+
 
 {% block content %}
         {% if about %}
@@ -19,30 +23,35 @@
             </div>
         </section>
         <!-- end page title -->
-        <!-- start section -->
-        <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-02 | Nuestra visión / Propuesta de valor -->
-        <section id="gravior-nosotros-02" class="position-relative pb-0">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 col-xl-6 order-2 order-lg-1 align-self-end position-relative" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <img src="{% if about.secondary_image %}{{ about.secondary_image.url }}{% else %}{% static 'crafto/gravior/about/about-secondary.webp' %}{% endif %}" alt="{{ about.page_title }}" />
-                        <img src="{% static 'crafto/gravior/about/about-decoration-01.webp' %}" alt="" class="position-absolute right-minus-20px top-100px lg-w-45 lg-top-60px md-w-35 md-right-100px sm-right-20px xs-right-0px" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" />
-                    </div>
-                    <div class="col-lg-6 col-xxl-4 col-xl-5 offset-xl-1 order-1 order-lg-2 md-mb-50px sm-mb-30px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                        <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-30px">{{ about.vision_section_label }}</span>
-                        <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ about.value_proposition }}<span class="text-base-color">.</span></h2>
-                        {% if about.vision %}<p class="mb-30px">{{ about.vision }}</p>{% endif %}
-                        <a href="{% url 'genetica:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ about.solutions_button_text }}<span class="bg-white"></span></a>
-                    </div>
-                </div>
+
+<!-- NO-02 | Nuestra visión / Propuesta de valor. Imágenes editables desde Empresa > Quiénes somos -->
+<section id="gravior-nosotros-02" class="position-relative pb-0">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-xl-6 order-2 order-lg-1 align-self-end position-relative" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <!-- NO-02.1 | Imagen principal: imagen especial NO-02, About y respaldo STATIC -->
+                <img src="{% if contact_page.nosotros_vision_image %}{{ contact_page.nosotros_vision_image.url }}{% elif about.secondary_image %}{{ about.secondary_image.url }}{% else %}{% static 'crafto/gravior/about/about-secondary.webp' %}{% endif %}" alt="{{ about.page_title }}" loading="lazy" />
+                <!-- NO-02.2 | Imagen decorativa: solo aparece si se ha cargado MEDIA -->
+                {% if contact_page.nosotros_vision_decoration_image %}
+                <img src="{{ contact_page.nosotros_vision_decoration_image.url }}" alt="" aria-hidden="true" class="position-absolute right-minus-20px top-100px lg-w-45 lg-top-60px md-w-35 md-right-100px sm-right-20px xs-right-0px" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" loading="lazy" />
+                {% endif %}
             </div>
-        </section>
-        <!-- end section -->
+            <div class="col-lg-6 col-xxl-4 col-xl-5 offset-xl-1 order-1 order-lg-2 md-mb-50px sm-mb-30px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-30px">{{ about.vision_section_label }}</span>
+                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ about.value_proposition }}<span class="text-base-color">.</span></h2>
+                {% if about.vision %}<p class="mb-30px">{{ about.vision }}</p>{% endif %}
+                <a href="{% url 'genetica:index' %}" class="btn btn-large btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ about.solutions_button_text }}<span class="bg-white"></span></a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- FIN NO-02 -->
+
         {% if about.purpose %}
         <!-- start section -->
         <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-03 | Propósito institucional -->
         <section id="gravior-nosotros-03" class="bg-gradient-very-light-gray border-bottom border-color-extra-medium-gray position-relative pt-20px pb-20px">
-            <img src="{% static 'crafto/gravior/home/respaldo-tecnico.png' %}" class="position-absolute right-0px bottom-90px lg-w-15 md-w-20 d-none d-md-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)" alt="">
+            <img src="{% static 'crafto/gravior/about/about-purpose-decoration.webp' %}" class="position-absolute right-0px bottom-90px lg-w-15 md-w-20 d-none d-md-block" data-bottom-top="transform: translateY(50px)" data-top-bottom="transform: translateY(-50px)" alt="">
             <div class="container">
                 <div class="row align-items-center justify-content-center g-0">
                     <div class="col-auto align-items-center d-block d-sm-flex text-center text-sm-start" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
@@ -75,7 +84,7 @@
                         <div class="rm-rotate-box text-center">
                             <div class="flipper to-left">
                                 <div class="thumb-wrap">
-                                    <div class="front overflow-hidden h-280px border-radius-4px" style="background-image:url('{% if value.image %}{{ value.image.url }}{% else %}{% static 'crafto/gravior/about/about-value-default.webp' %}{% endif %}')">
+                                    <div class="front overflow-hidden h-280px border-radius-4px" style="background-image:url('{% if value.image %}{{ value.image.url }}{% else %}{% static 'crafto/gravior/home/pollo.webp' %}{% endif %}')">
                                     </div>
                                     <div class="back border-radius-4px overflow-hidden">
                                         <div class="box-overlay bg-dark-gray"></div>
@@ -99,7 +108,7 @@
         <!-- start section -->
         <!-- GRAVIOR | NOSOTROS | SECCIÓN NO-05 | Por qué GRAVIOR / Diferenciales -->
         <section id="gravior-nosotros-05" class="position-relative pb-0 z-index-0" style="margin-bottom: 80px!important;">
-            <img src="{% static 'crafto/gravior/about/a' %}" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" >
+            <img src="{% static 'crafto/gravior/about/about-why-decoration.webp' %}" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" >
             <div class="container">
                 <div class="row">
                     <div class="col-xl-4 col-md-6 col-lg-5 order-2 order-lg-1 pt-70px pb-70px sm-pt-0 sm-pb-40px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 200, "easing": "easeOutQuad" }'>

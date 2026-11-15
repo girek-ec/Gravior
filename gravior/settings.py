@@ -93,6 +93,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'apps.core.context_processors.site',
+                'apps.core.seo.seo_context_processor',
             ],
         },
     },
@@ -104,30 +105,38 @@ WSGI_APPLICATION = 'gravior.wsgi.application'
 # Base de datos
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Base de datos: SQLite local y PostgreSQL en producción
+# SQLite en desarrollo local; PostgreSQL 16 en Docker, como RedPlus.
+# Docker Compose utiliza las mismas variables POSTGRES_* para el servicio postgres.
 DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite').strip().lower()
-if DB_ENGINE in ('postgres', 'postgresql'):
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.getenv('DB_NAME', 'gravior'),
-            'USER': os.getenv('DB_USER', 'gravior_user'),
-            'PASSWORD': os.getenv('DB_PASSWORD', ''),
-            'HOST': os.getenv('DB_HOST', 'postgres'),
-            'PORT': os.getenv('DB_PORT', '5432'),
-            'CONN_MAX_AGE': 60,
-            'OPTIONS': {'connect_timeout': 10},
-        }
-    }
-elif DB_ENGINE == 'sqlite':
+
+if DB_ENGINE in ('sqlite', 'sqlite3'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
+elif DB_ENGINE in ('postgres', 'postgresql'):
+    required_db_variables = ('POSTGRES_DB', 'POSTGRES_USER', 'POSTGRES_PASSWORD')
+    missing_db_variables = [name for name in required_db_variables if not os.getenv(name)]
+    if missing_db_variables:
+        raise ImproperlyConfigured(
+            'Faltan variables PostgreSQL en .env: ' + ', '.join(missing_db_variables)
+        )
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ['POSTGRES_DB'],
+            'USER': os.environ['POSTGRES_USER'],
+            'PASSWORD': os.environ['POSTGRES_PASSWORD'],
+            'HOST': os.getenv('POSTGRES_HOST', 'postgres'),
+            'PORT': os.getenv('POSTGRES_PORT', '5432'),
+        }
+    }
 else:
-    raise ImproperlyConfigured('DB_ENGINE debe ser sqlite o postgres.')
+    raise ImproperlyConfigured(
+        'DB_ENGINE debe ser sqlite o postgresql; valor recibido: ' + repr(DB_ENGINE)
+    )
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -171,12 +180,12 @@ USE_TZ = True
 # Archivos estáticos (assets de Crafto en static/)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = '/static/'
+STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Archivos subidos desde el admin (subcarpetas por módulo dentro de media/)
-MEDIA_URL = '/media/'
+MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
@@ -211,3 +220,7 @@ if env_bool('TRUST_PROXY_SSL_HEADER', default=False):
 # a todos los procesos.
 CONTACT_RATE_LIMIT = int(os.getenv('CONTACT_RATE_LIMIT', '5'))
 CONTACT_RATE_WINDOW = int(os.getenv('CONTACT_RATE_WINDOW', '3600'))
+
+# Dominio público canónico para enlaces SEO y tarjetas sociales (sin barra final).
+# Ej.: SEO_SITE_URL=https://www.dominio.com; si está vacío usa el host de la petición.
+SEO_SITE_URL = os.getenv('SEO_SITE_URL', '').strip().rstrip('/')

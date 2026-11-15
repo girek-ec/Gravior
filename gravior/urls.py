@@ -7,9 +7,11 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from apps.core.seo import social_image_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('seo/imagen/<slug:key>.jpg', social_image_view, name='seo_image'),
     path('', include('apps.inicio.urls')),
     path('', include('apps.empresa.urls')),
     path('', include('apps.genetica.urls')),

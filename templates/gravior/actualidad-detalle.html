@@ -2,128 +2,109 @@
 {% load static %}
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'crafto/demos/corporate/corporate.css' %}">
+<style>
+    #gravior-actualidad-detalle {--grv-accent:#882920;--grv-soft:#faf7f6;}
+    #gravior-actualidad-detalle .grv-post-meta {display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;}
+    #gravior-actualidad-detalle .grv-post-meta i {color:var(--grv-accent);margin-right:7px;}
+    #gravior-actualidad-detalle .grv-post-meta a:hover,
+    #gravior-actualidad-detalle .grv-post-sidebar a:hover {color:var(--grv-accent)!important;}
+    #gravior-actualidad-detalle .grv-post-title {font-size:clamp(30px,3.5vw,54px);line-height:1.13;letter-spacing:-1px;}
+    #gravior-actualidad-detalle .grv-post-image {display:block;width:100%;height:auto;max-height:580px;object-fit:cover;}
+    #gravior-actualidad-detalle .grv-post-excerpt {border-left:3px solid var(--grv-accent);padding-left:22px;}
+    #gravior-actualidad-detalle .grv-post-first-letter {color:var(--grv-accent);}
+    #gravior-actualidad-detalle .grv-sidebar-title {border-bottom:2px solid var(--grv-accent);padding-bottom:15px;}
+    #gravior-actualidad-detalle .grv-sidebar-list {list-style:none;padding:0;margin:0;}
+    #gravior-actualidad-detalle .grv-sidebar-list li {padding:12px 0;border-bottom:1px solid #e8e3e1;}
+    #gravior-actualidad-detalle .grv-sidebar-list li:last-child {border-bottom:0;}
+    #gravior-actualidad-detalle .grv-share-title {color:var(--grv-accent);}
+    #gravior-actualidad-detalle .grv-related {background:var(--grv-soft);}
+    #gravior-actualidad-detalle .grv-related-label {color:var(--grv-accent);background:rgba(136,41,32,.08);border:1px solid rgba(136,41,32,.14);border-radius:100px;padding:9px 23px;display:inline-block;line-height:22px;}
+    #gravior-actualidad-detalle .grv-related-line {display:block;width:54px;height:3px;margin:13px auto 0;background:var(--grv-accent);border-radius:3px;}
+    @media(max-width:767px){#gravior-actualidad-detalle .grv-post-excerpt{padding-left:14px;}#gravior-actualidad-detalle .grv-post-title{letter-spacing:-.5px;}}
+</style>
 {% endblock %}
 {% block content %}
-<!-- AD-01 | Portada del artículo -->
-            <section class="top-space-margin border-radius-6px lg-border-radius-0px py-0" data-parallax-background-ratio="0.5" style="background-image: url('{% if post.main_image %}{{ post.main_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}');">
-                <div class="opacity-light bg-dark-gray"></div>
-                <div class="container-fluid z-index-1 position-relative">
-                    <div class="row">
-                        <div class="col-xxl-9 col-xl-10 col-lg-11 d-flex flex-column justify-content-center full-screen sm-h-600px">
-                            <div class="ps-15 pe-15 md-ps-10 md-pe-10 sm-px-0" data-anime='{ "el": "childs", "translateX": [50, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                                {% if post.author %}<span class="alt-font fs-20 text-white mb-3 d-inline-block fw-300">Publicado por <a href="{% url 'actualidad:index' %}" class="text-white text-white-hover fw-700 text-decoration-line-bottom">{{ post.author }}</a></span>{% endif %}
-                                <h1 class="alt-font text-white fw-600 mb-5 ls-minus-2px">{{ post.title }}</h1>
-                                <a href="{% url 'actualidad:index' %}?categoria={{ post.category.slug }}" class="btn btn-large btn-white btn-hover-animation-switch btn-box-shadow btn-rounded fw-600">{{ post.category.name }}</a>
-                            </div>
+<main id="gravior-actualidad-detalle">
+    <!-- AD-01 | Datos reales del artículo: fecha, autor, categoría y título -->
+    <section id="gravior-actualidad-detalle-01" class="top-space-margin right-side-bar">
+        <div class="container">
+            <div class="row justify-content-center">
+                <article class="col-12 col-lg-8 blog-standard md-mb-50px sm-mb-40px">
+                    <div class="blog-details">
+                        <div class="entry-meta grv-post-meta fs-15 mb-20px">
+                            <span><i class="feather icon-feather-calendar" aria-hidden="true"></i><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"d/m/Y" }}</time></span>
+                            {% if post.author %}<span><i class="feather icon-feather-user" aria-hidden="true"></i>{{ post.author }}</span>{% endif %}
+                            <span><i class="feather icon-feather-folder" aria-hidden="true"></i><a href="{% url 'actualidad:index' %}?categoria={{ post.category.slug }}">{{ post.category.name }}</a></span>
                         </div>
-                    </div>
-                </div>
-            </section>
-            <!-- end section -->
-            <!-- AD-02 | Contenido del artículo -->
-            <section>
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                            {% with paragraphs=post.paragraphs %}{% with first=paragraphs.0 %}
-                            {% if first %}
-                            <div class="dropcap-style-04">
-                                <p><span class="alt-font first-letter first-letter-block border first-letter-round border-2 border-color-light-medium-gray text-dark-gray">{{ first|slice:":1" }}</span>{{ first|slice:"1:"|linebreaksbr }}</p>
-                            </div>
-                            {% endif %}
-                            {% endwith %}{% endwith %}
-                            <div class="text-center mt-6">
-                                <h5 class="alt-font fw-600 text-dark-gray w-90 sm-w-100 mx-auto mb-15px">{{ post.excerpt }}</h5>
-                                <span class="text-uppercase fs-15 ls-2px fw-600 alt-font">- {{ post.category.name }} -</span>
-                            </div>
+                        <h1 class="grv-post-title alt-font text-dark-gray fw-700 mb-6">{{ post.title }}</h1>
+                        <!-- AD-02 | Imagen principal, resumen y primer párrafo -->
+                        <div id="gravior-actualidad-detalle-02">
+                        <img src="{% if post.main_image %}{{ post.main_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}" alt="{{ post.title }}" class="grv-post-image border-radius-6px mb-7" fetchpriority="high">
+                        {% if post.excerpt %}<h2 class="grv-post-excerpt alt-font fs-22 fw-500 lh-34 text-dark-gray mb-6">{{ post.excerpt }}</h2>{% endif %}
+                        {% with first=post.paragraphs.0 %}
+                        {% if first %}<div class="dropcap-style-04"><p><span class="alt-font first-letter first-letter-block border first-letter-round border-2 border-color-light-medium-gray grv-post-first-letter">{{ first|slice:":1" }}</span>{{ first|slice:"1:"|linebreaksbr }}</p></div>{% endif %}
+                        {% endwith %}
                         </div>
-                    </div>
-                </div>
-            </section>
-            <!-- end section -->
-            {% if post.paragraphs|length > 1 %}
-            <!-- AD-03 | Continuación del contenido -->
-            <section class="pt-0">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8 last-paragraph-no-margin" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                            {% for paragraph in post.paragraphs|slice:"1:" %}
-                            <p>{{ paragraph|linebreaksbr }}</p>
-                            {% endfor %}
+                        <!-- AD-03 | Párrafos adicionales registrados en Post.content -->
+                        {% if post.paragraphs|length > 1 %}
+                        <div id="gravior-actualidad-detalle-03" class="last-paragraph-no-margin">
+                            {% for paragraph in post.paragraphs|slice:"1:" %}<p>{{ paragraph|linebreaksbr }}</p>{% endfor %}
                         </div>
+                        {% endif %}
                     </div>
-                </div>
-            </section>
-            <!-- end section -->
-            {% endif %}
-            <!-- AD-04 | Etiquetas, autor y compartir -->
-            <section class="half-section pt-0">
-                <div class="container">
-                    <div class="row justify-content-center" data-anime='{ "el": "childs", "translateY": [0, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'>
-                        <div class="col-lg-8">
-                            {% if post_categories %}
-                            <div class="row mb-30px">
-                                <div class="tag-cloud col-md-9 text-center text-md-start sm-mb-15px">
-                                    {% for category in post_categories %}
-                                    <a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}">{{ category.name }}</a>
-                                    {% endfor %}
-                                </div>
-                            </div>
-                            {% endif %}
-                            <div class="row">
-                                <div class="col-12 mb-6 sm-mb-10">
-                                    <div class="bg-nero-grey d-block d-md-flex w-100 box-shadow-extra-large align-items-center border-radius-4px p-7 sm-p-35px">
-                                        <div class="w-140px text-center me-50px sm-mx-auto">
-                                            {% if site_config.isotype %}<img src="{{ site_config.isotype.url }}" class="rounded-circle w-120px" alt="{{ site_config.company_name }}">{% endif %}
-                                            <a href="{% url 'actualidad:index' %}" class="text-dark-gray fw-500 mt-20px d-inline-block lh-20">{% firstof post.author site_config.company_name %}</a>
-                                            <span class="fs-15 lh-20 d-block sm-mb-15px">{{ post.category.name }}</span>
-                                        </div>
-                                        <div class="w-75 sm-w-100 text-center text-md-start last-paragraph-no-margin">
-                                            {% if site_config.short_description %}<p>{{ site_config.short_description }}</p>{% endif %}
-                                            <a href="{% url 'actualidad:index' %}" class="btn btn-link btn-large text-dark-gray mt-15px">Ver actualidad</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row justify-content-center">
-                                <div class="col-12 text-center elements-social social-icon-style-04">
-                                    <ul class="medium-icon dark">
-                                        <li><a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Compartir en Facebook"><i class="fa-brands fa-facebook-f"></i><span></span></a></li>
-                                        <li><a class="twitter" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode:'' }}&amp;text={{ post.title|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Compartir en X"><i class="fa-brands fa-twitter"></i><span></span></a></li>
-                                        <li><a class="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span></span></a></li>
-                                        <li><a class="whatsapp" href="https://wa.me/?text={{ post.title|urlencode:'' }}%20{{ share_url|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><i class="fa-brands fa-whatsapp"></i><span></span></a></li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- end section -->
-            {% if related_posts %}
-            <!-- AD-05 | Artículos relacionados -->
-            <section class="border-radius-6px lg-border-radius-0px bg-light-red">
-                <div class="container">
-                    <div class="row justify-content-center mb-1">
-                        <div class="col-lg-7 text-center" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                            <span class="ps-25px pe-25px mb-15px text-uppercase text-base-color fs-14 lh-42px fw-700 border-radius-100px bg-gradient-quartz-light-transparent d-inline-block">También puede interesarte</span>
-                            <h4 class="text-dark-gray fw-700">Artículos relacionados</h4>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-12 px-0">
-                            <ul class="blog-grid blog-wrapper grid grid-3col xl-grid-3col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-double-extra-large">
-                                <li class="grid-sizer"></li>
-                                {% for post in related_posts %}
-                                <!-- start blog item -->
-                                {% include "includes/actualidad_post_card.html" with title_class="lh-30 " %}
-                                <!-- end blog item -->
-                                {% endfor %}
+                    <!-- AD-04 | Compartir enlace real del artículo -->
+                    <div id="gravior-actualidad-detalle-04" class="border-top border-color-extra-medium-gray mt-7 pt-6">
+                        <p class="grv-share-title text-uppercase fw-700 fs-15 mb-20px text-center">Compartir artículo</p>
+                        <div class="elements-social social-icon-style-04 text-center">
+                            <ul class="medium-icon dark">
+                                <li><a class="facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Compartir en Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span></span></a></li>
+                                <li><a class="twitter" href="https://twitter.com/intent/tweet?url={{ share_url|urlencode:'' }}&amp;text={{ post.title|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Compartir en X"><i class="fa-brands fa-twitter" aria-hidden="true"></i><span></span></a></li>
+                                <li><a class="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Compartir en LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span></span></a></li>
+                                <li><a class="whatsapp" href="https://wa.me/?text={{ post.title|urlencode:'' }}%20{{ share_url|urlencode:'' }}" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span></span></a></li>
                             </ul>
                         </div>
                     </div>
+                </article>
+                <!-- Barra lateral: únicamente categorías reales y activas de la vista -->
+                {% if post_categories %}
+                <aside class="col-12 col-lg-4 ps-55px xl-ps-35px lg-ps-15px grv-post-sidebar" aria-label="Categorías de Actualidad">
+                    <div class="mb-40px">
+                        <h2 class="grv-sidebar-title fw-600 fs-19 lh-24 text-dark-gray mb-20px">Explorar categorías</h2>
+                        <ul class="grv-sidebar-list">
+                            {% for category in post_categories %}
+                            <li><a href="{% url 'actualidad:index' %}?categoria={{ category.slug }}" class="fs-16 text-dark-gray fw-500"{% if category.pk == post.category_id %} aria-current="page"{% endif %}>{{ category.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <a href="{% url 'actualidad:index' %}" class="btn btn-link btn-large text-dark-gray fw-600">Ver todas las publicaciones</a>
+                </aside>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+    <!-- AD-05 | Artículos relacionados: solo publicaciones reales de related_posts -->
+    {% if related_posts %}
+    <section id="gravior-actualidad-detalle-05" class="grv-related border-radius-6px lg-border-radius-0px">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-7 text-center" data-anime='{ "el":"childs","translateY":[40,0],"opacity":[0,1],"duration":600,"delay":0,"staggervalue":200,"easing":"easeOutQuad" }'>
+                    <span class="grv-related-label fs-14 fw-700 text-uppercase mb-15px">También puede interesarte</span>
+                    <h2 class="alt-font text-dark-gray fw-700 mb-0">Artículos relacionados</h2>
+                    <span class="grv-related-line" aria-hidden="true"></span>
                 </div>
-            </section>
-            <!-- end section -->
-            {% endif %}
+            </div>
+            <div class="row">
+                <div class="col-12 px-0">
+                    <ul class="blog-grid blog-wrapper grid grid-3col xl-grid-3col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-double-extra-large">
+                        <li class="grid-sizer"></li>
+                        {% for post in related_posts %}
+                        {% include "includes/actualidad_post_card.html" with title_class="lh-30 " %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+</main>
 {% endblock %}

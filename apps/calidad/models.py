@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 
 from apps.core.models import SingletonModel, TimeStampedModel, unique_slug
@@ -7,7 +8,7 @@ ICON_HELP = ('Clase de icono incluida en la plantilla (Bootstrap Icons, Font Awe
              'por ejemplo "line-icon-Gear-2". Si se sube un icono de imagen, se utiliza la imagen.')
 
 
-class QualityPage(SingletonModel, TimeStampedModel):
+class QualityPage(PageSEOFields, SingletonModel, TimeStampedModel):
     """Contenido de la página Calidad y Bioseguridad (una única instancia)."""
 
     # CAMPOS EXISTENTES: se conservan sus nombres y datos.

@@ -1,0 +1,10 @@
+/* GRAVIOR · Admin de categorías de instalaciones: campos compactos y ancho completo. */
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row,
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row > div,
+body.app-infraestructura.model-facilitycategory.change-form .aligned .flex-container {max-width:none;width:100%;box-sizing:border-box;}
+body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container {flex:1;min-width:0;}
+body.app-infraestructura.model-facilitycategory.change-form input.vTextField,
+body.app-infraestructura.model-facilitycategory.change-form input.vURLField,
+body.app-infraestructura.model-facilitycategory.change-form textarea {box-sizing:border-box;width:100% !important;max-width:100% !important;}
+body.app-infraestructura.model-facilitycategory.change-form textarea {min-height:65px;max-height:none;resize:vertical;}
+@media (max-width:767px) {body.app-infraestructura.model-facilitycategory.change-form .aligned .form-row .flex-container{display:block;}}

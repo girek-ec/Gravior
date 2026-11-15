@@ -1,3 +1,4 @@
+from apps.core.seo_fields import PageSEOFields
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -50,9 +51,9 @@ class ContactMessage(TimeStampedModel):
         return f'{self.name} <{self.email}>'
 
 # GRAVIOR_CONTACTO_MODELOS_V1 | Configuración por secciones, sin cambiar el buzón.
-class ContactPage(ContactImageMixin, TimeStampedModel):
+class ContactPage(PageSEOFields, ContactImageMixin, TimeStampedModel):
     """Configuración única del contenido editorial público de Contacto."""
-    IMAGE_FIELDS = ('hero_image', 'section_background_image', 'form_decoration_image')
+    IMAGE_FIELDS = ('hero_image', 'section_background_image', 'form_decoration_image', 'nosotros_vision_image', 'nosotros_vision_decoration_image')
     # CO-01 | Portada
     page_title = models.CharField('01 · Etiqueta de portada', max_length=100, blank=True, default='Contacto')
     hero_heading = models.CharField('01 · Título principal', max_length=220, blank=True, default='Hablemos sobre sus necesidades avícolas')
@@ -69,6 +70,16 @@ class ContactPage(ContactImageMixin, TimeStampedModel):
     map_button_text = models.CharField('05 · Texto del enlace a Maps', max_length=80, blank=True, default='Ver en Google Maps')
     map_phone_prompt = models.CharField('05 · Introducción al teléfono', max_length=120, blank=True, default='¿Tiene alguna consulta?')
 
+    # NO-02 | Imágenes de Nuestra visión: aparecen en la página NOSOTROS, se gestionan desde Contacto.
+    nosotros_vision_image = models.ImageField(
+        'NO-02 · Fotografía principal de Nuestra visión', upload_to='contact/page/nosotros/', blank=True,
+        help_text='Imagen principal del bloque NO-02 en Nosotros. Si está vacía, se conserva la imagen anterior de About o el respaldo STATIC.'
+    )
+    nosotros_vision_decoration_image = models.ImageField(
+        'NO-02 · Imagen decorativa de Nuestra visión', upload_to='contact/page/nosotros/', blank=True,
+        help_text='Imagen superpuesta del bloque NO-02 en Nosotros. Es opcional: si está vacía, no se dibuja ninguna imagen rota.'
+    )
+
     class Meta:
         verbose_name = 'contenido de Contacto'
         verbose_name_plural = 'contenido de Contacto'
@@ -84,37 +95,7 @@ class ContactPage(ContactImageMixin, TimeStampedModel):
         return obj
 
 
-class ContactChannel(ContactImageMixin, TimeStampedModel):
-    """Canal público de atención (pestaña): se publica solo con datos autorizados."""
-    IMAGE_FIELDS = ('tab_image', 'tab_decoration_image')
-    name = models.CharField('nombre de pestaña', max_length=80, help_text='Ej.: Comercial, Información, Técnica.')
-    heading = models.CharField('título de atención', max_length=140, blank=True)
-    description = models.TextField('descripción del canal', max_length=500, blank=True)
-    email = models.EmailField('correo público autorizado', blank=True)
-    phone = models.CharField('teléfono público autorizado', max_length=30, blank=True, validators=[validate_phone])
-    tab_image = models.ImageField('fotografía principal', upload_to='contact/channels/', blank=True)
-    tab_decoration_image = models.ImageField('imagen decorativa', upload_to='contact/channels/', blank=True)
-    button_text = models.CharField('texto del botón', max_length=80, blank=True, default='Enviar consulta')
-    button_url = models.CharField('enlace del botón', max_length=500, blank=True, default='#contact-form', validators=[validate_link], help_text='Ruta interna, #contact-form o https://... Solo enlaces públicos válidos.')
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-
-    class Meta:
-        verbose_name = 'canal de atención'
-        verbose_name_plural = 'canales de atención'
-        ordering = ['order', 'pk']
-
-    def __str__(self):
-        return self.name
-
-    @property
-    def phone_link(self):
-        digits = ''.join(c for c in self.phone if c.isdigit())
-        return ('+' + digits if self.phone.strip().startswith('+') else digits) if digits else ''
-
-
 @receiver(post_delete, sender=ContactPage)
-@receiver(post_delete, sender=ContactChannel)
 def delete_contact_images_after_delete(sender, instance, **kwargs):
     for field in instance.IMAGE_FIELDS:
         image = getattr(instance, field)
