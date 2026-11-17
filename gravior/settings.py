@@ -46,6 +46,8 @@ ALLOWED_HOSTS = env_list(
 
 CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS')
 
+# GRAVIOR | Permitir identificación del sitio en reproductores de YouTube
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 # Aplicaciones
 
