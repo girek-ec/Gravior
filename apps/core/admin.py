@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.utils.html import format_html
@@ -13,7 +14,7 @@ class SiteConfigurationAdmin(SingletonAdminMixin, admin.ModelAdmin):
     list_display = ('company_name', 'phone', 'whatsapp_number', 'whatsapp_sales_number', 'main_email')
     search_fields = ('company_name', 'legal_name', 'phone', 'main_email')
     readonly_fields = ('created_at', 'updated_at', 'logo_preview', 'logo_white_preview', 'isotype_preview', 'whatsapp_general_preview', 'whatsapp_sales_preview',
-                       'whatsapp_administration_preview', 'whatsapp_logistics_preview', 'whatsapp_distribution_preview')
+                       'whatsapp_administration_preview', 'whatsapp_logistics_preview', 'whatsapp_distribution_preview', 'contact_smtp_sender')
     fieldsets = (
         ('CG-01 · Empresa', {'fields': ('company_name', 'legal_name', 'short_description')}),
         ('CG-02 · Identidad visual', {'fields': (
@@ -47,8 +48,16 @@ class SiteConfigurationAdmin(SingletonAdminMixin, admin.ModelAdmin):
         ('CG-05 · Información legal y SEO', {'fields': (
             'copyright_text', 'default_seo_title', 'default_seo_description',
         )}),
+        ('CG-SMTP-01 · Envíos de contacto', {'fields': (
+            'contact_email_enabled', 'contact_sender_name', 'contact_smtp_sender',
+            'contact_recipient_email', 'contact_extra_recipients', 'contact_subject_prefix',
+        ), 'description': 'El remitente autenticado se configura en el servidor. Los destinatarios se aplicarán al nuevo servicio de envío del formulario.'}),
         ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
     )
+
+    @admin.display(description='Correo remitente (servidor)')
+    def contact_smtp_sender(self, obj):
+        return settings.DEFAULT_FROM_EMAIL
 
     @staticmethod
     def _image(image):

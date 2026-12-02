@@ -45,7 +45,7 @@ MODEL_NAMES = (
     'ProductCategory', 'Product', 'ProductFeature', 'ProductDocument',
     'FacilityCategory', 'Facility', 'FacilityGallery',
     'TeamMember', 'Partner', 'PostCategory', 'Post',
-    'ContactReason', 'ContactMessage',
+    'ContactReason',
 )
 
 
@@ -136,7 +136,7 @@ class Command(BaseCommand):
                 out.write_text('\n'.join(self.report) + '\n', encoding='utf-8')
 
         self.stdout.write('\nResumen: ' + ' · '.join(f'{k}: {v}' for k, v in self.counters.items()))
-        self.stdout.write('Los modelos ContactMessage, documentos sin PDF y datos personales no se rellenan con ejemplos falsos.')
+        self.stdout.write('Los documentos sin PDF y datos personales no se rellenan con ejemplos falsos.')
         if not self.apply:
             self.stdout.write(self.style.WARNING('Esta ejecución fue una simulación. Para guardar: --apply (después de respaldar la BD).'))
 
@@ -374,7 +374,7 @@ class Command(BaseCommand):
         self._seed_facilities()
         self._seed_team_partners_news()
         self._seed_contact()
-        self._log('NOTA', 'ContactMessage no se modifica: jamás generar consultas de clientes ficticias.')
+
 
     def _seed_core(self):
         # Singleton: la imagen de logotipo es obligatoria; los datos de contacto privados no se inventan.

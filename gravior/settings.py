@@ -191,19 +191,9 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
-# Correo compatible con Django 5.2 LTS. Variables SMTP configuradas en .env.
-# Desarrollo: backend de consola. Producción: EMAIL_BACKEND SMTP y credenciales reales.
-EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
-EMAIL_HOST = os.getenv('EMAIL_HOST', 'localhost')
-EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
-EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
-EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', default=True)
-EMAIL_USE_SSL = env_bool('EMAIL_USE_SSL', default=False)
-EMAIL_TIMEOUT = int(os.getenv('EMAIL_TIMEOUT', '10'))
 
-DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'webmaster@localhost')
-SERVER_EMAIL = os.getenv('SERVER_EMAIL', 'root@localhost')
+
+
 
 # HTTPS se valida en el servidor. En desarrollo DEBUG=True no se fuerza SSL.
 SECURE_SSL_REDIRECT = env_bool('SECURE_SSL_REDIRECT', default=not DEBUG)
@@ -230,3 +220,18 @@ SEO_SITE_URL = os.getenv('SEO_SITE_URL', '').strip().rstrip('/')
 # Permite servir MEDIA mediante Django cuando se habilite expresamente.
 # Solución temporal; para tráfico elevado se recomienda servir MEDIA con Nginx.
 SERVE_MEDIA_WITH_DJANGO = env_bool('SERVE_MEDIA_WITH_DJANGO', default=False)
+
+# GRAVIOR - CONFIGURACION SMTP MXROUTE
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+EMAIL_HOST = os.getenv('EMAIL_HOST', 'fusion.mxrouting.net')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '465'))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = env_bool('EMAIL_USE_TLS', default=False)
+EMAIL_USE_SSL = env_bool('EMAIL_USE_SSL', default=True)
+EMAIL_TIMEOUT = int(os.getenv('EMAIL_TIMEOUT', '20'))
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+SERVER_EMAIL = os.getenv('SERVER_EMAIL', DEFAULT_FROM_EMAIL)
+CONTACT_RECIPIENT_EMAIL = os.getenv('CONTACT_RECIPIENT_EMAIL', 'info@gravior.ec')
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise ImproperlyConfigured('EMAIL_USE_TLS y EMAIL_USE_SSL no pueden estar activos simultáneamente.')

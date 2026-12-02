@@ -49,7 +49,7 @@ MODEL_ORDER = {
     'equipo': ['TeamPage', 'TeamMember'],
     'aliados': ['PartnerPage', 'Partner'],
     'actualidad': ['NewsPage', 'PDFDocument', 'PostCategory', 'Post'],
-    'contacto': ['ContactPage', 'ContactReason', 'ContactMessage'],
+    'contacto': ['ContactPage', 'ContactReason'],
     'auth': ['Group', 'User'],
 }
 
@@ -120,7 +120,6 @@ MODEL_LABELS = {
     'contacto': {
         'ContactPage': 'CO-01–05 · Contenido de Contacto',
         'ContactReason': 'CO-04 · Motivos de consulta',
-        'ContactMessage': 'CO-04 · Mensajes recibidos',
     },
     'auth': {
         'Group': '11.01 · Grupos',

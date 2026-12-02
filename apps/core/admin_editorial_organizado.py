@@ -79,7 +79,7 @@ PAGINAS = {
         ('CO-01', 'Portada', ('contacto.ContactPage',)),
         ('CO-02', 'Pestañas, números, mensajes e imágenes desde Configuración general', ('core.SiteConfiguration', 'core.CorporateEmail', 'contacto.ContactPage')),
         ('CO-03', 'Banner intermedio', ('contacto.ContactPage',)),
-        ('CO-04', 'Formulario, motivos y mensajes', ('contacto.ContactPage', 'contacto.ContactReason', 'contacto.ContactMessage')),
+        ('CO-04', 'Formulario, motivos de consulta y envío de correo', ('contacto.ContactPage', 'contacto.ContactReason', 'core.SiteConfiguration')),
         ('CO-05', 'Mapa y ubicación', ('contacto.ContactPage', 'core.SiteConfiguration')),
     ),
     'core.SiteConfiguration': (
@@ -92,6 +92,7 @@ PAGINAS = {
         ('CG-WA-04', 'WhatsApp Distribución', ('core.SiteConfiguration',)),
         ('CG-04', 'Dirección y horarios', ('core.SiteConfiguration',)),
         ('CG-05', 'Información legal y SEO (sin cambios)', ('core.SiteConfiguration',)),
+        ('CG-SMTP-01', 'Envíos de contacto · remitente y destinatarios', ('core.SiteConfiguration',)),
     ),
 }
 
@@ -200,7 +201,6 @@ SECCION_POR_MODELO = {
     'actualidad.PostCategory':'AC-03', 'actualidad.Post':'AC-03',
     'actualidad.PDFDocument':'AC-02',
     'contacto.ContactReason':'CO-04',
-    'contacto.ContactMessage':'CO-04',
     'core.CorporateEmail':'CG-03', 'core.SocialNetwork':'CG-02',
     'core.CallToAction':'CG-03',
 }
@@ -307,7 +307,7 @@ def _es_preview_anterior(nombre):
 
 class SeccionesAdminMixin:
     """Aplica a ModelAdmin nativos, sin duplicar registros ni crear panel externo."""
-    _gravior_code_pattern = re.compile(r'\b(?:CG-WA-\d{2}|CG-\d{2}|IN-\d{2}|NO-\d{2}|GE-\d{2}|CA-\d{2}|PR-\d{2}|EQ-\d{2}|AL-\d{2}|AC-\d{2}|CO-\d{2})\b')
+    _gravior_code_pattern = re.compile(r'\b(?:CG-SMTP-\d{2}|CG-WA-\d{2}|CG-\d{2}|IN-\d{2}|NO-\d{2}|GE-\d{2}|CA-\d{2}|PR-\d{2}|EQ-\d{2}|AL-\d{2}|AC-\d{2}|CO-\d{2})\b')
 
     def _gravior_modelo(self):
         return self.model._meta.label

@@ -2,6 +2,7 @@ import re
 from urllib.parse import quote
 
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator, validate_email
 from django.db import models
 
 from .validators import (
@@ -11,6 +12,12 @@ from .validators import (
     validate_link,
     validate_phone,
 )
+
+
+def validate_contact_recipients(value):
+    for address in re.split(r'[,;\n]+', value or ''):
+        if address.strip():
+            validate_email(address.strip())
 
 
 class TimeStampedModel(models.Model):
@@ -152,6 +159,11 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
     contact_distribucion_enabled = models.BooleanField('CO-02 · Mostrar Distribución', default=True)
     contact_legacy_archive = models.JSONField('Respaldo interno de canales anteriores', default=list, blank=True, editable=False)
     main_email = models.EmailField('correo general', blank=True)
+    contact_email_enabled = models.BooleanField('habilitar envíos de contacto', default=True)
+    contact_sender_name = models.CharField('nombre del remitente', max_length=100, default='GRAVIOR - Sitio web', validators=[RegexValidator(r'^[^\r\n]+\Z', 'No se permiten saltos de línea.')])
+    contact_recipient_email = models.EmailField('destinatario principal', blank=True, help_text='Si queda vacío, se utiliza el destinatario predeterminado del servidor.')
+    contact_extra_recipients = models.TextField('destinatarios adicionales', blank=True, max_length=2000, validators=[validate_contact_recipients], help_text='Separe las direcciones por comas, punto y coma o saltos de línea.')
+    contact_subject_prefix = models.CharField('prefijo del asunto', max_length=80, default='[GRAVIOR WEB]', validators=[RegexValidator(r'^[^\r\n]+\Z', 'No se permiten saltos de línea.')])
     address = models.CharField('dirección', max_length=255, blank=True,
                                help_text='Solo si es publicable.')
     city = models.CharField('ciudad', max_length=100, blank=True)

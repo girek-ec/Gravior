@@ -1,76 +1,337 @@
 {% load static %}
+<style>
+    /* GRAVIOR - CONTENEDOR PRINCIPAL */
+    .gravior-push-menu {
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+        box-sizing: border-box;
+    }
+    .gravior-menu-content {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center;
+        height: 100% !important;
+        min-height: 0;
+        box-sizing: border-box;
+    }
+    /* LOGOTIPO CORPORATIVO */
+    .gravior-menu-logo {
+        flex-shrink: 0 !important;
+    }
+    .gravior-menu-logo img {
+        max-width: 100%;
+        height: auto;
+    }
+    /* NAVEGACIÓN CON DESPLAZAMIENTO INDEPENDIENTE */
+    .gravior-menu-navigation {
+        flex: 0 1 auto;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #882920 transparent;
+    }
+    .gravior-menu-navigation::-webkit-scrollbar {
+        width: 4px;
+    }
+    .gravior-menu-navigation::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .gravior-menu-navigation::-webkit-scrollbar-thumb {
+        background: #882920;
+        border-radius: 10px;
+    }
+    /* INFORMACIÓN CORPORATIVA */
+    .gravior-menu-info {
+        flex-shrink: 0 !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100% !important;
+        margin-top: 20px;
+    }
+    .gravior-menu-info .menu-address {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    .gravior-menu-info p {
+        overflow-wrap: anywhere;
+    }
+    /* ACCESO A WEBMAIL */
+    .correo-corporativo-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #e0e0e0 !important;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    .correo-corporativo-link .icon-feather-mail {
+        color: #b54b40;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+    .correo-corporativo-link .icon-feather-arrow-up-right {
+        color: #999999;
+        font-size: 12px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+    }
+    .correo-corporativo-link:hover,
+    .correo-corporativo-link:focus-visible {
+        color: #ffffff !important;
+    }
+    .correo-corporativo-link:hover .icon-feather-arrow-up-right {
+        color: #b54b40;
+        transform: translate(2px, -2px);
+    }
+    /* LAPTOPS Y TABLETS */
+    @media (max-width: 1199px), (max-height: 900px) {
+        .gravior-menu-content {
+            justify-content: flex-start !important;
+            padding-top: 40px !important;
+            padding-bottom: 25px !important;
+        }
+        .gravior-menu-navigation {
+            flex: 1 1 auto !important;
+            margin-top: 20px !important;
+            margin-bottom: 15px !important;
+        }
+        .gravior-menu-navigation .nav-link {
+            font-size: 23px !important;
+            line-height: 1.3 !important;
+        }
+        .gravior-menu-info {
+            margin-top: 10px !important;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .gravior-menu-info p {
+            font-size: 13px !important;
+            line-height: 20px !important;
+            margin-bottom: 5px !important;
+        }
+        .gravior-menu-info .menu-address > .col {
+            margin-bottom: 15px !important;
+        }
+        .gravior-menu-info .menu-address > .col:last-child {
+            margin-bottom: 0 !important;
+        }
+    }
+    /* DISPOSITIVOS MÓVILES */
+    @media (max-width: 767px) {
+        .gravior-menu-content {
+            padding: 35px 25px 20px !important;
+        }
+        .gravior-menu-logo img {
+            max-width: 150px !important;
+            height: auto;
+        }
+        .gravior-menu-navigation {
+            margin-top: 20px !important;
+            margin-bottom: 10px !important;
+        }
+        .gravior-menu-navigation .nav-link {
+            font-size: 21px !important;
+            line-height: 1.3 !important;
+            padding-top: 4px !important;
+            padding-bottom: 4px !important;
+        }
+        .gravior-menu-navigation .menu-item {
+            margin-bottom: 3px !important;
+        }
+        .gravior-menu-info .menu-address {
+            row-gap: 12px;
+        }
+        .gravior-menu-info .menu-address > .col {
+            margin-bottom: 0 !important;
+        }
+        .gravior-menu-info .fs-16 {
+            font-size: 14px !important;
+        }
+        .gravior-menu-info p {
+            font-size: 12px !important;
+            line-height: 19px !important;
+        }
+        .correo-corporativo-link {
+            font-size: 13px !important;
+        }
+        .correo-corporativo-link .icon-feather-mail {
+            font-size: 16px;
+        }
+    }
+    /* CELULARES PEQUEÑOS */
+    @media (max-width: 375px) {
+        .gravior-menu-content {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+        }
+        .gravior-menu-navigation .nav-link {
+            font-size: 19px !important;
+        }
+        .gravior-menu-logo img {
+            max-width: 135px !important;
+        }
+    }
+    /* PANTALLAS DE ALTURA REDUCIDA */
+    @media (max-height: 650px) {
+        .gravior-push-menu {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        .gravior-menu-content {
+            height: auto !important;
+            min-height: 100% !important;
+            justify-content: flex-start !important;
+        }
+        .gravior-menu-navigation {
+            flex: 0 0 auto !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+        .gravior-menu-info {
+            padding-bottom: 15px;
+        }
+    }
+</style>
 <header>
-            <!-- start navigation -->
-            <nav class="navbar navbar-expand-lg header-transparent bg-transparent border-bottom border-color-transparent-dark-very-light disable-fixed gravior-desktop-fixed">
-                <div class="container-fluid">
-                    <div class="col-auto">
-                        <a class="navbar-brand" href="{% url 'inicio:index' %}">
-                            <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="default-logo">
-                            <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="alt-logo">
-                            <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="mobile-logo">
-                        </a>
-                    </div> 
-                    <div class="col-auto me-0 sm-me-auto border-start border-color-transparent-dark-very-light ms-35px xs-ms-0">
-                        <div class="header-icon">
-                            <div class="header-push-button hamburger-push-button icon xs-pe-50px">
-                                <div class="push-button">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                    <b class="push-button-text alt-font text-uppercase text-dark-gray position-absolute top-10px right-minus-50px">Menú</b>
-                                </div> 
-                            </div> 
-                        </div>  
+    <!-- INICIO NAVEGACIÓN PRINCIPAL -->
+    <nav class="navbar navbar-expand-lg header-transparent bg-transparent border-bottom border-color-transparent-dark-very-light disable-fixed gravior-desktop-fixed">
+        <div class="container-fluid">
+            <!-- LOGOTIPO PRINCIPAL -->
+            <div class="col-auto">
+                <a class="navbar-brand" href="{% url 'inicio:index' %}">
+                    <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="default-logo">
+                    <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="alt-logo">
+                    <img src="{{ logo_url }}" data-at2x="{{ logo_url }}" alt="{{ site_config.company_name }}" class="mobile-logo">
+                </a>
+            </div>
+            <!-- BOTÓN MENÚ HAMBURGUESA -->
+            <div class="col-auto me-0 sm-me-auto border-start border-color-transparent-dark-very-light ms-35px xs-ms-0">
+                <div class="header-icon">
+                    <div class="header-push-button hamburger-push-button icon xs-pe-50px">
+                        <div class="push-button">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <b class="push-button-text alt-font text-uppercase text-dark-gray position-absolute top-10px right-minus-50px">Menú</b>
+                        </div>
                     </div>
-                    {% with cta=ctas.header_contact %}{% if cta %}
+                </div>
+            </div>
+            <!-- BOTÓN DE CONTACTO -->
+            {% with cta=ctas.header_contact %}
+                {% if cta %}
                     <div class="col-auto ms-auto align-items-center d-none d-sm-flex">
                         <div class="header-button">
                             <a href="{{ cta.button_url }}" class="btn btn-very-small btn-base-color btn-round-edge btn-box-shadow">{{ cta.button_text }}</a>
                         </div>
                     </div>
-                    {% endif %}{% endwith %}
-                </div>
-            </nav>
-            <!-- end navigation -->
-            <!-- start hamburger menu -->
-            <div class="push-menu hamburger-nav header-dark hamburger-menu-half push-menu-left bg-dark-gray md-w-60 sm-w-100" style="background-image: url({% static 'crafto/images/demo-gym-and-fitness-menu-bg.jpg' %})">
-                <span class="close-menu text-dark-gray bg-white"><i class="fa-solid fa-xmark"></i></span>
-                <div class="d-flex flex-column justify-content-center h-100 ps-19 pe-19 pt-13 pb-13 xl-p-12 sm-p-20px">
-                    <div>
-                        <a class="hamburger-logo" href="{% url 'inicio:index' %}">
-                            <img src="{{ logo_white_url }}" data-at2x="{{ logo_white_url }}" alt="{{ site_config.company_name }}">
-                        </a>
-                    </div>
-                    <div class="hamburger-menu menu-list-wrapper w-80 lg-w-100 lg-no-margin sm-mt-auto sm-mb-auto" data-scroll-options='{ "theme": "light" }'> 
-                        <ul class="menu-item-list fw-500 ls-1px">
-                            <li class="menu-item"><a href="{% url 'inicio:index' %}" class="nav-link{% if request.resolver_match.app_name == 'inicio' %} active{% endif %}">Inicio</a></li>
-                            <li class="menu-item"><a href="{% url 'empresa:index' %}" class="nav-link{% if request.resolver_match.app_name == 'empresa' %} active{% endif %}">Nosotros</a></li>
-                            <li class="menu-item"><a href="{% url 'genetica:index' %}" class="nav-link{% if request.resolver_match.app_name == 'genetica' %} active{% endif %}">Genética</a></li>
-                            <li class="menu-item"><a href="{% url 'calidad:index' %}" class="nav-link{% if request.resolver_match.app_name == 'calidad' %} active{% endif %}">Calidad y bioseguridad</a></li>
-                            <li class="menu-item"><a href="{% url 'productos:index' %}" class="nav-link{% if request.resolver_match.app_name == 'productos' %} active{% endif %}">Productos</a></li>
-                            <li class="menu-item"><a href="{% url 'infraestructura:index' %}" class="nav-link{% if request.resolver_match.app_name == 'infraestructura' %} active{% endif %}">Instalaciones</a></li>
-                            <li class="menu-item"><a href="{% url 'equipo:index' %}" class="nav-link{% if request.resolver_match.app_name == 'equipo' %} active{% endif %}">Equipo</a></li>
-                            <li class="menu-item"><a href="{% url 'aliados:index' %}" class="nav-link{% if request.resolver_match.app_name == 'aliados' %} active{% endif %}">Aliados</a></li>
-                            <li class="menu-item"><a href="{% url 'actualidad:index' %}" class="nav-link{% if request.resolver_match.app_name == 'actualidad' %} active{% endif %}">Actualidad</a></li>
-                            <li class="menu-item"><a href="{% url 'contacto:index' %}" class="nav-link{% if request.resolver_match.app_name == 'contacto' %} active{% endif %}">Contacto</a></li>
-                        </ul>
-                    </div> 
-                    <div class="w-90 d-none d-lg-inline-block">
-                        <div class="row row-cols-1 row-cols-xl-2 menu-address">
-                            <div class="col">
-                                <span class="text-white fs-16 ls-05px">{{ site_config.company_name }}{% if site_config.country %} · {{ site_config.country }}{% endif %}</span>
-                                <div class="h-1px w-90 lg-w-100 bg-white-transparent-extra-light mt-10px mb-10px"></div>
-                                <p class="fs-15 lh-26 w-90 xl-w-100">{% if site_config.google_maps_url %}<a href="{{ site_config.google_maps_url }}" target="_blank" rel="noopener" class="text-white-hover">{{ site_config.location_text }}</a>{% else %}{{ site_config.location_text }}{% endif %}</p>
-                            </div>
-                            <div class="col">
-                                <span class="text-white fs-16 ls-05px">Conecta con nosotros</span>
-                                <div class="h-1px w-90 lg-w-100 bg-white-transparent-extra-light mt-10px mb-10px"></div>
-                                <p class="fs-15 lh-28 w-90 xl-w-100 lg-mb-0">{% if site_config.main_email %}<a href="mailto:{{ site_config.main_email }}" class="d-block text-white-hover">{{ site_config.main_email }}</a>{% endif %}{% if site_config.phone %}<a href="tel:{{ site_config.phone_link }}" class="{% if social_networks %}d-block {% endif %}text-white-hover">{{ site_config.phone }}</a>{% endif %}{% for network in social_networks %}<a href="{{ network.url }}" target="_blank" rel="noopener" class="{% if not forloop.last %}d-block {% endif %}text-white-hover">{% if network.icon_class %}<i class="{{ network.icon_class }} me-10px"></i>{% endif %}{{ network.name }}</a>{% endfor %}</p>
-                            </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+    </nav>
+    <!-- FIN NAVEGACIÓN PRINCIPAL -->
+    <!-- INICIO MENÚ HAMBURGUESA RESPONSIVE -->
+    <div class="push-menu hamburger-nav header-dark hamburger-menu-half push-menu-left bg-dark-gray md-w-60 sm-w-100 gravior-push-menu" style="background-image: url({% static 'crafto/images/demo-gym-and-fitness-menu-bg.jpg' %})">
+        <!-- BOTÓN CERRAR MENÚ -->
+        <span class="close-menu text-dark-gray bg-white"><i class="fa-solid fa-xmark"></i></span>
+        <!-- CONTENEDOR GENERAL -->
+        <div class="d-flex flex-column justify-content-center ps-19 pe-19 pt-13 pb-13 xl-p-12 sm-p-20px gravior-menu-content">
+            <!-- LOGOTIPO DEL MENÚ -->
+            <div class="gravior-menu-logo">
+                <a class="hamburger-logo" href="{% url 'inicio:index' %}">
+                    <img src="{{ logo_white_url }}" data-at2x="{{ logo_white_url }}" alt="{{ site_config.company_name }}">
+                </a>
+            </div>
+            <!-- LISTADO DE NAVEGACIÓN -->
+            <div class="hamburger-menu menu-list-wrapper w-80 lg-w-100 lg-no-margin gravior-menu-navigation">
+                <ul class="menu-item-list fw-500 ls-1px">
+                    <li class="menu-item"><a href="{% url 'inicio:index' %}" class="nav-link{% if request.resolver_match.app_name == 'inicio' %} active{% endif %}">Inicio</a></li>
+                    <li class="menu-item"><a href="{% url 'empresa:index' %}" class="nav-link{% if request.resolver_match.app_name == 'empresa' %} active{% endif %}">Nosotros</a></li>
+                    <li class="menu-item"><a href="{% url 'genetica:index' %}" class="nav-link{% if request.resolver_match.app_name == 'genetica' %} active{% endif %}">Genética</a></li>
+                    <li class="menu-item"><a href="{% url 'calidad:index' %}" class="nav-link{% if request.resolver_match.app_name == 'calidad' %} active{% endif %}">Calidad y bioseguridad</a></li>
+                    <li class="menu-item"><a href="{% url 'productos:index' %}" class="nav-link{% if request.resolver_match.app_name == 'productos' %} active{% endif %}">Productos</a></li>
+                    <li class="menu-item"><a href="{% url 'infraestructura:index' %}" class="nav-link{% if request.resolver_match.app_name == 'infraestructura' %} active{% endif %}">Instalaciones</a></li>
+                    <li class="menu-item"><a href="{% url 'equipo:index' %}" class="nav-link{% if request.resolver_match.app_name == 'equipo' %} active{% endif %}">Equipo</a></li>
+                    <li class="menu-item"><a href="{% url 'aliados:index' %}" class="nav-link{% if request.resolver_match.app_name == 'aliados' %} active{% endif %}">Aliados</a></li>
+                    <li class="menu-item"><a href="{% url 'actualidad:index' %}" class="nav-link{% if request.resolver_match.app_name == 'actualidad' %} active{% endif %}">Actualidad</a></li>
+                    <li class="menu-item"><a href="{% url 'contacto:index' %}" class="nav-link{% if request.resolver_match.app_name == 'contacto' %} active{% endif %}">Contacto</a></li>
+                </ul>
+            </div>
+            <!-- FIN LISTADO DE NAVEGACIÓN -->
+            <!-- INFORMACIÓN CORPORATIVA RESPONSIVE -->
+            <div class="w-100 d-block gravior-menu-info">
+                <div class="row row-cols-1 row-cols-xl-2 menu-address">
+                    <!-- INFORMACIÓN DE LA EMPRESA -->
+                    <div class="col mb-30px xl-mb-0">
+                        <span class="text-white fs-16 ls-05px">
+                            {{ site_config.company_name }}
+                            {% if site_config.country %}
+                                · {{ site_config.country }}
+                            {% endif %}
+                        </span>
+                        <div class="h-1px w-90 lg-w-100 bg-white-transparent-extra-light mt-10px mb-10px"></div>
+                        <p class="fs-15 lh-26 w-100">
+                            {% if site_config.google_maps_url %}
+                                <a href="{{ site_config.google_maps_url }}" target="_blank" rel="noopener noreferrer" class="text-white-hover">
+                                    {{ site_config.location_text }}
+                                </a>
+                            {% else %}
+                                {{ site_config.location_text }}
+                            {% endif %}
+                        </p>
+                        <!-- ACCESO A WEBMAIL -->
+                        <div class="mt-15px">
+                            <a href="https://fusion.mxrouting.net/roundcube/" target="_blank" rel="noopener noreferrer" class="correo-corporativo-link" title="Iniciar sesión en el correo corporativo" aria-label="Iniciar sesión en el correo corporativo de GRAVIOR">
+                                <i class="feather icon-feather-mail" aria-hidden="true"></i>
+                                <span>Acceso a Webmail</span>
+                                <i class="feather icon-feather-arrow-up-right" aria-hidden="true"></i>
+                            </a>
                         </div>
-                    </div> 
+                        <!-- FIN ACCESO A WEBMAIL -->
+                    </div>
+                    <!-- FIN INFORMACIÓN DE LA EMPRESA -->
+                    <!-- CONTACTOS Y REDES SOCIALES -->
+                    <div class="col">
+                        <span class="text-white fs-16 ls-05px">Conecta con nosotros</span>
+                        <div class="h-1px w-90 lg-w-100 bg-white-transparent-extra-light mt-10px mb-10px"></div>
+                        <p class="fs-15 lh-28 w-100 xl-w-100 lg-mb-0">
+                            {% if site_config.main_email %}
+                                <a href="mailto:{{ site_config.main_email }}" class="d-block text-white-hover">
+                                    {{ site_config.main_email }}
+                                </a>
+                            {% endif %}
+                            {% if site_config.phone %}
+                                <a href="tel:{{ site_config.phone_link }}" class="d-block text-white-hover">
+                                    {{ site_config.phone }}
+                                </a>
+                            {% endif %}
+                            {% for network in social_networks %}
+                                <a href="{{ network.url }}" target="_blank" rel="noopener noreferrer" class="d-block text-white-hover">
+                                    {% if network.icon_class %}
+                                        <i class="{{ network.icon_class }} me-10px"></i>
+                                    {% endif %}
+                                    {{ network.name }}
+                                </a>
+                            {% endfor %}
+                        </p>
+                    </div>
+                    <!-- FIN CONTACTOS Y REDES SOCIALES -->
                 </div>
             </div>
-            <!-- end hamburger menu -->
-        </header>
+            <!-- FIN INFORMACIÓN CORPORATIVA -->
+        </div>
+    </div>
+    <!-- FIN MENÚ HAMBURGUESA RESPONSIVE -->
+</header>

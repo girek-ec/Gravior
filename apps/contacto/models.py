@@ -10,9 +10,10 @@ from .image_processing import ContactImageMixin, schedule_unused_contact_image_d
 
 class ContactReason(TimeStampedModel):
     name = models.CharField('motivo', max_length=80, help_text='Ej.: Genética, Productos, Calidad y bioseguridad.')
+    recipient_email = models.EmailField('destinatario específico', blank=True, help_text='Si queda vacío, se utiliza el destinatario principal de la configuración general.')
     order = models.PositiveIntegerField('orden', default=0)
     is_active = models.BooleanField('activo', default=True,
-                                    help_text='Desactiva un motivo para quitarlo del formulario sin borrar los mensajes asociados.')
+                                    help_text='Desactiva un motivo para quitarlo del formulario.')
 
     class Meta:
         verbose_name = 'motivo de consulta'
@@ -23,34 +24,7 @@ class ContactReason(TimeStampedModel):
         return self.name
 
 
-class ContactMessage(TimeStampedModel):
-    """Mensaje recibido desde el formulario de contacto. Los datos enviados no se editan en el admin."""
-
-    name = models.CharField('nombre', max_length=120)
-    company = models.CharField('empresa', max_length=150, blank=True)
-    position = models.CharField('cargo', max_length=120, blank=True)
-    city = models.CharField('ciudad', max_length=100, blank=True)
-    phone = models.CharField('teléfono', max_length=30, blank=True, validators=[validate_phone])
-    whatsapp = models.CharField('WhatsApp', max_length=30, blank=True, validators=[validate_phone])
-    email = models.EmailField('correo')
-    # PROTECT: un motivo con mensajes no se borra (se desactiva) para no perder la clasificación.
-    reason = models.ForeignKey(ContactReason, on_delete=models.PROTECT, null=True, blank=True,
-                               related_name='messages', verbose_name='motivo')
-    message = models.TextField('consulta', max_length=3000)
-    privacy_accepted = models.BooleanField('aceptó la política de privacidad', default=False)
-    is_read = models.BooleanField('leído', default=False)
-    is_answered = models.BooleanField('respondido', default=False)
-    is_archived = models.BooleanField('archivado', default=False)
-
-    class Meta:
-        verbose_name = 'mensaje recibido'
-        verbose_name_plural = 'mensajes recibidos'
-        ordering = ['-created_at']
-
-    def __str__(self):
-        return f'{self.name} <{self.email}>'
-
-# GRAVIOR_CONTACTO_MODELOS_V1 | Configuración por secciones, sin cambiar el buzón.
+# GRAVIOR_CONTACTO_MODELOS_V1 | Configuración por secciones.
 class ContactPage(PageSEOFields, ContactImageMixin, TimeStampedModel):
     """Configuración única del contenido editorial público de Contacto."""
     IMAGE_FIELDS = ('hero_image', 'section_background_image', 'form_decoration_image', 'nosotros_vision_image', 'nosotros_vision_decoration_image')
