@@ -235,3 +235,29 @@ SERVER_EMAIL = os.getenv('SERVER_EMAIL', DEFAULT_FROM_EMAIL)
 CONTACT_RECIPIENT_EMAIL = os.getenv('CONTACT_RECIPIENT_EMAIL', 'info@gravior.ec')
 if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ImproperlyConfigured('EMAIL_USE_TLS y EMAIL_USE_SSL no pueden estar activos simultáneamente.')
+
+
+# ==================================================
+# GRAVIOR | REGISTRO DE ERRORES EN PRODUCCIÓN
+# Permite visualizar errores HTTP 500 en Docker.
+# ==================================================
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "handlers": {
+        "console_errors": {
+            "level": "ERROR",
+            "class": "logging.StreamHandler",
+        },
+    },
+
+    "loggers": {
+        "django.request": {
+            "handlers": ["console_errors"],
+            "level": "ERROR",
+            "propagate": True,
+        },
+    },
+}
