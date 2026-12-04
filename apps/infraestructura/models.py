@@ -49,43 +49,7 @@ class FacilityCategory(FacilityImageMixin, SlugFromNameMixin, TimeStampedModel):
     def __str__(self):
         return self.name
 
-class Facility(FacilityImageMixin, SlugFromNameMixin, TimeStampedModel):
-    """LEGADO: fichas originales conservadas para trasladar datos y evitar borrados."""
-    slug_source = 'title'
-    IMAGE_FIELDS = ('main_image', 'icon_image')
-    category = models.ForeignKey(FacilityCategory, on_delete=models.PROTECT, related_name='facilities', verbose_name='categoría')
-    title = models.CharField('título', max_length=120)
-    slug = models.SlugField('identificador', max_length=140, unique=True, blank=True, help_text='Se genera automáticamente desde el título.')
-    summary = models.TextField('texto breve', max_length=200)
-    description = models.TextField('descripción ampliada', blank=True)
-    main_image = models.ImageField('fotografía principal', upload_to='facilities/', blank=True, help_text='Opcional. Cualquier dimensión razonable; se guarda únicamente en WebP optimizado.')
-    icon_image = models.ImageField('icono de la tarjeta', upload_to='facilities/icons/', blank=True, help_text='Opcional. Fondo transparente si corresponde. Convertido a WebP.')
-    public_location = models.CharField('ubicación pública', max_length=120, blank=True, help_text='No introducir ubicaciones sensibles.')
-    video_url = models.URLField('video', max_length=500, blank=True, help_text='Enlace a video oficial, si corresponde.')
-    is_featured = models.BooleanField('destacado', default=False)
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-    class Meta:
-        verbose_name = 'instalación'
-        verbose_name_plural = 'instalaciones'
-        ordering = ['order', 'pk']
-    def __str__(self):
-        return self.title
 
-# LEGADO: se conserva la galería antigua para no borrar fotografías ni archivos.
-class FacilityGallery(FacilityImageMixin, TimeStampedModel):
-    IMAGE_FIELDS = ('image',)
-    facility = models.ForeignKey(Facility, on_delete=models.CASCADE, related_name='gallery', verbose_name='instalación')
-    image = models.ImageField('fotografía', upload_to='facilities/gallery/', blank=True, help_text='Opcional. Se convierte a WebP. La galería no modifica la portada de la tarjeta.')
-    caption = models.CharField('pie de foto', max_length=150, blank=True)
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-    class Meta:
-        verbose_name = 'fotografía'
-        verbose_name_plural = 'galería'
-        ordering = ['order', 'pk']
-    def __str__(self):
-        return self.caption or f'Foto de {self.facility}'
 
 class FacilityPage(PageSEOFields, FacilityImageMixin, TimeStampedModel):
     """Único registro de contenido de las secciones IN-01 a IN-07 de Instalaciones."""
@@ -141,33 +105,7 @@ class FacilityPage(PageSEOFields, FacilityImageMixin, TimeStampedModel):
             instance, _ = cls.objects.get_or_create(pk=1)
         return instance
 
-# LEGADO: oculto del administrador. No borrar el modelo hasta actualizar public_context.py.
-class FacilityAccordionItem(TimeStampedModel):
-    title = models.CharField('título del acordeón', max_length=120)
-    description = models.TextField('descripción', max_length=450)
-    icon_class = models.CharField('icono CSS', max_length=120, blank=True, default='bi bi-check-circle-fill', help_text='Ej.: bi bi-patch-check-fill')
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-    class Meta:
-        verbose_name = 'argumento de infraestructura'
-        verbose_name_plural = '05 · Argumentos del acordeón'
-        ordering = ['order', 'pk']
-    def __str__(self):
-        return self.title
 
-# LEGADO: oculto del administrador. No borrar el modelo hasta actualizar public_context.py.
-class FacilityMetric(TimeStampedModel):
-    label = models.CharField('nombre del indicador', max_length=120)
-    value = models.PositiveIntegerField('cifra verificada', help_text='No introducir cifras de ejemplo o sin autorización.')
-    suffix = models.CharField('sufijo visible', max_length=20, blank=True, help_text='Opcional, por ejemplo + o %')
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-    class Meta:
-        verbose_name = 'indicador de instalaciones'
-        verbose_name_plural = '06 · Indicadores verificados'
-        ordering = ['order', 'pk']
-    def __str__(self):
-        return self.label
 
 # Limpieza posterior a la confirmación de la transacción.
 def schedule_unused_facility_image_deletion(name, storage):
@@ -180,12 +118,15 @@ def _image_paths_query(fields, name):
         query |= Q(**{field: name})
     return query
 
+
+# Limpieza de imágenes después de eliminar un registro.
 @receiver(post_delete, sender=FacilityCategory)
 @receiver(post_delete, sender=FacilityPage)
-@receiver(post_delete, sender=Facility)
-@receiver(post_delete, sender=FacilityGallery)
 def remove_facility_images_after_delete(sender, instance, **kwargs):
     for field in instance.IMAGE_FIELDS:
         file = getattr(instance, field)
         if file and file.name:
-            schedule_unused_facility_image_deletion(file.name, sender._meta.get_field(field).storage)
+            schedule_unused_facility_image_deletion(
+                file.name,
+                sender._meta.get_field(field).storage
+            )

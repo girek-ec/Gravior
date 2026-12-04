@@ -9,13 +9,12 @@ capacidad exacta ni ubicaciones sensibles. Ver docs/CONTENIDO_EJEMPLO.md.
 """
 
 from apps.core.seeding import SeedCommand, sample_pdf
-from apps.infraestructura.models import Facility, FacilityCategory, FacilityGallery
+from apps.infraestructura.catalog import FACILITY_AREAS
+from apps.infraestructura.models import FacilityCategory
 from apps.productos.models import Product, ProductCategory, ProductDocument, ProductFeature
 
 SAMPLE_DOCUMENT_TITLE = 'Documento de ejemplo – reemplazar'
 PRODUCT_IMAGE_SIZE = (960, 640)
-FACILITY_IMAGE_SIZE = (800, 635)
-GALLERY_IMAGE_SIZE = (1040, 700)
 
 PRODUCT_CATEGORIES = [
     {'name': 'Genética', 'order': 1,
@@ -87,41 +86,10 @@ PRODUCTS = [
 ]
 
 FACILITY_CATEGORIES = [
-    {'name': 'Galpones', 'order': 1},
-    {'name': 'Tecnología', 'order': 2},
-    {'name': 'Bioseguridad', 'order': 3},
-    {'name': 'Operación', 'order': 4},
+    {'name': name, 'title': title, 'summary': summary,
+     'description': description, 'order': order}
+    for order, (name, title, summary, description) in enumerate(FACILITY_AREAS, 1)
 ]
-
-# (categoría, título, resumen, imagen principal, imágenes de galería)
-FACILITIES = [
-    ('Galpones', 'Galpones tecnificados', 'Espacios productivos organizados para un manejo ordenado del lote.',
-     'gravior/home/hero-01.jpg', ['gravior/home/hero-03.jpg', 'gravior/home/solution-facilities.jpg']),
-    ('Tecnología', 'Sistemas de ventilación', 'Criterios de ventilación y circulación de aire según cada etapa.',
-     'gravior/home/solution-facilities.jpg', ['gravior/home/hero-01.jpg', 'gravior/home/hero-02.jpg']),
-    ('Tecnología', 'Control ambiental', 'Atención a temperatura, humedad y confort dentro del galpón.',
-     'gravior/home/hero-02.jpg', ['gravior/home/solution-sustainability.jpg', 'gravior/home/hero-03.jpg']),
-    ('Bioseguridad', 'Áreas de bioseguridad', 'Espacios y flujos pensados para la prevención y el control sanitario.',
-     'gravior/home/solution-biosecurity.jpg', ['gravior/home/about-main.jpg', 'gravior/home/field-main.jpg']),
-    ('Operación', 'Equipamiento productivo', 'Equipos de trabajo que apoyan una operación ordenada y eficiente.',
-     'gravior/home/hero-03.jpg', ['gravior/home/hero-01.jpg', 'gravior/home/solution-facilities.jpg']),
-    ('Tecnología', 'Sistemas de alimentación', 'Distribución y acceso al alimento como parte del manejo diario.',
-     'gravior/home/solution-sustainability.jpg', ['gravior/home/hero-02.jpg', 'gravior/home/hero-03.jpg']),
-    ('Operación', 'Incubación y manejo inicial', 'Atención a la recepción y al arranque de cada lote.',
-     'gravior/home/solution-genetics.jpg', ['gravior/home/hero-02.jpg', 'gravior/home/solution-genetics.jpg']),
-    ('Tecnología', 'Monitoreo técnico', 'Registro y observación de indicadores para orientar decisiones de manejo.',
-     'gravior/home/solution-technical.jpg', ['gravior/home/field-main.jpg', 'gravior/home/about-main.jpg']),
-    ('Galpones', 'Distribución y flujo operativo', 'Organización de espacios y circulación dentro de la operación.',
-     'gravior/home/field-main.jpg', ['gravior/home/hero-01.jpg', 'gravior/home/solution-biosecurity.jpg']),
-    ('Bioseguridad', 'Higiene y desinfección', 'Rutinas de limpieza y desinfección como parte de la prevención.',
-     'gravior/home/about-main.jpg', ['gravior/home/solution-biosecurity.jpg', 'gravior/home/field-main.jpg']),
-    ('Operación', 'Bienestar y manejo', 'Prácticas de manejo cuidadosas durante el ciclo productivo.',
-     'gravior/home/hero-02.jpg', ['gravior/home/solution-sustainability.jpg', 'gravior/home/hero-01.jpg']),
-    ('Galpones', 'Infraestructura para producción', 'Infraestructura funcional alineada con la avicultura moderna.',
-     'gravior/home/solution-facilities.jpg', ['gravior/home/hero-03.jpg', 'gravior/home/solution-technical.jpg']),
-]
-
-GALLERY_CAPTIONS = ['Vista general', 'Detalle de la instalación']
 
 
 def sample_document(product_name):
@@ -165,30 +133,6 @@ class Command(SeedCommand):
             }], product=product)
 
     def seed_facilities(self):
-        categories = self.seed_collection(FacilityCategory, 'Categorías de instalaciones', 'name', FACILITY_CATEGORIES)
-        rows_by_category = {}
-        for i, (category_name, title, summary, image, gallery) in enumerate(FACILITIES, start=1):
-            rows_by_category.setdefault(category_name, []).append({
-                'title': title, 'summary': summary,
-                'description': (f'{summary} Contenido de referencia: se reemplazará con la descripción y las '
-                                'fotografías propias aprobadas por GRAVIOR.'),
-                'public_location': 'Provincia por confirmar',
-                'is_featured': i <= 3, 'order': i,
-                'images': {'main_image': (image, FACILITY_IMAGE_SIZE)},
-                'gallery': gallery,
-            })
-        for category_name, rows in rows_by_category.items():
-            category = categories.get(category_name)
-            if category is None:
-                continue
-            clean_rows = [{k: v for k, v in row.items() if k != 'gallery'} for row in rows]
-            facilities = self.seed_collection(Facility, f'Instalaciones de «{category.name}»', 'title', clean_rows,
-                                              category=category)
-            for row in rows:
-                facility = facilities.get(row['title'])
-                if facility is None:
-                    continue
-                self.seed_collection(FacilityGallery, f'Galería de «{facility.title}»', 'caption', [
-                    {'caption': caption, 'order': n, 'images': {'image': (path, GALLERY_IMAGE_SIZE)}}
-                    for n, (caption, path) in enumerate(zip(GALLERY_CAPTIONS, row['gallery']), start=1)
-                ], facility=facility)
+        # Una categoría = una tarjeta. No cargar fotografías de ejemplo.
+        self.seed_collection(FacilityCategory, 'Categorías de instalaciones',
+                             'name', FACILITY_CATEGORIES)

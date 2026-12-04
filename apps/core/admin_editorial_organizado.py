@@ -196,7 +196,6 @@ SECCION_POR_MODELO = {
     'productos.ProductCategory':'PR-03', 'productos.Product':'PR-03',
     'productos.ProductFeature':'PR-03', 'productos.ProductDocument':'PR-03',
     'infraestructura.FacilityCategory':'IN-04',
-    'infraestructura.Facility':'IN-04', 'infraestructura.FacilityGallery':'IN-04',
     'equipo.TeamMember':'EQ-03', 'aliados.Partner':'AL-03',
     'actualidad.PostCategory':'AC-03', 'actualidad.Post':'AC-03',
     'actualidad.PDFDocument':'AC-02',

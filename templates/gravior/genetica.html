@@ -31,7 +31,16 @@
             </div>
             <div class="row align-items-center">
                 <div class="col-xl-3 col-lg-4 position-relative md-mb-50px sm-mb-35px text-center text-lg-start order-1" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                    <img src="{{ group.line.brand_logo.url }}" class="w-70" style="object-fit:contain; margin-bottom: 15px!important;" alt="Logotipo de {{ group.line.brand_name|default:group.line.name }}" loading="lazy">
+
+                    <!-- Logotipo oficial de la línea genética -->
+                    {% if group.line.brand_logo %}
+                    <img src="{{ group.line.brand_logo.url }}"
+                         class="w-70"
+                         style="object-fit:contain; margin-bottom:15px!important;"
+                         alt="Logotipo de {{ group.line.brand_name|default:group.line.name }}"
+                         loading="lazy">
+                    {% endif %}
+
                     <h3 class="alt-font fw-500 ls-minus-1px text-dark-gray mb-0">{{ group.intro_text }} <span class="fw-700 text-decoration-line-bottom-medium">{{ group.intro_highlight }}</span></h3>
                 </div>
                 <div class="col-xl-6 col-lg-5 col-md-7 align-self-end text-center order-3 order-md-2" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
@@ -131,29 +140,70 @@
                 </div>
             </div>
             <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale":[0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
+
                 {% for feature in group.features %}
                 <!-- Tarjeta de característica de ESTA línea genética -->
                 <div class="col{% if not forloop.last %} mb-30px{% endif %}">
                     <div class="interactive-banner-style-04 transition-inner-all">
                         <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
-                            <img src="{% if feature.image %}{{ feature.image.url }}{% elif group.line.secondary_image %}{{ group.line.secondary_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-feature-default.webp' %}{% endif %}" alt="{{ feature.title }}" loading="lazy" />
+
+                            <!-- Imagen principal de la característica -->
+                            <img src="{% if feature.image %}{{ feature.image.url }}{% elif group.line.secondary_image %}{{ group.line.secondary_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-feature-default.webp' %}{% endif %}"
+                                 alt="{{ feature.title }}"
+                                 loading="lazy" />
+
                             <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
+
                             <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
+
                                 <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
+
                                     <div class="position-relative z-index-1">
-                                        <img src="{% if group.line.brand_logo %}{{ group.line.brand_logo.url }}{% else %}{% endif %}" class="h-60px mb-15px" alt="Logotipo de {{ group.line.brand_name|default:group.line.name }}" loading="lazy">
-                                        <a href="{{ feature.link_url }}" class="d-block alt-font fw-500 text-white text-dark-gray-hover box-title fs-24">{{ feature.title }}</a>
-                                        <p class="text-white opacity-6 fw-500">{{ feature.description }}</p>
-                                        <a href="{{ feature.link_url }}" class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="{{ feature.title }}"><i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i></a>
+
+                                        <!-- Logotipo oficial de la línea genética -->
+                                        {% if group.line.brand_logo %}
+                                        <img src="{{ group.line.brand_logo.url }}"
+                                             class="h-60px mb-15px"
+                                             alt="Logotipo de {{ group.line.brand_name|default:group.line.name }}"
+                                             loading="lazy">
+                                        {% endif %}
+
+                                        <!-- Título de la característica -->
+                                        <a href="{{ feature.link_url }}"
+                                           class="d-block alt-font fw-500 text-white text-dark-gray-hover box-title fs-24">
+                                            {{ feature.title }}
+                                        </a>
+
+                                        <!-- Descripción -->
+                                        <p class="text-white opacity-6 fw-500">
+                                            {{ feature.description }}
+                                        </p>
+
+                                        <!-- Botón de acceso -->
+                                        <a href="{{ feature.link_url }}"
+                                           class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px"
+                                           aria-label="{{ feature.title }}">
+                                            <i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i>
+                                        </a>
+
                                     </div>
+
                                     <div class="box-overlay bg-base-color border-radius-6px"></div>
+
                                 </div>
-                                <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">{{ feature.title }}</div>
+
+                                <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">
+                                    {{ feature.title }}
+                                </div>
+
                             </figcaption>
                         </figure>
                     </div>
                 </div>
                 {% endfor %}
+
+
+
             </div>
         </div>
     </section>

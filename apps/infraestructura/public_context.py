@@ -1,10 +1,16 @@
-"""Datos públicos de las 7 secciones de Instalaciones."""
-from .models import FacilityPage, Facility, FacilityAccordionItem, FacilityMetric
+
+"""GRAVIOR | Contexto público de Instalaciones, IN-01 a IN-06."""
+
+from .models import FacilityPage, FacilityCategory
+
 
 def installations_context():
     return {
+        # IN-01 a IN-06 | Contenido general
         'facility_page': FacilityPage.get_current(),
-        'facility_cards': Facility.objects.filter(is_active=True, category__is_active=True).select_related('category').order_by('order', 'pk'),
-        'facility_accordion': FacilityAccordionItem.objects.filter(is_active=True).order_by('order', 'pk')[:6],
-        'facility_metrics': FacilityMetric.objects.filter(is_active=True).order_by('order', 'pk')[:4],
+
+        # IN-04.2 | Tarjetas dinámicas
+        'facility_cards': FacilityCategory.objects.filter(
+            is_active=True
+        ).order_by('order', 'pk'),
     }

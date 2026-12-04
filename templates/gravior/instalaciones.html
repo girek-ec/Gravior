@@ -47,7 +47,7 @@
             <div class="col-auto align-items-center d-block d-sm-flex text-center text-sm-start" data-anime='{ "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                 <img src="{% if facility_page.strip_icon_image %}{{ facility_page.strip_icon_image.url }}{% else %}{% static 'gravior/facilities/strip-icon.webp' %}{% endif %}" class="me-5px xs-me-0" alt="" loading="lazy">
                 <div class="ls-0px fs-24 lh-28 fw-500 alt-font text-dark-gray last-paragraph-no-margin">
-                    <p>{{ facility_page.strip_text|default:"Infraestructura orientada a calidad, bioseguridad y eficiencia" }} <span class="fw-600 text-decoration-line-bottom text-dark-gray">{{ facility_page.strip_highlight|default:"para respaldar cada proceso." }}</span></p>
+                    <p>{{ facility_page.strip_text|default:"Infraestructura orientada a calidad, bioseguridad y eficiencia" }} <span class="fw-600 text-decoration-line-bottom text-dark-gray"> {{ facility_page.strip_highlight|default:"para respaldar cada proceso." }}</span></p>
                 </div>
             </div>
         </div>
@@ -160,29 +160,55 @@
             </div>
         </div>
 
-        <!-- IN-04.2 | Tarjetas dinámicas -->
-        <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center" data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-            {% for facility in facility_cards %}
-            <div class="col gravior-facility-card mb-30px">
-                <div class="gravior-facility-visual" tabindex="0" aria-label="{{ facility.title }}. {{ facility.summary }}">
-                    <!-- IN-04.2.A | Fotografía principal -->
-                    <img src="{% if facility.main_image %}{{ facility.main_image.url }}{% else %}{% static 'gravior/facilities/card-default.webp' %}{% endif %}" class="gravior-facility-image" alt="{{ facility.title }}" loading="lazy">
-                    <!-- IN-04.2.B | Información al pasar el cursor -->
-                    <div class="gravior-facility-overlay">
-                        <img src="{% static 'gravior/facilities/card-icon.webp' %}" class="gravior-facility-icon" alt="" aria-hidden="true" loading="lazy">
-                        <p class="gravior-facility-description">{{ facility.summary|truncatechars:170 }}</p>
-                    </div>
-                </div>
-                <!-- IN-04.2.C | Título -->
-                <span class="alt-font gravior-facility-title">{{ facility.title }}</span>
+
+<!-- IN-04.2 | Tarjetas dinámicas -->
+<div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center"
+     data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+
+    {% for facility in facility_cards %}
+    <div class="col gravior-facility-card mb-30px">
+
+        <div class="gravior-facility-visual"
+             tabindex="0"
+             aria-label="{{ facility.title|default:facility.name }}. {{ facility.summary }}">
+
+            <!-- IN-04.2.A | Fotografía principal -->
+            <img src="{% if facility.main_image %}{{ facility.main_image.url }}{% else %}{% static 'gravior/facilities/card-default.webp' %}{% endif %}"
+                 class="gravior-facility-image"
+                 alt="{{ facility.title|default:facility.name }}"
+                 loading="lazy">
+
+            <!-- IN-04.2.B | Información al pasar el cursor -->
+            <div class="gravior-facility-overlay">
+
+                <img src="{% static 'gravior/facilities/card-icon.webp' %}"
+                     class="gravior-facility-icon"
+                     alt=""
+                     aria-hidden="true"
+                     loading="lazy">
+
+                <p class="gravior-facility-description">
+                    {{ facility.summary|truncatechars:170 }}
+                </p>
+
             </div>
-            {% empty %}
-            <div class="col-12 text-center">
-                <p>Próximamente, información sobre nuestras instalaciones.</p>
-            </div>
-            {% endfor %}
         </div>
-        <!-- FIN IN-04.2 -->
+
+        <!-- IN-04.2.C | Título -->
+        <span class="alt-font gravior-facility-title">
+            {{ facility.title|default:facility.name }}
+        </span>
+
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p>Próximamente, información sobre nuestras instalaciones.</p>
+    </div>
+    {% endfor %}
+
+</div>
+<!-- FIN IN-04.2 -->
+
 
 
     </div>

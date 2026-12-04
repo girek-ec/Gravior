@@ -44,8 +44,7 @@ MODEL_ORDER = {
                 'GeneticTechnicalItem', 'GeneticDocument', 'GeneticFeature'],
     'calidad': ['QualityPage', 'QualityArea', 'QualityStep'],
     'productos': ['ProductCatalogSEO', 'Product', 'ProductFeature', 'ProductCategory', 'ProductDocument'],
-    'infraestructura': ['FacilityPage', 'FacilityCategory', 'Facility',
-                       'FacilityGallery', 'FacilityAccordionItem', 'FacilityMetric'],
+    'infraestructura': ['FacilityPage', 'FacilityCategory'],
     'equipo': ['TeamPage', 'TeamMember'],
     'aliados': ['PartnerPage', 'Partner'],
     'actualidad': ['NewsPage', 'PDFDocument', 'PostCategory', 'Post'],
@@ -98,10 +97,6 @@ MODEL_LABELS = {
     'infraestructura': {
         'FacilityPage': 'IN-01–06 · Contenido de Instalaciones',
         'FacilityCategory': 'IN-04 · Categorías de instalaciones',
-        'Facility': 'IN-04 · Instalaciones',
-        'FacilityGallery': 'IN-04 · Galería de instalaciones',
-        'FacilityAccordionItem': 'IN-04 · Apartados de instalaciones',
-        'FacilityMetric': 'IN-04 · Indicadores de instalaciones',
     },
     'equipo': {
         'TeamPage': 'EQ-01–03 · Contenido del Equipo',

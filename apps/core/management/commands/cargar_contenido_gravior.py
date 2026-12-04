@@ -24,6 +24,8 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.text import slugify
 
+from apps.infraestructura.catalog import FACILITY_AREAS
+
 
 FOUNDATION = date(2015, 9, 22)
 ADMIN_ADDRESS = 'Av. La Independencia S/N, sector Quito Barnuevo'
@@ -43,7 +45,7 @@ MODEL_NAMES = (
     'GeneticTechnicalSection', 'GeneticTechnicalItem',
     'QualityPage', 'QualityArea', 'QualityStep',
     'ProductCategory', 'Product', 'ProductFeature', 'ProductDocument',
-    'FacilityCategory', 'Facility', 'FacilityGallery',
+    'FacilityCategory',
     'TeamMember', 'Partner', 'PostCategory', 'Post',
     'ContactReason',
 )
@@ -682,44 +684,34 @@ class Command(BaseCommand):
             self._log('PENDIENTE', 'ProductDocument: faltan PDF de producto autorizados.')
 
     def _seed_facilities(self):
-        for i, (name, desc) in enumerate((
-            ('Infraestructura', 'Presentación de las instalaciones productivas de GRAVIOR en Piñas, El Oro.'),
-            ('Bioseguridad', 'Espacios relacionados con un manejo responsable en el contexto avícola.'),
-            ('Operación y tecnología', 'Imágenes autorizadas de las áreas e infraestructura productiva.'),
-        ), 1):
-            self._put('FacilityCategory', 'name', name, {'order': i})
-        for i, entry in enumerate(self.extra.get('facilities', []), 1):
-            if not isinstance(entry, dict) or not entry.get('title'):
+        # Solo se cargan las ocho áreas identificadas; no crear categorías genéricas.
+        # Mantiene la semántica no destructiva de _put: no sobrescribe datos existentes.
+        approved = {}
+        for order, (name, title, summary, description) in enumerate(FACILITY_AREAS, 1):
+            for label in (name, title):
+                approved[_normal(label)] = (order, name, title)
+
+        for entry in self.extra.get('facilities', []):
+            if not isinstance(entry, dict):
                 continue
-            cat = self._put('FacilityCategory', 'name', entry.get('category', 'Infraestructura'), {'order': i})
-            if cat:
-                fac = self._put('Facility', 'title', entry['title'], {
-                    'category': cat, 'summary': entry.get('summary', ''),
-                    'description': entry.get('description', ''), 'public_location': PRODUCTION_ADDRESS + ', Piñas, El Oro',
-                    'order': i, 'is_featured': bool(entry.get('is_featured', False)),
-                }, files={'main_image': entry.get('main_image', '')})
-                if fac:
-                    for j, item in enumerate(entry.get('gallery', []), 1):
-                        if not isinstance(item, dict) or not item.get('image'):
-                            continue
-                        rel = item['image']
-                        # Galería: identificar por el nombre guardado del archivo si ya está presente.
-                        gm = self._model('FacilityGallery')
-                        if gm is None:
-                            continue
-                        caption = item.get('caption', '') or Path(rel).stem.replace('-', ' ').replace('_', ' ').title()
-                        if self.apply and fac.pk and gm.objects.filter(facility=fac, caption__iexact=caption).exists():
-                            continue
-                        img = self._file_value(rel)
-                        if img is None:
-                            self._log('PENDIENTE', f'Fotografía de galería no encontrada: {rel}')
-                            continue
-                        if self.apply:
-                            gallery = gm(facility=fac, image=img, caption=caption, order=j)
-                            gallery.full_clean()
-                            gallery.save()
-                        self._log('CREAR' if self.apply else 'CREARÍA', f'FacilityGallery: {fac} -> {rel}')
-                        self.counters['creados'] += 1
+            label = entry.get('name') or entry.get('title') or ''
+            area = approved.get(_normal(label))
+            if area is None:
+                self._log('OMITIR', f'Instalación no reconocida: {label}')
+                self.counters['omitidos'] += 1
+                continue
+            order, name, title = area
+            self._put('FacilityCategory', 'name', name, {
+                'title': entry.get('title') or title,
+                'summary': entry.get('summary', ''),
+                'description': entry.get('description', ''),
+                'video_url': entry.get('video_url', ''),
+                'order': order, 'is_active': bool(entry.get('is_active', True)),
+            }, files={'main_image': entry.get('main_image', '')}, aliases=(title,))
+            if entry.get('gallery'):
+                self._log('AVISO', f'{name}: galería no importada; conservar archivos originales.')
+        if not self.extra.get('facilities'):
+            self._log('PENDIENTE', 'Instalaciones: gestionar las ocho áreas en FacilityCategory o aportar JSON autorizado.')
 
     def _seed_team_partners_news(self):
         for i, entry in enumerate(self.extra.get('team_members', []), 1):

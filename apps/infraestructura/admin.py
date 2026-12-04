@@ -1,8 +1,7 @@
 from django import forms
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Facility, FacilityCategory, FacilityGallery, FacilityAccordionItem, FacilityMetric
-
+from .models import FacilityCategory
 
 # IN-04 | Campos de texto horizontales y de poca altura.
 class FacilityCategoryForm(forms.ModelForm):
@@ -62,7 +61,3 @@ class FacilityCategoryAdmin(admin.ModelAdmin):
 # Conserva la edición de contenido general de Instalaciones (IN-01 a IN-07).
 from . import admin_editorial  # noqa: E402,F401
 
-# Se ocultan los registros antiguos sin eliminar datos ni fotos de la base de datos.
-for legacy_model in (Facility, FacilityGallery, FacilityAccordionItem, FacilityMetric):
-    if admin.site.is_registered(legacy_model):
-        admin.site.unregister(legacy_model)

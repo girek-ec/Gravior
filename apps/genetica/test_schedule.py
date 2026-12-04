@@ -1,7 +1,14 @@
 from io import StringIO
 from django.core.management import call_command
 from django.test import TestCase
-from .models import GeneticDocument, GeneticFeature, GeneticsPage, GeneticTechnicalItem, GeneticTechnicalSection
+from .models import (
+    GeneticDocument,
+    GeneticFeature,
+    GeneticLine,
+    GeneticsPage,
+    GeneticTechnicalItem,
+    GeneticTechnicalSection,
+)
 
 class GeneticsScheduleTemplateTests(TestCase):
     def seed(self):
@@ -29,19 +36,42 @@ class GeneticsScheduleTemplateTests(TestCase):
         self.assertContains(response, 'Cobb500')
         self.assertContains(response, 'Documentos')
         self.assertContains(response, 'interactive-banner-style-04')
-        self.assertContains(response, 'Genética Cobb500')
+        self.assertContains(response, '>Cobb500</h2>')
         self.assertContains(response, 'Características de la genética')
         self.assertContains(response, 'Eficiencia productiva')
+
     def test_template_uses_static_fallbacks_without_uploaded_page_images(self):
         self.seed()
-        GeneticsPage.objects.update(hero_image='', intro_icon='', intro_image='')
+
+        # Simular ausencia de imágenes administrables.
+        GeneticsPage.objects.update(
+            hero_image='',
+            intro_icon='',
+            intro_image=''
+        )
+
+        GeneticLine.objects.update(
+            brand_logo='',
+            intro_image='',
+            secondary_image=''
+        )
+
+        GeneticTechnicalItem.objects.update(image='')
+        GeneticFeature.objects.update(image='')
+
         response = self.client.get('/genetica/')
+
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'genetics-hero.webp')
-        self.assertContains(response, 'genetics-intro-icon.webp')
-        self.assertContains(response, 'genetics-intro-main.webp')
-        self.assertContains(response, 'genetics-item-default.webp')
-        self.assertContains(response, 'genetics-line-main.webp')
-        self.assertContains(response, 'genetics-line-support.webp')
-        self.assertContains(response, 'genetics-feature-default.webp')
-        self.assertContains(response, 'genetics-feature-icon-default.webp')
+
+        # Verificar las imágenes STATIC del diseño vigente.
+        for image in (
+            'genetics-hero.webp',
+            'genetics-intro-main.webp',
+            'genetics-item-default.webp',
+            'genetics-feature-default.webp',
+        ):
+            with self.subTest(image=image):
+                self.assertContains(response, image)
+
+        # No mostrar logotipos cuando no se han cargado.
+        self.assertNotContains(response, 'alt="Logotipo de ')

@@ -117,12 +117,37 @@ class BlockDViewsTests(SeedDMixin, TestCase):
 
     def test_partners_page(self):
         self.seed_d()
-        Partner.objects.filter(order=7).update(description='', website='')
+        Partner.objects.filter(order=7).update(
+            description='',
+            website=''
+        )
         response = self.client.get('/aliados/')
-        self.assertContains(response, 'interactive-banner-style-04 transition-inner-all', count=7)
-        self.assertContains(response, 'gravior-aliados-03')
-        self.assertContains(response, 'example.com')
+        self.assertEqual(response.status_code, 200)
+        # AL-03 | Tarjetas dinámicas del diseño actual.
+        self.assertContains(
+            response,
+            'class="gravior-partner-card"',
+            count=7
+        )
+        self.assertContains(response, 'id="gravior-aliados-03"')
+        # Verificar los aliados activos y sus logotipos.
+        for partner in Partner.objects.filter(is_active=True):
+            self.assertContains(response, partner.name)
+            if partner.logo:
+                self.assertContains(response, partner.logo.url)
         self.assertNotContains(response, 'partner-cobb')
+        # Verificar que los aliados inactivos no se muestran.
+        partner = Partner.objects.get(order=7)
+        partner.is_active = False
+        partner.save(update_fields=['is_active'])
+        response = self.client.get('/aliados/')
+        self.assertContains(
+            response,
+            'class="gravior-partner-card"',
+            count=6
+        )
+
+        self.assertNotContains(response, partner.name)
 
     def test_home_featured_team_and_inactive(self):
         self.seed_d()
