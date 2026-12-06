@@ -36,7 +36,7 @@ APP_LABELS = {
 # solo una vez, dentro de su aplicación original. IN identifica tanto Inicio
 # como Instalaciones en el HTML actual, pero las páginas quedan separadas.
 MODEL_ORDER = {
-    'core': ['SiteConfiguration', 'CorporateEmail', 'SocialNetwork', 'CallToAction'],
+    'core': ['SiteConfiguration', 'SocialNetwork', 'CallToAction'],
     'inicio': ['HeroSlide', 'HomePageContent', 'Differential', 'Statistic',
                'HomeSolutionTab', 'ProcessStep', 'HomeTestimonial'],
     'empresa': ['AboutPage', 'CorporateValue', 'GroupBrand'],
@@ -45,7 +45,7 @@ MODEL_ORDER = {
     'calidad': ['QualityPage', 'QualityArea', 'QualityStep'],
     'productos': ['ProductCatalogSEO', 'Product', 'ProductFeature', 'ProductCategory', 'ProductDocument'],
     'infraestructura': ['FacilityPage', 'FacilityCategory'],
-    'equipo': ['TeamPage', 'TeamMember'],
+    'equipo': ['TeamPage', 'TeamMember', 'TeamDepartment'],
     'aliados': ['PartnerPage', 'Partner'],
     'actualidad': ['NewsPage', 'PDFDocument', 'PostCategory', 'Post'],
     'contacto': ['ContactPage', 'ContactReason'],
@@ -57,7 +57,6 @@ MODEL_ORDER = {
 MODEL_LABELS = {
     'core': {
         'SiteConfiguration': 'CG-01–05 · Configuración general',
-        'CorporateEmail': 'CG-06 · Correos corporativos',
         'SocialNetwork': 'CG-07 · Redes sociales',
         'CallToAction': 'CG-08 · Llamados a la acción',
     },

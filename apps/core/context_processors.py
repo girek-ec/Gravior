@@ -1,6 +1,6 @@
 from django.templatetags.static import static
 
-from .models import CallToAction, CorporateEmail, SiteConfiguration, SocialNetwork
+from .models import CallToAction, SiteConfiguration, SocialNetwork
 
 # Imágenes de la maqueta usadas mientras no se carguen las oficiales en la configuración general.
 FALLBACK_LOGO = 'crafto/images/demo-gym-and-fitness-logo-black.png'
@@ -10,6 +10,18 @@ FALLBACK_FAVICON = 'crafto/images/favicon.png'
 
 def _image_url(image, fallback):
     return image.url if image else static(fallback)
+
+
+def institutional_emails():
+    """Correos de departamentos activos autorizados para el footer."""
+    from apps.equipo.models import TeamDepartment
+    result, seen = [], set()
+    for department in TeamDepartment.objects.filter(is_active=True, show_institutional_email=True).exclude(email='').order_by('order', 'pk'):
+        key = department.email.strip().casefold()
+        if key and key not in seen:
+            seen.add(key)
+            result.append(department)
+    return result
 
 
 def site(request):
@@ -22,7 +34,7 @@ def site(request):
     config = SiteConfiguration.get_current()
     return {
         'site_config': config,
-        'corporate_emails': list(CorporateEmail.objects.filter(is_active=True)),
+        'department_emails': institutional_emails(),
         'social_networks': list(SocialNetwork.objects.filter(is_active=True)),
         'whatsapp_url': config.whatsapp_url if config else '',
         # Llamados a la acción por identificador: {{ ctas.header_contact.button_text }}

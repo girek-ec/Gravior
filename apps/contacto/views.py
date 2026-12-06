@@ -3,7 +3,6 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.generic import FormView
-from apps.core.models import CorporateEmail, SiteConfiguration
 from .forms import ContactForm
 from .services import notify_new_message, rate_limit_exceeded
 logger = logging.getLogger(__name__)
@@ -38,11 +37,3 @@ class ContactView(FormView):
     def form_invalid(self, form):
         messages.error(self.request, 'Revisa los campos marcados para enviar tu mensaje.')
         return super().form_invalid(form)
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        config = SiteConfiguration.get_current()
-        channels = list(CorporateEmail.objects.filter(is_active=True))
-        if not channels and config and config.main_email:
-            channels = [CorporateEmail(label=config.company_name, email=config.main_email)]
-        context['contact_channels'] = channels
-        return context

@@ -5,13 +5,11 @@
         const editor = document.getElementById('grv-crop-editor');
         if (!editor) return;
         const get = (name) => document.getElementById('id_' + name);
-        const prefixes = (editor.dataset.prefixes || 'team,contact').split(',');
-        const ranges = prefixes.map(prefix => ({
+        const ranges = ['team','contact'].map(prefix => ({
             prefix, x:get(prefix+'_focus_x'), y:get(prefix+'_focus_y'), zoom:get(prefix+'_zoom'), img:editor.querySelector('[data-crop="'+prefix+'"]')
         }));
         if (ranges.some(r => !r.x || !r.y || !r.zoom || !r.img)) return;
-        const sources = {master: {input:get(editor.dataset.masterInput || 'photo'), saved:editor.dataset.master, url:''}, alternative:{input:get('contact_photo'), saved:editor.dataset.alternative, url:''}};
-        const useAlternative = get('contact_use_separate_photo');
+        const sources = {master: {input:get('photo'), saved:editor.dataset.master, url:''}};
         function updateSource(s) {
             if (s.url) URL.revokeObjectURL(s.url);
             s.url = s.input && s.input.files && s.input.files[0] ? URL.createObjectURL(s.input.files[0]) : '';
@@ -21,11 +19,10 @@
             return s.url || (cleared && cleared.checked ? '' : s.saved);
         }
         function render() {
-            const master = source(sources.master), alternate = source(sources.alternative);
-            const horizontal = useAlternative && useAlternative.checked && alternate ? alternate : master || alternate;
+            const master = source(sources.master);
             ranges.forEach(r => {
-                const src = r.prefix === 'contact' ? horizontal : master;
-                const fallback = editor.dataset[r.prefix + 'Default'];
+                const src = master;
+                const fallback = r.prefix === 'team' ? editor.dataset.teamDefault : editor.dataset.contactDefault;
                 if (r.img.getAttribute('src') !== (src || fallback)) r.img.setAttribute('src', src || fallback);
                 const pos = src ? r.x.value+'% '+r.y.value+'%' : '50% 50%';
                 r.img.style.objectPosition = pos;
@@ -48,7 +45,6 @@
             const clear=document.getElementById(s.input.name+'-clear_id');if(clear) clear.addEventListener('change',render);
             updateSource(s);
         });
-        if(useAlternative) useAlternative.addEventListener('change',render);
         render();
         window.addEventListener('pagehide',()=>Object.values(sources).forEach(s=>{if(s.url) URL.revokeObjectURL(s.url); }));
     }

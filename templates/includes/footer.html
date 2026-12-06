@@ -13,8 +13,8 @@
                     <div class="col-lg-3 col-md-4 col-sm-6 fs-16 lh-26 fw-500 last-paragraph-no-margin sm-mb-30px">
                         <span class="text-white ls-05px d-block fs-17 mb-5px">Hablemos de tu producción</span>
                         {% if site_config.phone %}<div><i class="feather icon-feather-phone-call icon-very-small me-10px"></i><a href="tel:{{ site_config.phone_link }}">{{ site_config.phone }}</a></div>{% endif %}
-                        {% for email in corporate_emails %}
-                        <div><i class="feather icon-feather-mail icon-very-small me-10px"></i><a href="mailto:{{ email.email }}" class="text-decoration-line-bottom" title="{{ email.label }}">{{ email.email }}</a></div>
+                        {% for department in department_emails %}
+                        <div><i class="feather icon-feather-mail icon-very-small me-10px"></i><a href="mailto:{{ department.email }}" class="text-decoration-line-bottom" title="{{ department.name }}">{{ department.email }}</a></div>
                         {% empty %}{% if site_config.main_email %}
                         <div><i class="feather icon-feather-mail icon-very-small me-10px"></i><a href="mailto:{{ site_config.main_email }}" class="text-decoration-line-bottom">{{ site_config.main_email }}</a></div>
                         {% endif %}{% endfor %}

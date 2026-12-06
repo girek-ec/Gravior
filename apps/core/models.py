@@ -297,30 +297,6 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
         return ', '.join(part for part in (self.address, self.city, self.province, self.country) if part)
 
 
-class CorporateEmail(TimeStampedModel):
-    class EmailType(models.TextChoices):
-        INFO = 'info', 'Información'
-        COMMERCIAL = 'comercial', 'Comercial'
-        SALES = 'ventas', 'Ventas'
-        ADMIN = 'administracion', 'Administración'
-        OTHER = 'otro', 'Otro'
-
-    label = models.CharField('etiqueta', max_length=60,
-                             help_text='Ej.: Información, Comercial, Ventas, Administración.')
-    email = models.EmailField('correo')
-    email_type = models.CharField('tipo', max_length=20, choices=EmailType.choices, blank=True,
-                                  help_text='Clasificación interna.')
-    order = models.PositiveIntegerField('orden', default=0)
-    is_active = models.BooleanField('activo', default=True)
-
-    class Meta:
-        verbose_name = 'correo corporativo'
-        verbose_name_plural = 'correos corporativos'
-        ordering = ['order', 'pk']
-
-    def __str__(self):
-        return f'{self.label} <{self.email}>'
-
 
 class SocialNetwork(TimeStampedModel):
     name = models.CharField('nombre', max_length=60)

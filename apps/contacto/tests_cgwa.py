@@ -1,13 +1,10 @@
 """CO-02 | Publicación de departamentos desde Equipo y compatibilidad corporativa."""
-from importlib import import_module
-from types import SimpleNamespace
 from django.apps import apps
 from django.contrib.auth import get_user_model
-from django.db import connection
 from django.test import TestCase
 from django.urls import reverse
 from apps.contacto.models import ContactPage
-from apps.core.models import SiteConfiguration, CorporateEmail
+from apps.core.models import SiteConfiguration
 from apps.equipo.models import TeamDepartment, TeamMember
 from apps.equipo.public_context import public_team_context
 
@@ -21,15 +18,18 @@ class ContactoSinCanalesTests(TestCase):
             phone='+593 7 123 4567', address='Dirección de prueba', business_hours='Lunes a viernes',
             google_maps_embed_url='https://www.google.com/maps/embed?pb=prueba',
         )
-        self.email = CorporateEmail.objects.create(label='Ventas', email='ventas@example.com', email_type='ventas')
-        # Ensaya la migración de datos sobre registros de prueba (sin tocar producción).
-        migration = import_module('apps.equipo.migrations.0005_migrar_departamentos_contacto')
-        migration.forwards(apps, SimpleNamespace(connection=connection))
+        # Configuración de prueba con el modelo vigente, sin ejecutar migraciones históricas
+        # contra el registro de modelos actual.
+        for order, (slug, name) in enumerate((('informacion', 'Información general'), ('ventas', 'Ventas'), ('administracion', 'Administración'), ('logistica', 'Logística'), ('distribucion', 'Distribución'))):
+            TeamDepartment.objects.create(slug=slug, name=name, order=order,
+                email='ventas@example.com' if slug == 'ventas' else '',
+                whatsapp=self.config.whatsapp_sales_number if slug == 'ventas' else '',
+                whatsapp_message=self.config.whatsapp_sales_message if slug == 'ventas' else '')
         self.sales = TeamDepartment.objects.get(slug='ventas')
         self.page = ContactPage.get_current()
         for dep in TeamDepartment.objects.all():
             general = dep.slug == 'informacion'
-            TeamMember.objects.create(name=f'Contacto de prueba {dep.name}', position='Atención', short_bio='Perfil de prueba', department=dep, show_in_contact=True, email=dep.corporate_email.email if dep.corporate_email_id else '', phone=self.config.phone if general else dep.phone, whatsapp=self.config.whatsapp_number if general else dep.whatsapp)
+            TeamMember.objects.create(name=f'Contacto de prueba {dep.name}', position='Atención', short_bio='Perfil de prueba', department=dep, show_in_contact=True, email=dep.email, phone=self.config.phone if general else dep.phone, whatsapp=self.config.whatsapp_number if general else dep.whatsapp)
         self.sales_member = self.sales.members.get()
 
     def test_sin_modelo_contactchannel(self):
@@ -66,6 +66,8 @@ class ContactoSinCanalesTests(TestCase):
         department_page = self.client.get(reverse('admin:equipo_teamdepartment_change', args=[self.sales.pk]))
         self.assertEqual(department_page.status_code, 200)
         self.assertContains(department_page, 'id="id_responsible"')
+        self.assertContains(department_page, 'id="id_email"')
+        self.assertNotContains(department_page, 'id="id_corporate_email"')
 
     def test_ventas_sin_numero_no_redirige_a_general(self):
         self.sales_member.whatsapp = ''
@@ -77,11 +79,11 @@ class ContactoSinCanalesTests(TestCase):
 
     def test_titulo_y_miniaturas_sin_duplicacion(self):
         self.sales_member.position = 'Consulta productos y genética'
-        self.sales_member.contact_photo = 'team/contact/sales.webp'
-        self.sales_member.save(update_fields=['position', 'contact_photo'])
+        self.sales_member.photo = 'team/sales.webp'
+        self.sales_member.save(update_fields=['position', 'photo'])
         response = self.client.get(reverse('contacto:index'))
         self.assertContains(response, self.sales_member.position)
-        self.assertContains(response, 'team/contact/sales.webp')
+        self.assertContains(response, 'team/sales.webp')
 
     def test_departamento_dinamico_y_responsable_autorizado(self):
         dep = TeamDepartment.objects.create(name='Talento Humano', slug='talento-humano', order=9)
@@ -127,7 +129,7 @@ class ContactoSinCanalesTests(TestCase):
         self.sales_member.contact_show_whatsapp = False
         self.sales_member.phone = '+593 7 222 1111'
         self.sales_member.save()
-        second = TeamMember.objects.create(name='Segundo contacto autorizado', position='Asesor', short_bio='Prueba', department=self.sales, show_in_contact=True, photo='team/perfil.webp', email='segundo@example.com')
+        second = TeamMember.objects.create(name='Segundo contacto autorizado', position='Asesor', short_bio='Prueba', department=self.sales, show_in_contact=True, photo='team/perfil.webp', email='segundo@example.com', contact_whatsapp_source='individual')
         self.sales.responsible = second
         self.sales.full_clean()
         self.sales.save()
@@ -138,7 +140,10 @@ class ContactoSinCanalesTests(TestCase):
         self.assertContains(response, 'team/perfil.webp')
         self.assertNotContains(response, 'wa.me/593981234567')
         self.assertNotContains(response, 'tel:+59372221111')
-        self.assertNotIn('mailto:ventas@example.com', response.content.decode('utf8').split('id="gravior-contacto-02"', 1)[1].split('<!-- FIN CO-02 -->', 1)[0])
+        section = html.split('id="gravior-contacto-02"', 1)[1].split('<!-- FIN CO-02 -->', 1)[0]
+        self.assertIn('mailto:ventas@example.com', section)
+        self.assertIn('Correo de Ventas:', section)
+        self.assertNotIn('mailto:segundo@example.com', section)
         self.assertEqual(html.count('>Ventas<span class="tab-border'), 1)
         self.assertLess(html.index('Segundo contacto autorizado'), html.index(self.sales_member.name))
 

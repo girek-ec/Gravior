@@ -3,7 +3,7 @@ from django.conf import settings
 from django.utils.html import format_html
 
 from apps.core.admin_utils import SingletonAdminMixin
-from .models import SiteConfiguration, CorporateEmail, SocialNetwork, CallToAction
+from .models import SiteConfiguration, SocialNetwork, CallToAction
 
 
 # CG-01 | Configuración general y WhatsApp corporativo
@@ -64,21 +64,6 @@ class SiteConfigurationAdmin(SingletonAdminMixin, admin.ModelAdmin):
         return self._image(obj.isotype) if obj else '—'
 
 
-
-
-# CG-06 | Correos corporativos
-@admin.register(CorporateEmail)
-class CorporateEmailAdmin(admin.ModelAdmin):
-    list_display = ('label', 'email', 'email_type', 'order', 'is_active')
-    list_display_links = ('label', 'email')
-    list_editable = ('order', 'is_active')
-    list_filter = ('email_type', 'is_active')
-    search_fields = ('label', 'email')
-    ordering = ('order', 'pk')
-    fieldsets = (
-        ('Correo corporativo', {'fields': ('label', 'email', 'email_type')}),
-        ('Publicación', {'fields': ('order', 'is_active')}),
-    )
 
 
 # CG-07 | Redes sociales

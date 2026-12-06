@@ -15,7 +15,7 @@ PRIVATE_DATA_HELP = 'Solo si la persona autorizó publicarlo. Si se deja vacío 
 class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     """Integrante que se muestra públicamente. No publicar nombres, cargos ni datos personales sin aprobación."""
 
-    IMAGE_FIELDS = ('photo', 'contact_photo')
+    IMAGE_FIELDS = ('photo',)
 
     name = models.CharField('nombre', max_length=120)
     slug = models.SlugField('identificador', max_length=140, unique=True, blank=True,
@@ -30,8 +30,6 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     phone = models.CharField('teléfono', max_length=30, blank=True, validators=[validate_phone], help_text=PRIVATE_DATA_HELP)
     linkedin_url = models.URLField('perfil de LinkedIn', max_length=300, blank=True, help_text=PRIVATE_DATA_HELP)
     department = models.ForeignKey('TeamDepartment', verbose_name='departamento', on_delete=models.SET_NULL, null=True, blank=True, related_name='members')
-    contact_photo = models.ImageField('fotografía horizontal para Contacto', upload_to='team/contact/', blank=True, help_text='Opcional. Solo fotos autorizadas.')
-    contact_use_separate_photo = models.BooleanField('usar fotografía horizontal alternativa', default=False)
     team_focus_x = models.PositiveSmallIntegerField('Equipo · posición horizontal (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
     team_focus_y = models.PositiveSmallIntegerField('Equipo · posición vertical (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
     team_zoom = models.PositiveSmallIntegerField('Equipo · zoom (%)', default=100, validators=[MinValueValidator(100), MaxValueValidator(200)])
@@ -42,8 +40,11 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     show_in_team = models.BooleanField('mostrar en Equipo', default=True)
     show_in_contact = models.BooleanField('habilitar como responsable de Contacto', default=False, help_text='Autoriza mostrar la información de contacto del integrante seleccionado como responsable de su departamento.')
     contact_show_email = models.BooleanField('mostrar correo en Contacto', default=True)
+    contact_email_source = models.CharField('origen del correo en Contacto', max_length=12, choices=[('auto', 'Automático (responsable: departamento; otros: individual)'), ('department', 'Correo institucional del departamento'), ('individual', 'Correo individual del integrante')], default='auto', help_text='Solo se publica el correo seleccionado si está autorizado. No se sustituye por otro correo si falta o está oculto.')
     contact_show_phone = models.BooleanField('mostrar teléfono en Contacto', default=True)
+    contact_phone_source = models.CharField('origen del teléfono en Contacto', max_length=12, choices=[('auto', 'Automático (responsable: departamento; otros: individual)'), ('department', 'Institucional del departamento'), ('individual', 'Individual del integrante')], default='auto', help_text='Solo se publica el canal seleccionado si está autorizado. Sin respaldo de otro número.')
     contact_show_whatsapp = models.BooleanField('mostrar WhatsApp en Contacto', default=True)
+    contact_whatsapp_source = models.CharField('origen del WhatsApp en Contacto', max_length=12, choices=[('auto', 'Automático (responsable: departamento; otros: individual)'), ('department', 'Institucional del departamento'), ('individual', 'Individual del integrante')], default='auto', help_text='Solo se publica el canal seleccionado si está autorizado. Sin respaldo de otro número.')
     is_featured = models.BooleanField('mostrar en Inicio', default=False)
     is_team_lead = models.BooleanField('perfil principal de Equipo', default=False, help_text='Se elige el primer integrante activo marcado; si ninguno está marcado, se utiliza el primero según el orden. No afecta Inicio.')
     order = models.PositiveIntegerField('orden', default=0)
@@ -59,9 +60,7 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
 
     @property
     def contact_image(self):
-        if self.contact_use_separate_photo and self.contact_photo:
-            return self.contact_photo
-        return self.photo or self.contact_photo
+        return self.photo
 
     @staticmethod
     def _crop_style(x, y, zoom):
@@ -93,7 +92,8 @@ class TeamDepartment(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     description = models.TextField('descripción para Contacto', max_length=500, blank=True)
     photo = models.ImageField('fotografía horizontal del departamento', upload_to='team/departments/', blank=True)
     responsible = models.ForeignKey('TeamMember', verbose_name='responsable principal', on_delete=models.SET_NULL, null=True, blank=True, related_name='responsible_departments', help_text='Opcional. Debe pertenecer a este departamento y estar habilitado para Contacto.')
-    corporate_email = models.ForeignKey('core.CorporateEmail', verbose_name='correo institucional del departamento', on_delete=models.SET_NULL, null=True, blank=True, related_name='team_departments')
+    email = models.EmailField('correo institucional', blank=True, help_text='Correo electrónico propio del departamento.')
+    show_institutional_email = models.BooleanField('publicar correo institucional', default=True, help_text='Controla el correo institucional del footer y los canales corporativos; no cambia el permiso de los integrantes en Contacto.')
     phone = models.CharField('teléfono institucional', max_length=30, blank=True, validators=[validate_phone], help_text='Opcional. No se usa el teléfono de otro departamento.')
     whatsapp = models.CharField('WhatsApp institucional', max_length=30, blank=True, validators=[validate_phone], help_text='Con código de país. Opcional.')
     whatsapp_message = models.CharField('mensaje inicial de WhatsApp', max_length=500, blank=True, help_text='Variables disponibles: {departamento}, {seccion}, {producto}, {linea}, {referencia}.')

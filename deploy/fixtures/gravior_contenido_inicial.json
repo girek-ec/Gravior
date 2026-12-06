@@ -164,58 +164,6 @@
     }
   },
   {
-    "model": "core.corporateemail",
-    "pk": 1,
-    "fields": {
-      "created_at": "2026-11-02T05:24:08.236Z",
-      "updated_at": "2026-11-02T05:24:08.236Z",
-      "label": "Información",
-      "email": "info@example.com",
-      "email_type": "info",
-      "order": 1,
-      "is_active": true
-    }
-  },
-  {
-    "model": "core.corporateemail",
-    "pk": 2,
-    "fields": {
-      "created_at": "2026-11-02T05:24:08.236Z",
-      "updated_at": "2026-11-02T05:24:08.236Z",
-      "label": "Comercial",
-      "email": "comercial@example.com",
-      "email_type": "comercial",
-      "order": 2,
-      "is_active": true
-    }
-  },
-  {
-    "model": "core.corporateemail",
-    "pk": 3,
-    "fields": {
-      "created_at": "2026-11-02T05:24:08.236Z",
-      "updated_at": "2026-11-02T05:24:08.236Z",
-      "label": "Ventas",
-      "email": "ventas@example.com",
-      "email_type": "ventas",
-      "order": 3,
-      "is_active": true
-    }
-  },
-  {
-    "model": "core.corporateemail",
-    "pk": 4,
-    "fields": {
-      "created_at": "2026-11-02T05:24:08.236Z",
-      "updated_at": "2026-11-02T05:24:08.236Z",
-      "label": "Administración",
-      "email": "administracion@example.com",
-      "email_type": "administracion",
-      "order": 4,
-      "is_active": true
-    }
-  },
-  {
     "model": "core.socialnetwork",
     "pk": 1,
     "fields": {

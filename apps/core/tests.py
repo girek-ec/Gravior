@@ -54,7 +54,7 @@ class SiteContextProcessorTests(TestCase):
         response = self.client.get('/')
         self.assertIsNone(response.context['site_config'])
         self.assertEqual(response.context['whatsapp_url'], '')
-        self.assertEqual(response.context['corporate_emails'], [])
+        self.assertEqual(response.context['department_emails'], [])
         self.assertEqual(response.context['social_networks'], [])
 
     def test_whatsapp_url(self):
@@ -68,12 +68,15 @@ class SiteContextProcessorTests(TestCase):
         self.assertEqual(self.client.get('/').context['whatsapp_url'], '')
 
     def test_only_active_items(self):
-        from .models import CorporateEmail, SocialNetwork
-        CorporateEmail.objects.create(label='Info', email='info@example.com')
-        CorporateEmail.objects.create(label='Oculto', email='x@example.com', is_active=False)
+        from .models import SocialNetwork
+        from apps.equipo.models import TeamDepartment
+        TeamDepartment.objects.create(name='Info', email='info@example.com')
+        TeamDepartment.objects.create(name='Duplicado', email='INFO@example.com', order=1)
+        TeamDepartment.objects.create(name='Privado', email='privado@example.com', show_institutional_email=False)
+        TeamDepartment.objects.create(name='Oculto', email='x@example.com', is_active=False)
         SocialNetwork.objects.create(name='Red', url='https://example.com', is_active=False)
         context = self.client.get('/').context
-        self.assertEqual([e.label for e in context['corporate_emails']], ['Info'])
+        self.assertEqual([e.name for e in context['department_emails']], ['Info'])
         self.assertEqual(context['social_networks'], [])
 
     def test_singleton_rejects_second_instance(self):
@@ -178,7 +181,7 @@ class BlockAAdminTests(TestCase):
         self.client.force_login(user)
 
     def test_changelists_load(self):
-        for name in ('core_corporateemail', 'core_socialnetwork', 'core_calltoaction',
+        for name in ('equipo_teamdepartment', 'core_socialnetwork', 'core_calltoaction',
                      'inicio_heroslide', 'inicio_differential', 'inicio_statistic', 'inicio_processstep'):
             with self.subTest(name=name):
                 self.assertEqual(self.client.get(reverse(f'admin:{name}_changelist')).status_code, 200)

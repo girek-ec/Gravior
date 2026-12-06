@@ -8,9 +8,11 @@ from .contact_channels import public_contact_tabs
 
 class ContactChannelSourceTests(TestCase):
     def setUp(self):
-        self.config = SiteConfiguration.get_current()
-        self.config.whatsapp_enabled = True
-        self.config.save(update_fields=['whatsapp_enabled'])
+        self.config = SiteConfiguration.objects.create(
+            company_name='GRAVIOR', logo='site/logo.png',
+            short_description='Genética avícola', copyright_text='GRAVIOR',
+            whatsapp_number='+593 99 000 0000', whatsapp_enabled=True,
+        )
         self.dep = TeamDepartment.objects.create(name='Área prueba', email='area@example.com', phone='+593 7 222 3333', whatsapp='+593 99 222 3333')
         self.primary = TeamMember.objects.create(name='Responsable prueba', position='Jefe', short_bio='Perfil', department=self.dep, email='persona@example.com', phone='+593 7 111 2222', whatsapp='+593 99 111 2222', show_in_contact=True)
         self.other = TeamMember.objects.create(name='Otro prueba', position='Asesor', short_bio='Perfil', department=self.dep, phone='+593 7 444 5555', whatsapp='+593 99 444 5555', show_in_contact=True)

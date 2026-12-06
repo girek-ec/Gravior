@@ -39,7 +39,7 @@ COUNTRY = 'Ecuador'
 
 # Todas las clases entregadas por el usuario; las clases abstractas no se cargan.
 MODEL_NAMES = (
-    'SiteConfiguration', 'CorporateEmail', 'SocialNetwork', 'CallToAction',
+    'SiteConfiguration', 'TeamDepartment', 'SocialNetwork', 'CallToAction',
     'AboutPage', 'CorporateValue', 'HeroSlide', 'Differential', 'Statistic', 'ProcessStep',
     'GeneticsPage', 'GeneticLine', 'GeneticFeature', 'GeneticDocument',
     'GeneticTechnicalSection', 'GeneticTechnicalItem',
@@ -409,18 +409,20 @@ class Command(BaseCommand):
             self._put('CallToAction', 'code', code, {
                 'title': title, 'text': text, 'button_text': btn, 'button_url': url, 'is_active': True,
             })
-        # No se inventan cuentas: se crea un registro si existe ya una dirección aprobada en SiteConfiguration.
-        if self.site and getattr(self.site, 'main_email', ''):
-            self._put('CorporateEmail', 'email', self.site.main_email, {
-                'label': 'Información general', 'email_type': 'info', 'order': 1,
-            })
-        for entry in self.extra.get('corporate_emails', []):
+        # Los correos institucionales se registran en departamentos existentes.
+        # No crear departamentos ni reasignar correos por inferencia de etiquetas.
+        if self.extra.get('corporate_emails'):
+            self._log('AVISO', 'Formato antiguo de correos: use departments con slug y email confirmados.')
+        for entry in self.extra.get('departments', []):
+            slug = str(entry.get('slug', '')).strip()
             email = str(entry.get('email', '')).strip()
-            if email:
-                self._put('CorporateEmail', 'email', email, {
-                    'label': entry.get('label', 'Contacto'), 'email_type': entry.get('email_type', 'otro'),
-                    'order': entry.get('order', 0),
-                })
+            if not (slug and email):
+                continue
+            department = self._model('TeamDepartment').objects.filter(slug=slug).first()
+            if department is None:
+                self._log('AVISO', f'Departamento inexistente: {slug}. Regístrelo primero en Equipo.')
+                continue
+            self._put('TeamDepartment', 'slug', slug, {'email': email}, instance=department)
 
     def _seed_home_about(self):
         self._put('AboutPage', 'page_title', 'Nosotros', {

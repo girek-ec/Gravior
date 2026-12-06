@@ -78,7 +78,7 @@ PAGINAS = {
     ),
     'contacto.ContactPage': (
         ('CO-01', 'Portada', ('contacto.ContactPage',)),
-        ('CO-02', 'Pestañas, números, mensajes e imágenes desde Configuración general', ('core.SiteConfiguration', 'core.CorporateEmail', 'contacto.ContactPage')),
+        ('CO-02', 'Integrantes autorizados y canales institucionales desde Equipo', ('equipo.TeamDepartment', 'equipo.TeamMember', 'contacto.ContactPage')),
         ('CO-03', 'Banner intermedio', ('contacto.ContactPage',)),
         ('CO-04', 'Formulario, motivos de consulta y envío de correo', ('contacto.ContactPage', 'contacto.ContactReason', 'core.SiteConfiguration')),
         ('CO-05', 'Mapa y ubicación', ('contacto.ContactPage', 'core.SiteConfiguration')),
@@ -191,11 +191,11 @@ SECCION_POR_MODELO = {
     'productos.ProductCategory':'PR-03', 'productos.Product':'PR-03',
     'productos.ProductFeature':'PR-03', 'productos.ProductDocument':'PR-03',
     'infraestructura.FacilityCategory':'IN-04',
-    'equipo.TeamMember':'EQ-03', 'aliados.Partner':'AL-03',
+    'equipo.TeamMember':'EQ-03', 'equipo.TeamDepartment':'CO-02', 'aliados.Partner':'AL-03',
     'actualidad.PostCategory':'AC-03', 'actualidad.Post':'AC-03',
     'actualidad.PDFDocument':'AC-02',
     'contacto.ContactReason':'CO-04',
-    'core.CorporateEmail':'CG-03', 'core.SocialNetwork':'CG-02',
+    'core.SocialNetwork':'CG-02',
     'core.CallToAction':'CG-03',
 }
 

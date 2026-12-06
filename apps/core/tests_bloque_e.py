@@ -16,7 +16,7 @@ from apps.actualidad.models import Post, PostCategory
 from apps.contacto.forms import ContactForm
 from apps.contacto.models import ContactReason
 
-from .models import CorporateEmail, SiteConfiguration
+from .models import SiteConfiguration
 from .tests_bloque_b import TempMediaMixin
 
 VALID_DATA = {
@@ -148,8 +148,6 @@ class ContactFormTests(TestCase):
             contact_recipient_email='info@example.com', contact_extra_recipients='',
             contact_subject_prefix='[GRAVIOR WEB]', main_email='publico@example.com',
         )
-        CorporateEmail.objects.create(label='Comercial', email='comercial@example.com',
-                                      email_type=CorporateEmail.EmailType.COMMERCIAL)
     def post(self, **overrides):
         data = {**VALID_DATA, 'reason': self.reason.pk, **overrides}
         return self.client.post(reverse('contacto:index'), data)
@@ -291,9 +289,8 @@ class ContactPageTests(TestCase):
             company_name='Empresa', logo='site/l.png', short_description='x', copyright_text='c',
             whatsapp_number='+593 00 000 0000', phone='+593 00 000 0001', address='Dirección de prueba',
             business_hours='Horario de prueba', google_maps_url='https://maps.example.com/lugar')
-        CorporateEmail.objects.create(label='Comercial', email='comercial@example.com')
         department = TeamDepartment.objects.create(
-            name='Comercial', slug='comercial', is_active=True, show_in_contact=True)
+            name='Comercial', slug='comercial', email='comercial@example.com', is_active=True, show_in_contact=True)
         TeamMember.objects.create(
             name='Contacto comercial', position='Asesor comercial', short_bio='Atención comercial',
             department=department, email='comercial@example.com',

@@ -9,7 +9,7 @@ indicadores (Statistic): solo se publican cifras oficiales aprobadas.
 Ver docs/CONTENIDO_EJEMPLO.md.
 """
 
-from apps.core.models import CallToAction, CorporateEmail, SiteConfiguration, SocialNetwork
+from apps.core.models import CallToAction, SiteConfiguration, SocialNetwork
 from apps.core.seeding import SeedCommand
 from apps.inicio.models import Differential, HeroSlide, ProcessStep
 
@@ -47,13 +47,6 @@ SITE_CONFIGURATION = {
         'favicon': 'favicon.png',
     },
 }
-
-CORPORATE_EMAILS = [
-    {'label': 'Información', 'email': 'info@example.com', 'email_type': CorporateEmail.EmailType.INFO, 'order': 1},
-    {'label': 'Comercial', 'email': 'comercial@example.com', 'email_type': CorporateEmail.EmailType.COMMERCIAL, 'order': 2},
-    {'label': 'Ventas', 'email': 'ventas@example.com', 'email_type': CorporateEmail.EmailType.SALES, 'order': 3},
-    {'label': 'Administración', 'email': 'administracion@example.com', 'email_type': CorporateEmail.EmailType.ADMIN, 'order': 4},
-]
 
 SOCIAL_NETWORKS = [
     {'name': 'Facebook', 'icon_class': 'fa-brands fa-facebook-f', 'url': 'https://www.facebook.com/example', 'order': 1},
@@ -137,7 +130,6 @@ class Command(SeedCommand):
 
     def seed(self):
         self.seed_singleton(SiteConfiguration, SITE_CONFIGURATION, 'Configuración general')
-        self.seed_collection(CorporateEmail, 'Correos corporativos', 'email', CORPORATE_EMAILS)
         self.seed_collection(SocialNetwork, 'Redes sociales', 'name', SOCIAL_NETWORKS)
         self.seed_calls_to_action()
         self.seed_collection(HeroSlide, 'Slider principal', 'title', HERO_SLIDES)
