@@ -33,6 +33,8 @@ def transfer_emails(apps, schema_editor):
             email=old.email, show_institutional_email=False, show_in_contact=False,
             is_active=False, order=old.order)
         represented.add(key)
+    if schema_editor.connection.vendor == 'postgresql':
+        schema_editor.execute('SET CONSTRAINTS ALL IMMEDIATE')
 
 
 class Migration(migrations.Migration):

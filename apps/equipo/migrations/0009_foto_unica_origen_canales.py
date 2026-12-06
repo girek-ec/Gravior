@@ -5,6 +5,8 @@ from django.db.models import F
 def preserve_only_photo(apps, schema_editor):
     Member = apps.get_model('equipo', 'TeamMember')
     Member.objects.using(schema_editor.connection.alias).filter(photo='').exclude(contact_photo='').update(photo=F('contact_photo'))
+    if schema_editor.connection.vendor == 'postgresql':
+        schema_editor.execute('SET CONSTRAINTS ALL IMMEDIATE')
 
 
 class Migration(migrations.Migration):
