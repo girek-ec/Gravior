@@ -196,8 +196,35 @@ class BlockCViewsTests(SeedCMixin, TestCase):
         self.assertContains(response, 'aria-label="Área sin título. Resumen de prueba"')
 
     def test_home_tabs_include_featured_products(self):
+        from apps.inicio.models import HomePageContent, HomeSolutionTab
+        from apps.productos.models import Product
+        from django.urls import reverse
+
         self.seed_c()
+
+        home = HomePageContent.get_current()
+        home.use_custom_solution_tabs = True
+        home.save()
+
+        product = Product.objects.get(name='Control sanitario')
+        tab = HomeSolutionTab.objects.create(
+            product=product, order=1, is_active=True
+        )
+
+        expected_url = f"{reverse('productos:index')}?categoria={product.category.slug}"
+
         response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Control sanitario')
-        self.assertContains(response, '?categoria=soporte-tecnico')
-        self.assertNotContains(response, '?categoria=genetica')  # "Línea genética" no está destacada
+        self.assertContains(response, f'href="{expected_url}"')
+        self.assertEqual(len(response.context['solution_tabs']), 1)
+        self.assertEqual(response.context['solution_tabs'][0]['label'], product.name)
+        self.assertEqual(response.context['solution_tabs'][0]['url'], expected_url)
+
+        # Desactivar la pestaña y verificar que no exista respaldo automático.
+        tab.is_active = False
+        tab.save()
+
+        response = self.client.get('/')
+        self.assertNotContains(response, 'id="gravior-inicio-05"')
+        self.assertEqual(response.context['solution_tabs'], [])

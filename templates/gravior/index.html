@@ -610,7 +610,7 @@
                 <!-- =========================================================== -->
         <!-- GRAVIOR | INICIO | SECCIÓN 06/09 | COMIENZO -->
         <!-- CONOCIMIENTO APLICADO / ACOMPAÑAMIENTO EN CAMPO -->
-        <!-- Variable knowledge_areas: acordeón de temas. -->
+        <!-- HomePageContent: textos, fotografías y video de acompañamiento. -->
         <!-- ESTÁTICO: título, fotografía, ícono, enlace de YouTube y texto PRODUCCIÓN. -->
         <!-- =========================================================== -->
         <section id="gravior-inicio-06" class="position-relative overflow-hidden">
@@ -651,25 +651,6 @@
                     <div class="col-xl-5 col-lg-6 offset-xl-1 text-center text-md-start" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
                         <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ home_sections.knowledge_label|default:"Conocimiento aplicado" }}</span>
                         <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray">{{ home_sections.knowledge_heading|default:"Respuestas para una producción avícola mejor gestionada" }}<span class="text-base-color">.</span></h2>
-                        <div class="accordion accordion-style-06 text-start" id="accordion-style-07">
-                            {% for area in knowledge_areas %}
-                            <!-- start accordion item -->
-                            <div class="accordion-item{% if forloop.first %} active-accordion{% endif %}">
-                                <div class="accordion-header">
-                                    <a href="#" data-bs-toggle="collapse" data-bs-target="#accordion-style-07-{{ forloop.counter|stringformat:"02d" }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" data-bs-parent="#accordion-style-07">
-                                        <div class="accordion-title fs-20 position-relative pe-0 alt-font text-dark-gray fw-500 mb-0">{{ area.name }}</div>
-                                    </a>
-                                </div>
-                                <div id="accordion-style-07-{{ forloop.counter|stringformat:"02d" }}" class="accordion-collapse collapse{% if forloop.first %} show{% endif %}" data-bs-parent="#accordion-style-07">
-                                    <div class="accordion-body last-paragraph-no-margin">
-                                        <p>{{ area.description }}</p>
-                                        {% if area.icon_class %}<i class="{{ area.icon_class }} icon-extra-double-large opacity-2"></i>{% endif %}
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- end accordion item -->
-                            {% endfor %}
-                        </div>
                     </div>
                 </div>
                 <div class="fs-275 fw-700 alt-font text-uppercase ls-minus-5px text-gradient-light-gray-white position-absolute bottom-minus-20px left-minus-30px z-index-minus-1 lg-fs-180 lg-left-minus-0px d-none d-lg-inline-block" data-bottom-top="transform: translate3d(50px, 0px, 0px);" data-top-bottom="transform: translate3d(150px, 0px, 0px);">PRODUCCIÓN</div>
@@ -750,8 +731,9 @@
                                         </div>{% endif %}
                                         {% if member.linkedin_url %}<div class="elements-social social-icon-style-09"><ul class="medium-icon dark"><li><a href="{{ member.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de {{ member.name }}"><i class="fa-brands fa-linkedin-in"></i></a></li></ul></div>{% endif %}
                                     </div>
-                                    <div class="col position-relative cover-background sm-h-300px"{% if member.photo %} style="background-image:url('{{ member.photo.url }}');"{% endif %}>
-                                        <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px">{{ forloop.counter|stringformat:"02d" }}.</span>
+                                    <div class="col position-relative overflow-hidden sm-h-300px">
+                                        <img src="{% if member.photo %}{{ member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}" alt="Fotografía de {{ member.name }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;{% if member.photo %}{{ member.team_crop_style }}{% endif %}">
+                                        <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px z-index-1" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}.</span>
                                     </div>
                                 </div>
                             </div>

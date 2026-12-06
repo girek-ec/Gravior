@@ -1,5 +1,4 @@
 from apps.core.seo_fields import PageSEOFields
-from apps.core.seo_fields import PageSEOFields
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.signals import post_delete
@@ -174,16 +173,41 @@ def remove_product_images_after_delete(sender, instance, **kwargs):
 
 
 class ProductCatalogSEO(PageSEOFields, TimeStampedModel):
-    """Único SEO de /productos/, sin alterar productos ni sus futuros detalles."""
+    """Ficha general de Productos. Conserva la tabla e identidad SEO anteriores."""
+    page_title = models.CharField('Etiqueta de portada (H1)', max_length=100, default='Productos')
+    hero_heading = models.CharField('Título principal de portada (H2)', max_length=220, default='Soluciones avícolas presentadas de forma clara y profesional')
+    hero_image = models.ImageField('Fotografía de portada', upload_to='products/page/', blank=True, help_text='Opcional. WebP optimizado. Vacía: cabecera del producto destacado, imagen principal o respaldo STATIC.')
+    proposal_heading = models.CharField('Título de la propuesta', max_length=160, default='Nuestra propuesta de productos')
+    proposal_points = models.TextField('Puntos de la propuesta', blank=True, max_length=1200, help_text='Hasta seis puntos, uno por línea. Vacío: propuesta automática del producto destacado y textos de respaldo.')
+    all_categories_label = models.CharField('Etiqueta del filtro general', max_length=60, default='Todos')
+    featured_label = models.CharField('Etiqueta de producto destacado', max_length=60, default='Destacado')
+    inquiry_button_text = models.CharField('Texto general del botón de consulta', max_length=40, default='Solicitar información', help_text='Se utiliza cuando el producto no tiene texto propio.')
+
     class Meta:
-        verbose_name = 'SEO de la página Productos'
-        verbose_name_plural = 'SEO de la página Productos'
+        verbose_name = 'contenido de Productos'
+        verbose_name_plural = 'contenido de Productos'
 
     def __str__(self):
-        return 'PR-SEO · Página Productos'
+        return self.page_title
+
+    @classmethod
+    def get_current(cls):
+        return cls.objects.order_by('pk').first() or cls()
 
     def clean(self):
         super().clean()
+        from django.core.exceptions import ValidationError
         if not self.pk and type(self).objects.exists():
-            from django.core.exceptions import ValidationError
-            raise ValidationError('Ya existe la configuración SEO del catálogo; edita la ficha existente.')
+            raise ValidationError('Ya existe la ficha de Productos; edita la existente.')
+        if len(self.custom_proposal) > 6:
+            raise ValidationError({'proposal_points': 'Escribe un máximo de seis puntos, uno por línea.'})
+
+    @property
+    def custom_proposal(self):
+        return [line.strip() for line in self.proposal_points.splitlines() if line.strip()]
+
+    def save(self, *args, **kwargs):
+        update_fields = kwargs.get('update_fields')
+        if (update_fields is None or 'hero_image' in update_fields) and self.hero_image and not self.hero_image._committed:
+            self.hero_image = optimize_product_upload(self.hero_image)
+        return super().save(*args, **kwargs)

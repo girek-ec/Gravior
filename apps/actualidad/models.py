@@ -1,6 +1,6 @@
 from apps.core.seo_fields import PageSEOFields
 from django.db import models
-from django.core.validators import FileExtensionValidator
+from django.core.validators import FileExtensionValidator, MinValueValidator, MaxValueValidator
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils import timezone
@@ -32,7 +32,7 @@ class PublishedPostQuerySet(models.QuerySet):
 
 
 class Post(PageSEOFields, PostImageMixin, SlugFromNameMixin, TimeStampedModel):
-    IMAGE_FIELDS = ('main_image', 'thumbnail')
+    IMAGE_FIELDS = ('main_image',)
     slug_source = 'title'
 
     # PROTECT: no se borra una categoría que tiene publicaciones (sección 21.3).
@@ -45,8 +45,13 @@ class Post(PageSEOFields, PostImageMixin, SlugFromNameMixin, TimeStampedModel):
     content = models.TextField(
         'contenido',
         help_text='Texto plano. Separa los párrafos con una línea en blanco. No se interpreta HTML: se muestra tal cual.')
-    main_image = models.ImageField('imagen principal', upload_to='blog/', blank=True, help_text='Opcional. Se almacena solo WebP optimizado; si se deja vacío se usa static.')
-    thumbnail = models.ImageField('miniatura', upload_to='blog/thumbnails/', blank=True, help_text='Opcional. Se almacena WebP; si está vacía se usa la imagen principal o static.')
+    main_image = models.ImageField('fotografía única', upload_to='blog/', blank=True, help_text='Una sola imagen WebP optimizada para tarjeta y artículo. Ajusta ambos encuadres abajo; si está vacía se usa STATIC.')
+    card_focus_x = models.PositiveSmallIntegerField('Tarjeta cuadrada · posición horizontal (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    card_focus_y = models.PositiveSmallIntegerField('Tarjeta cuadrada · posición vertical (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    card_zoom = models.PositiveSmallIntegerField('Tarjeta cuadrada · zoom (%)', default=100, validators=[MinValueValidator(100), MaxValueValidator(200)])
+    detail_focus_x = models.PositiveSmallIntegerField('Publicación panorámica · posición horizontal (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    detail_focus_y = models.PositiveSmallIntegerField('Publicación panorámica · posición vertical (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    detail_zoom = models.PositiveSmallIntegerField('Publicación panorámica · zoom (%)', default=100, validators=[MinValueValidator(100), MaxValueValidator(200)])
     author = models.CharField('autor', max_length=120, blank=True, help_text='Solo si se publica.')
     published_at = models.DateTimeField('fecha de publicación', default=timezone.now,
                                         help_text='Una fecha futura deja la publicación programada (no visible hasta entonces).')
@@ -72,9 +77,22 @@ class Post(PageSEOFields, PostImageMixin, SlugFromNameMixin, TimeStampedModel):
         from django.urls import reverse
         return reverse('actualidad:detail', kwargs={'slug': self.slug})
 
+    def _crop_style(self, prefix):
+        # Posición y zoom numéricos, con límites defensivos para datos importados.
+        x = max(0, min(100, getattr(self, prefix + '_focus_x')))
+        y = max(0, min(100, getattr(self, prefix + '_focus_y')))
+        zoom = max(100, min(200, getattr(self, prefix + '_zoom')))
+        if not self.main_image:
+            x, y, zoom = 50, 50, 100
+        return f'object-position:{x}% {y}%;transform-origin:{x}% {y}%;transform:scale({zoom / 100:.2f});'
+
     @property
-    def card_image(self):
-        return self.thumbnail or self.main_image
+    def card_crop_style(self):
+        return self._crop_style('card')
+
+    @property
+    def detail_crop_style(self):
+        return self._crop_style('detail')
 
     @property
     def paragraphs(self):
@@ -113,24 +131,13 @@ class PDFDocument(PostImageMixin, TimeStampedModel):
 
 class NewsPage(PageSEOFields, PostImageMixin, TimeStampedModel):
     """Contenido administrable de Actualidad, secciones AC-01, AC-02 y AC-03."""
-    IMAGE_FIELDS = ('hero_image', 'decoration_image', 'intro_image', 'proof_image')
+    IMAGE_FIELDS = ('hero_image',)
     # AC-01 | Cabecera
     page_title = models.CharField('01 · Etiqueta portada', max_length=100, blank=True, default='Actualidad')
     hero_heading = models.CharField('01 · Título principal', max_length=220, blank=True, default='Noticias, novedades y conocimiento del sector')
     hero_image = models.ImageField('01 · Fotografía de portada', upload_to='blog/page/', blank=True)
-    # AC-02 | Introducción
-    decoration_image = models.ImageField('02 · Decoración lateral', upload_to='blog/page/', blank=True)
-    intro_image = models.ImageField('02 · Fotografía de presentación', upload_to='blog/page/', blank=True)
-    intro_eyebrow = models.CharField('02 · Etiqueta superior', max_length=100, blank=True, default='Actualidad GRAVIOR')
-    intro_heading = models.CharField('02 · Título principal', max_length=220, blank=True, default='Información para mantenernos conectados con el sector avícola')
-    intro_description = models.TextField('02 · Descripción', blank=True, default='Compartimos novedades, conocimiento técnico y noticias relevantes para el sector avícola.')
-    primary_button_text = models.CharField('02 · Texto del botón principal', max_length=80, blank=True, default='Ver publicaciones')
-    primary_button_url = models.CharField('02 · Enlace del botón principal', max_length=500, blank=True, default='#gravior-actualidad-03')
-    secondary_button_text = models.CharField('02 · Texto del segundo botón', max_length=80, blank=True, default='Contactarnos')
-    secondary_button_url = models.CharField('02 · Enlace del segundo botón', max_length=500, blank=True, default='/contacto/')
-    proof_image = models.ImageField('02 · Imagen del respaldo', upload_to='blog/page/', blank=True)
-    proof_highlight = models.CharField('02 · Frase destacada', max_length=100, blank=True, default='GRAVIOR')
-    proof_caption = models.CharField('02 · Frase complementaria', max_length=220, blank=True, default='Información y conocimiento al servicio del sector avícola.')
+    # AC-02 | Biblioteca documental
+    documents_heading = models.CharField('02 · Título de la biblioteca documental', max_length=160, default='Biblioteca documental')
     # AC-03 | Listado
     cards_heading = models.CharField('03 · Título de las noticias', max_length=160, blank=True, default='Actualidad')
     cards_description = models.CharField('03 · Descripción del listado', max_length=260, blank=True, default='Novedades corporativas, artículos técnicos y noticias del sector.')

@@ -9,7 +9,8 @@
     #gravior-actualidad-detalle .grv-post-meta a:hover,
     #gravior-actualidad-detalle .grv-post-sidebar a:hover {color:var(--grv-accent)!important;}
     #gravior-actualidad-detalle .grv-post-title {font-size:clamp(30px,3.5vw,54px);line-height:1.13;letter-spacing:-1px;}
-    #gravior-actualidad-detalle .grv-post-image {display:block;width:100%;height:auto;max-height:580px;object-fit:cover;}
+    #gravior-actualidad-detalle .grv-post-frame {width:100%;aspect-ratio:16/9;overflow:hidden;}
+    #gravior-actualidad-detalle .grv-post-image {display:block;width:100%;height:100%;object-fit:cover;}
     #gravior-actualidad-detalle .grv-post-excerpt {border-left:3px solid var(--grv-accent);padding-left:22px;}
     #gravior-actualidad-detalle .grv-post-first-letter {color:var(--grv-accent);}
     #gravior-actualidad-detalle .grv-sidebar-title {border-bottom:2px solid var(--grv-accent);padding-bottom:15px;}
@@ -39,7 +40,7 @@
                         <h1 class="grv-post-title alt-font text-dark-gray fw-700 mb-6">{{ post.title }}</h1>
                         <!-- AD-02 | Imagen principal, resumen y primer párrafo -->
                         <div id="gravior-actualidad-detalle-02">
-                        <img src="{% if post.main_image %}{{ post.main_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}" alt="{{ post.title }}" class="grv-post-image border-radius-6px mb-7" fetchpriority="high">
+                        <div class="grv-post-frame border-radius-6px mb-7"><img src="{% if post.main_image %}{{ post.main_image.url }}{% else %}{% static 'gravior/news/hero-default.webp' %}{% endif %}" alt="{{ post.title }}" class="grv-post-image" style="{{ post.detail_crop_style }}" fetchpriority="high"></div>
                         {% if post.excerpt %}<h2 class="grv-post-excerpt alt-font fs-22 fw-500 lh-34 text-dark-gray mb-6">{{ post.excerpt }}</h2>{% endif %}
                         {% with first=post.paragraphs.0 %}
                         {% if first %}<div class="dropcap-style-04"><p><span class="alt-font first-letter first-letter-block border first-letter-round border-2 border-color-light-medium-gray grv-post-first-letter">{{ first|slice:":1" }}</span>{{ first|slice:"1:"|linebreaksbr }}</p></div>{% endif %}

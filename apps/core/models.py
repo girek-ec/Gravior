@@ -227,16 +227,26 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
     # CG-WA-02 | Mensajes y WhatsApp por departamento
     def whatsapp_department_url(self, department='ventas', *, seccion='Contacto', producto='', linea='', referencia=''):
         """Enlace a WhatsApp del departamento con contexto de la pagina y producto."""
-        departments = {
-            'ventas': ('whatsapp_sales_number', 'whatsapp_sales_message', 'Ventas'),
-            'administracion': ('whatsapp_administration_number', 'whatsapp_administration_message', 'Administración'),
-            'logistica': ('whatsapp_logistics_number', 'whatsapp_logistics_message', 'Logística'),
-            'distribucion': ('whatsapp_distribution_number', 'whatsapp_distribution_message', 'Distribución'),
-        }
-        if department not in departments:
-            return ''
-        number_field, message_field, label = departments[department]
-        number = getattr(self, number_field, '') or self.whatsapp_number
+        from apps.equipo.contact_channels import department_queryset, resolve_department
+        record = department_queryset().filter(slug=department).first()
+        if record:
+            if not record.is_active:
+                return ''
+            channel = resolve_department(record, self)
+            number, label, template = channel.whatsapp_number, channel.name, channel.whatsapp_message
+            if producto and not (record.show_in_contact and record.show_whatsapp):
+                number = record.whatsapp
+        else:
+            # Compatibilidad para Productos si todavía no hay un departamento configurado.
+            if department != 'ventas':
+                return ''
+            number, label, template = self.whatsapp_number, 'Ventas', ''
+        if not number and producto:
+            number = self.whatsapp_number
+        return self.build_department_whatsapp_url(number, label, template, seccion=seccion, producto=producto, linea=linea, referencia=referencia)
+
+    def build_department_whatsapp_url(self, number, label, template='', *, seccion='Contacto', producto='', linea='', referencia=''):
+        """Construye el enlace sin sustituir el número por otro departamento."""
         digits = self._digits(number)
         if not self.whatsapp_enabled or not digits:
             return ''
@@ -252,11 +262,11 @@ class SiteConfiguration(SingletonModel, TimeStampedModel):
             'linea': linea,
             'referencia': referencia,
         }
-        template = (getattr(self, message_field, '') or '').strip()
+        template = (template or '').strip()
         if template:
             try:
                 message = template.format_map(values)
-            except (KeyError, ValueError, AttributeError):
+            except (KeyError, ValueError, AttributeError, IndexError):
                 message = ''
         else:
             message = ''

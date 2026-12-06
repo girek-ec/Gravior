@@ -4,6 +4,12 @@
 <link rel="stylesheet" href="{% static 'crafto/demos/gym-and-fitness/gym-and-fitness.css' %}">
 {% endblock %}
 {% block content %}
+<style>
+    #gravior-equipo-03 .grv-team-frame {overflow:hidden;position:relative;aspect-ratio:600/735;width:100%;}
+    #gravior-equipo-03 .grv-team-frame img, #gravior-equipo-03 .grv-team-lead-photo {display:block;width:100%;height:100%;object-fit:cover;}
+    #gravior-equipo-03 .grv-team-lead-frame {overflow:hidden;min-height:300px;}
+    #gravior-equipo-03 .grv-team-lead-photo {position:absolute;inset:0;}
+</style>
 <!-- EQ-01 | PORTADA: TeamPage.page_title, hero_heading, hero_image -->
 <section id="gravior-equipo-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
     <div class="container">
@@ -73,7 +79,8 @@
                         {% endif %}
                         {% if lead_member.linkedin_url %}<div class="elements-social social-icon-style-09 mt-20px"><ul class="medium-icon dark"><li><a class="linkedin" href="{{ lead_member.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de {{ lead_member.name }}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span></span></a></li></ul></div>{% endif %}
                     </div>
-                    <div class="col position-relative cover-background xs-h-400px" role="img" aria-label="Fotografía de {{ lead_member.name }}" style="background-image:url('{% if lead_member.photo %}{{ lead_member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}');">
+                    <div class="col position-relative grv-team-lead-frame xs-h-400px">
+                        <img class="grv-team-lead-photo" src="{% if lead_member.photo %}{{ lead_member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}" alt="Fotografía de {{ lead_member.name }}" style="{% if lead_member.photo %}{{ lead_member.team_crop_style }}{% endif %}">
                         <span class="fs-190 fw-700 alt-font text-white position-absolute left-minus-30px bottom-minus-50px sm-bottom-minus-40px sm-left-minus-10px">01.</span>
                     </div>
                 </div>
@@ -87,7 +94,7 @@
             {% for member in other_members %}
             <div class="col team-style-08 border-radius-6px mb-30px">
                 <figure class="mb-0 position-relative border-radius-6px overflow-hidden">
-                    <img src="{% if member.photo %}{{ member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}" alt="{% if member.photo %}{{ member.name }}{% else %}Fotografía no disponible de {{ member.name }}{% endif %}" loading="lazy" class="w-100" style="aspect-ratio:600/735;object-fit:cover;">
+                    <div class="grv-team-frame"><img src="{% if member.photo %}{{ member.photo.url }}{% else %}{% static 'gravior/team/profile-default.webp' %}{% endif %}" alt="{% if member.photo %}{{ member.name }}{% else %}Fotografía no disponible de {{ member.name }}{% endif %}" loading="lazy" class="w-100" style="{% if member.photo %}{{ member.team_crop_style }}{% endif %}"></div>
                     <figcaption class="w-100 h-100 d-flex align-items-end p-13 bg-gradient-white-dark-transparent">
                         <div class="w-100">
                             <span class="team-member-name fs-20 fw-500 alt-font text-dark-gray d-block">{{ member.name }}</span><span class="member-designation fs-15 lh-20 d-block">{{ member.position }}</span>

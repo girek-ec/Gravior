@@ -111,9 +111,9 @@ class HomePageContent(PageSEOFields, SingletonModel, TimeStampedModel):
     why_support_before = models.CharField('IN-04 · Frase de respaldo', max_length=100, default='Respaldo técnico de')
     why_support_emphasis = models.CharField('IN-04 · Texto destacado subrayado', max_length=90, default='especialistas.')
 
-    # IN-05 | Activación segura del orden manual de soluciones.
-    use_custom_solution_tabs = models.BooleanField('IN-05 · Usar pestañas elegidas manualmente', default=False,
-        help_text='Desactivado: sigue mostrando las pestañas automáticas actuales. Actívalo después de configurar hasta 5 pestañas.')
+    # IN-05 | Interruptor general de publicación. Nombre técnico conservado por compatibilidad con migraciones y fixtures.
+    use_custom_solution_tabs = models.BooleanField('IN-05 · Mostrar sección de soluciones en Inicio', default=False,
+        help_text='Activado: muestra únicamente las pestañas configuradas y habilitadas en IN-05. Desactivado o sin pestañas publicables: oculta toda la sección.')
 
     # IN-06 | Conocimiento aplicado: textos y fotografías exclusivos de Inicio.
     knowledge_label = models.CharField('IN-06 · Etiqueta superior', max_length=90,
@@ -135,12 +135,10 @@ class HomePageContent(PageSEOFields, SingletonModel, TimeStampedModel):
         default='Acompañamiento en campo')
     knowledge_card_label = models.CharField('IN-06 · Cinta inferior', max_length=90,
         default='Soporte técnico')
-    knowledge_area_1 = models.ForeignKey('calidad.QualityArea', on_delete=models.SET_NULL,
-        related_name='+', null=True, blank=True, verbose_name='IN-06 · Acordeón: área 1')
-    knowledge_area_2 = models.ForeignKey('calidad.QualityArea', on_delete=models.SET_NULL,
-        related_name='+', null=True, blank=True, verbose_name='IN-06 · Acordeón: área 2')
-    knowledge_area_3 = models.ForeignKey('calidad.QualityArea', on_delete=models.SET_NULL,
-        related_name='+', null=True, blank=True, verbose_name='IN-06 · Acordeón: área 3')
+
+    # IN-07 | Publicación del proceso de trabajo.
+    show_process_section = models.BooleanField('Mostrar sección en Inicio', default=True,
+        help_text='Desactivar para ocultar IN-07 completo. Requiere al menos una etapa activa.')
 
     # IN-08 | Equipo: encabezado, decoración y lemas de la franja.
     team_label = models.CharField('IN-08 · Etiqueta de equipo', max_length=90, default='Equipo técnico')

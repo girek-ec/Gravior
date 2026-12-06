@@ -126,13 +126,41 @@ class ProductDocumentAdmin(admin.ModelAdmin):
     list_select_related = ('product',)
 
 
-# PR-SEO · Metadatos de la página /productos/ (no de cada tarjeta).
+# PR-01–03 | Contenido general y SEO de la página en una sola ficha.
 from .models import ProductCatalogSEO
 from apps.core.admin_utils import SingletonAdminMixin
+from django.utils.html import format_html, format_html_join
+from apps.core.admin_editorial_organizado import comparar_imagen
 
 @admin.register(ProductCatalogSEO)
-class ProductCatalogSEOAdmin(SingletonAdminMixin, admin.ModelAdmin):
-    fieldsets = (('PR-SEO · Página Productos', {
-        'fields': ('seo_title', 'seo_description', 'seo_social_title', 'seo_social_description',
-                   'seo_image', 'seo_focus_x', 'seo_focus_y', 'seo_noindex'),
-    }),)
+class ProductCatalogSEOAdmin(TextosCompactosMixin, SingletonAdminMixin, admin.ModelAdmin):
+    filas_texto = {'proposal_points': 6}
+    readonly_fields = ('portada_efectiva', 'propuesta_efectiva', 'created_at', 'updated_at')
+    fieldsets = (
+        ('PR-01 · Portada', {'fields': ('page_title', 'hero_heading', 'hero_image', 'portada_efectiva'),
+         'description': 'La fotografía de esta ficha tiene prioridad. Si está vacía, se mantiene la portada del producto destacado o el respaldo STATIC.'}),
+        ('PR-02 · Propuesta de productos', {'fields': ('proposal_heading', 'proposal_points', 'propuesta_efectiva'),
+         'description': 'Personaliza hasta seis puntos. Vacío: mantiene las características automáticas y los textos de respaldo.'}),
+        ('PR-03 · Catálogo y tarjetas', {'fields': ('all_categories_label', 'featured_label', 'inquiry_button_text'),
+         'description': 'Edita las categorías, productos, características y documentos en sus administradores enlazados en la guía.'}),
+        ('SEO', {'fields': ('seo_title', 'seo_description', 'seo_social_title', 'seo_social_description', 'seo_image', 'seo_focus_x', 'seo_focus_y', 'seo_noindex')}),
+        ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
+    )
+
+    @staticmethod
+    def _destacado():
+        from .views import active_products
+        return active_products().order_by('-is_featured', 'order', 'pk').first()
+
+    @admin.display(description='Portada efectiva · catálogo sin filtro')
+    def portada_efectiva(self, obj):
+        product = self._destacado()
+        image = (obj.hero_image if obj else None) or ((product.banner_image or product.main_image) if product else None)
+        source = 'Portada general' if obj and obj.hero_image else (f'Producto: {product.name}' if image and product else 'Respaldo STATIC')
+        return format_html('<div><strong>{}</strong>{}</div>', source, comparar_imagen(image, 'gravior/products/placeholder-hero.webp', 'hero_image'))
+
+    @admin.display(description='Propuesta efectiva · catálogo sin filtro')
+    def propuesta_efectiva(self, obj):
+        from .views import resolve_proposal
+        points = resolve_proposal(obj or ProductCatalogSEO(), self._destacado())
+        return format_html('<ol>{}</ol>', format_html_join('', '<li>{}</li>', ((point,) for point in points)))

@@ -3,7 +3,7 @@ from .models import TeamMember, TeamPage
 
 
 def public_team_context():
-    members = list(TeamMember.objects.filter(is_active=True).order_by('-is_team_lead', 'order', 'pk'))
+    members = list(TeamMember.objects.filter(is_active=True, show_in_team=True).order_by('-is_team_lead', 'order', 'pk'))
     return {
         'team_page': TeamPage.get_current(),
         'team_members': members,

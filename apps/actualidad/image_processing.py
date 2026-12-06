@@ -8,7 +8,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils.text import slugify
 from PIL import Image, ImageOps, UnidentifiedImageError
-MAX_SIDE = {'main_image': 2400, 'thumbnail': 1200, 'hero_image': 2400, 'decoration_image': 1400, 'intro_image': 2100, 'proof_image': 1100}
+MAX_SIDE = {'main_image': 2400, 'hero_image': 2400}
 
 def optimize_news_upload(field_file, field_name):
     uploaded = field_file.file

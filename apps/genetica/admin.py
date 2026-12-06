@@ -11,10 +11,7 @@ from .models import (
 
 # GRAVIOR | Imágenes predeterminadas de Crafto
 DEFAULT_HERO = 'crafto/gravior/genetics/genetics-hero.webp'
-DEFAULT_INTRO_ICON = 'crafto/gravior/genetics/genetics-intro-icon.webp'
 DEFAULT_INTRO_IMAGE = 'crafto/gravior/genetics/genetics-intro-main.webp'
-DEFAULT_MAIN_IMAGE = 'crafto/gravior/genetics/genetics-line-main.webp'
-DEFAULT_FEATURE = 'crafto/gravior/genetics/genetics-feature-default.webp'
 DEFAULT_ITEM = 'crafto/gravior/genetics/genetics-item-default.webp'
 
 # Identificadores de campos: sección, tipo y número.
@@ -24,15 +21,6 @@ CODIGOS = {
         'page_title': ('GE-01-TXT-01', 'Título de la cabecera'),
         'headline': ('GE-01-TXT-02', 'Mensaje principal de la cabecera'),
         'hero_image': ('GE-01-IMG-01', 'Fotografía de cabecera'),
-        'intro_text': ('LEG-GE02-01', 'Texto anterior, respaldo de COBB500'),
-        'intro_highlight': ('LEG-GE02-02', 'Destacado anterior, respaldo de COBB500'),
-        'features_section_title': ('LEG-GE05-01', 'Título anterior, respaldo de COBB500'),
-        'features_section_description': ('LEG-GE05-02', 'Descripción anterior, respaldo de COBB500'),
-        'cta_badge': ('LEG-GE06-01', 'Etiqueta anterior del CTA'),
-        'cta_prefix': ('LEG-GE06-02', 'Inicio anterior del CTA'),
-        'cta_highlight': ('LEG-GE06-03', 'Texto anterior del enlace CTA'),
-        'cta_suffix': ('LEG-GE06-04', 'Final anterior del CTA'),
-        'cta_url': ('LEG-GE06-05', 'Enlace anterior del CTA'),
         'seo_title': ('SEO-01', 'Título SEO de la página'),
         'seo_description': ('SEO-02', 'Descripción SEO de la página'),
     },
@@ -42,10 +30,8 @@ CODIGOS = {
         'brand_name': ('GL-03', 'Nombre de la marca genética'),
         'summary': ('GE-02-TXT-01', 'Resumen mostrado encima de GE-02'),
         'description': ('GL-04', 'Descripción amplia almacenada de esta línea'),
-        'application': ('GL-05', 'Texto de aplicación o respaldo'),
-        'brand_logo': ('GE-05-LOGO-01', 'Logotipo usado en las tarjetas GE-05'),
-        'main_image': ('GL-IMG-01', 'Imagen general; diferente de la foto GE-02'),
-        'intro_icon': ('GE-02-IMG-01', 'Icono de introducción de la línea'),
+        'application': ('IN-05-TXT-01', 'Texto de la solución genética en Inicio'),
+        'brand_logo': ('GE-02-LOGO-01', 'Logotipo de la marca en GE-02 y Productos'),
         'intro_text': ('GE-02-TXT-02', 'Texto de introducción'),
         'intro_highlight': ('GE-02-TXT-03', 'Texto destacado de introducción'),
         'intro_image': ('GE-02-IMG-02', 'Fotografía central de introducción'),
@@ -53,7 +39,6 @@ CODIGOS = {
         'counter_sections_label': ('GE-02-IND-02', 'Nombre del contador de pestañas'),
         'features_section_title': ('GE-05-TXT-01', 'Título del conjunto de tarjetas'),
         'features_section_description': ('GE-05-TXT-02', 'Descripción del conjunto de tarjetas'),
-        'secondary_image': ('GE-05-IMG-01', 'Fondo alternativo de tarjetas'),
         'cta_badge': ('GE-06-TXT-01', 'Etiqueta del llamado a la acción'),
         'cta_prefix': ('GE-06-TXT-02', 'Texto antes del enlace'),
         'cta_highlight': ('GE-06-TXT-03', 'Texto que tiene el enlace'),
@@ -69,7 +54,6 @@ CODIGOS = {
         'genetic_line': ('GE-05-REF-01', 'Línea genética a la que pertenece'),
         'title': ('GE-05-TAR-01', 'Título de la tarjeta'),
         'description': ('GE-05-TAR-02', 'Descripción de la tarjeta'),
-        'image': ('GE-05-IMG-02', 'Fotografía vertical de fondo de esta característica'),
         'link_url': ('GE-05-URL-01', 'Destino del enlace de la tarjeta'),
         'order': ('GE-05-PUB-01', 'Orden de la tarjeta'),
         'is_active': ('GE-05-PUB-02', 'Publicación de la tarjeta'),
@@ -160,7 +144,7 @@ def miniatura(image, alto=45):
         url, image.name, url, alto
     )
 
-# GE-05 | Miniatura MEDIA compacta, sin respaldo
+# GRAVIOR | Miniatura MEDIA compacta, sin respaldo
 # Las rutas largas se parten para no desbordar otros apartados del administrador.
 def vista_imagen_caracteristica(image, alto=100):
     if not image or not getattr(image, 'name', ''):
@@ -223,14 +207,6 @@ class GeneticsPageAdmin(CamposCodificadosMixin, SingletonAdminMixin, admin.Model
         ('GE-01 · Cabecera', {
             'fields': ('page_title', 'headline', 'hero_image', 'hero_comparacion')
         }),
-        ('LEG · Textos anteriores de COBB500', {
-            'classes': ('collapse',),
-            'fields': (
-                'intro_text', 'intro_highlight', 'features_section_title',
-                'features_section_description', 'cta_badge', 'cta_prefix',
-                'cta_highlight', 'cta_suffix', 'cta_url',
-            )
-        }),
         ('SEO', {
             'classes': ('collapse',),
             'fields': ('seo_title', 'seo_description')
@@ -248,20 +224,12 @@ class GeneticsPageAdmin(CamposCodificadosMixin, SingletonAdminMixin, admin.Model
             DEFAULT_HERO, 'GE-01-IMG-01', 150
         )
 
-# GE-05 | Características: fotografía propia, sin icono individual
+# GE-05 | Tarjetas de texto, sin fotografías ni iconos personalizados.
 class GeneticFeatureInline(CamposCodificadosMixin, admin.StackedInline):
     model = GeneticFeature
     extra = 0
     show_change_link = True
-    readonly_fields = ('imagen_subida_preview',)
-    fields = (
-        'title', 'description', 'image', 'imagen_subida_preview',
-        'link_url', ('order', 'is_active'),
-    )
-
-    @admin.display(description='GE-05-IMG-02 · Imagen subida [GeneticFeature.image]')
-    def imagen_subida_preview(self, obj):
-        return vista_imagen_caracteristica(obj.image if obj else None, 120)
+    fields = ('title', 'description', 'link_url', ('order', 'is_active'))
 
 # GE-03 | Documentos técnicos: formulario vertical sin tabla desbordada
 class GeneticDocumentInline(CamposCodificadosMixin, admin.StackedInline):
@@ -273,142 +241,55 @@ class GeneticDocumentInline(CamposCodificadosMixin, admin.StackedInline):
 # GE-02 / GE-05 / GE-06 | Líneas genéticas
 @admin.register(GeneticLine)
 class GeneticLineAdmin(CamposCodificadosMixin, admin.ModelAdmin):
-    list_display = (
-        'name', 'logo_lista', 'principal_lista', 'icono_lista',
-        'intro_lista', 'fondo_lista', 'brand_name',
-        'is_featured', 'order', 'is_active',
-    )
+    list_display = ('name', 'logo_lista', 'intro_lista', 'brand_name', 'order', 'is_active')
     list_display_links = ('name',)
-    list_editable = ('is_featured', 'order', 'is_active')
-    list_filter = ('is_active', 'is_featured', 'brand_name')
+    list_editable = ('order', 'is_active')
+    list_filter = ('is_active', 'brand_name')
     search_fields = ('name', 'brand_name', 'summary', 'description')
     prepopulated_fields = {'slug': ('name',)}
-    readonly_fields = (
-        'logo_comparacion', 'principal_comparacion',
-        'icono_comparacion', 'intro_comparacion',
-        'fondo_comparacion', 'created_at', 'updated_at',
-    )
+    readonly_fields = ('logo_comparacion', 'intro_comparacion', 'created_at', 'updated_at')
     inlines = (GeneticFeatureInline, GeneticDocumentInline)
     fieldsets = (
-        ('GL · Datos generales', {'fields': (
-            'name', 'slug', 'brand_name',
-            'summary', 'description', 'application',
-        )}),
-        ('GE-05-LOGO-01 · Logotipo de marca', {
-            'fields': ('brand_logo', 'logo_comparacion')
-        }),
-        ('GL-IMG-01 · Imagen principal general', {
-            'fields': ('main_image', 'principal_comparacion')
-        }),
-        ('GE-02 · Introducción e indicadores', {'fields': (
-            'intro_icon', 'icono_comparacion',
-            'intro_text', 'intro_highlight',
-            'intro_image', 'intro_comparacion',
-            'counter_documents_label', 'counter_sections_label',
-        )}),
-        ('GE-05 · Características por línea', {'fields': (
-            'features_section_title', 'features_section_description',
-            'secondary_image', 'fondo_comparacion',
-        )}),
-        ('GE-06 · Llamado a la acción', {'fields': (
-            'cta_badge', 'cta_prefix', 'cta_highlight',
-            'cta_suffix', 'cta_url',
-        )}),
-        ('Publicación', {'fields': ('is_featured', 'order', 'is_active')}),
-        ('SEO', {'classes': ('collapse',), 'fields': (
-            'seo_title', 'seo_description',
-        )}),
-        ('Registro', {'classes': ('collapse',), 'fields': (
-            'created_at', 'updated_at',
-        )}),
+        ('GE-02 · Identidad y resumen', {'fields': ('name', 'slug', 'brand_name', 'summary', 'brand_logo', 'logo_comparacion')}),
+        ('GE-02 · Introducción e indicadores', {'fields': ('intro_text', 'intro_highlight', 'intro_image', 'intro_comparacion', 'counter_documents_label', 'counter_sections_label')}),
+        ('GE-05 · Características por línea', {'fields': ('features_section_title', 'features_section_description')}),
+        ('GE-06 · Llamado a la acción', {'fields': ('cta_badge', 'cta_prefix', 'cta_highlight', 'cta_suffix', 'cta_url')}),
+        ('IN-05 · Solución en Inicio', {'fields': ('application',), 'description': 'Se usa si una pestaña de Inicio referencia esta línea y no tiene texto personalizado.'}),
+        ('Publicación', {'fields': ('order', 'is_active')}),
+        ('Datos internos · pendientes de auditoría global', {'classes': ('collapse',), 'fields': ('description', 'is_featured', 'seo_title', 'seo_description'), 'description': 'No se muestran directamente en el HTML actual de Genética. Se conservan hasta comprobar todas las dependencias del proyecto.'}),
+        ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
     )
 
-    @admin.display(description='GE-05 · Marca')
+    @admin.display(description='GE-02 · Marca')
     def logo_lista(self, obj):
         return miniatura(obj.brand_logo)
-
-    @admin.display(description='GL · Principal')
-    def principal_lista(self, obj):
-        return miniatura(obj.main_image)
-
-    @admin.display(description='GE-02 · Icono')
-    def icono_lista(self, obj):
-        return miniatura(obj.intro_icon, 36)
 
     @admin.display(description='GE-02 · Imagen')
     def intro_lista(self, obj):
         return miniatura(obj.intro_image)
 
-    @admin.display(description='GE-05 · Fondo')
-    def fondo_lista(self, obj):
-        return miniatura(obj.secondary_image)
-
-    @admin.display(description='GE-05-LOGO-01 · Logotipo cargado [GeneticLine.brand_logo]')
+    @admin.display(description='GE-02-LOGO-01 · Logotipo cargado [GeneticLine.brand_logo]')
     def logo_comparacion(self, obj):
-        if not obj or not obj.brand_logo:
-            return 'Sin logotipo cargado'
-        return vista_imagen_caracteristica(obj.brand_logo, 110)
-
-    @admin.display(description='GL-IMG-01 · Miniaturas')
-    def principal_comparacion(self, obj):
-        return comparar(
-            obj.main_image if obj else None,
-            DEFAULT_MAIN_IMAGE, 'GL-IMG-01'
-        )
-
-    @admin.display(description='GE-02-IMG-01 · Miniaturas')
-    def icono_comparacion(self, obj):
-        return comparar(
-            obj.intro_icon if obj else None,
-            DEFAULT_INTRO_ICON, 'GE-02-IMG-01'
-        )
+        return vista_imagen_caracteristica(obj.brand_logo if obj else None, 110)
 
     @admin.display(description='GE-02-IMG-02 · Miniaturas')
     def intro_comparacion(self, obj):
-        return comparar(
-            obj.intro_image if obj else None,
-            DEFAULT_INTRO_IMAGE, 'GE-02-IMG-02', 145
-        )
+        return comparar(obj.intro_image if obj else None, DEFAULT_INTRO_IMAGE, 'GE-02-IMG-02', 145)
 
-    @admin.display(description='GE-05-IMG-01 · Miniaturas')
-    def fondo_comparacion(self, obj):
-        return comparar(
-            obj.secondary_image if obj else None,
-            DEFAULT_FEATURE, 'GE-05-IMG-01', 145
-        )
-
-# GE-05 | Características genéticas: imagen en listado y formulario
+# GE-05 | Tarjetas de texto.
 @admin.register(GeneticFeature)
 class GeneticFeatureAdmin(CamposCodificadosMixin, admin.ModelAdmin):
-    list_display = ('imagen_lista', 'title', 'genetic_line', 'order', 'is_active')
-    list_display_links = ('imagen_lista', 'title')
+    list_display = ('title', 'genetic_line', 'order', 'is_active')
     list_editable = ('order', 'is_active')
     list_filter = ('is_active', 'genetic_line')
     search_fields = ('title', 'description')
     list_select_related = ('genetic_line',)
-    readonly_fields = ('imagen_subida_preview', 'created_at', 'updated_at')
+    readonly_fields = ('created_at', 'updated_at')
     fieldsets = (
-        ('GE-05 · Característica genética', {
-            'fields': ('genetic_line', 'title', 'description'),
-        }),
-        ('GE-05-IMG-02 · Fotografía de fondo', {
-            'fields': ('image', 'imagen_subida_preview'),
-        }),
-        ('GE-05 · Enlace', {'fields': ('link_url',)}),
+        ('GE-05 · Característica genética', {'fields': ('genetic_line', 'title', 'description', 'link_url')}),
         ('Publicación', {'fields': ('order', 'is_active')}),
-        ('Registro', {
-            'classes': ('collapse',),
-            'fields': ('created_at', 'updated_at'),
-        }),
+        ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
     )
-
-    @admin.display(description='GE-05-IMG-02 · Foto [GeneticFeature.image]')
-    def imagen_lista(self, obj):
-        return miniatura(obj.image, 65)
-
-    @admin.display(description='GE-05-IMG-02 · Imagen subida [GeneticFeature.image]')
-    def imagen_subida_preview(self, obj):
-        return vista_imagen_caracteristica(obj.image if obj else None, 170)
 
 # GE-03 | Documentos técnicos
 @admin.register(GeneticDocument)

@@ -23,8 +23,8 @@ PAGINAS = {
         ('IN-03', 'Sobre GRAVIOR', ('inicio.HomePageContent', 'empresa.AboutPage')),
         ('IN-04', 'Por qué GRAVIOR · diferenciales e indicadores', ('inicio.HomePageContent', 'inicio.Differential', 'inicio.Statistic')),
         ('IN-05', 'Soluciones y pestañas', ('inicio.HomePageContent', 'inicio.HomeSolutionTab', 'genetica.GeneticLine', 'productos.Product', 'calidad.QualityArea')),
-        ('IN-06', 'Conocimiento aplicado', ('inicio.HomePageContent', 'calidad.QualityArea')),
-        ('IN-07', 'Proceso de trabajo', ('inicio.ProcessStep',)),
+        ('IN-06', 'Conocimiento aplicado', ('inicio.HomePageContent',)),
+        ('IN-07', 'Proceso de trabajo y contacto comercial', ('inicio.HomePageContent', 'inicio.ProcessStep', 'core.CallToAction')),
         ('IN-08', 'Equipo técnico destacado', ('inicio.HomePageContent', 'equipo.TeamMember')),
         ('IN-09', 'Testimonios autorizados', ('inicio.HomePageContent', 'inicio.HomeTestimonial')),
     ),
@@ -33,11 +33,12 @@ PAGINAS = {
         ('NO-02', 'Nuestra visión · dos fotografías y propuesta', ('empresa.AboutPage',)),
         ('NO-03', 'Propósito institucional', ('empresa.AboutPage',)),
         ('NO-04', 'Lo que hacemos · valores corporativos', ('empresa.AboutPage', 'empresa.CorporateValue')),
-        ('NO-05', 'Por qué GRAVIOR · diferenciales', ('empresa.AboutPage', 'inicio.Differential')),
+        ('NO-05', 'Por qué GRAVIOR · diferenciales y contacto', ('empresa.AboutPage', 'inicio.Differential', 'core.CallToAction')),
+        ('NO-06', 'Marcas del Grupo GRAVIOR', ('empresa.AboutPage', 'empresa.GroupBrand')),
     ),
     'genetica.GeneticsPage': (
         ('GE-01', 'Cabecera', ('genetica.GeneticsPage',)),
-        ('GE-02', 'Introducción por línea genética', ('genetica.GeneticLine', 'genetica.GeneticsPage')),
+        ('GE-02', 'Introducción por línea genética', ('genetica.GeneticLine',)),
         ('GE-03', 'Pestañas, fichas y documentación técnica', ('genetica.GeneticTechnicalSection', 'genetica.GeneticTechnicalItem', 'genetica.GeneticDocument')),
         ('GE-05', 'Características por línea', ('genetica.GeneticLine', 'genetica.GeneticFeature')),
         ('GE-06', 'Llamado a la acción por línea', ('genetica.GeneticLine',)),
@@ -47,10 +48,10 @@ PAGINAS = {
         ('CA-02', 'Nuestro compromiso · presentación y respaldo', ('calidad.QualityPage',)),
         ('CA-03', 'Áreas de calidad y bioseguridad', ('calidad.QualityPage', 'calidad.QualityArea')),
     ),
-    'productos.Product': (
-        ('PR-01', 'Portada · imagen del producto destacado', ('productos.Product',)),
-        ('PR-02', 'Propuesta · textos fijos y características del destacado', ('productos.ProductFeature', 'productos.Product')),
-        ('PR-03', 'Categorías y tarjetas de productos', ('productos.ProductCategory', 'productos.Product', 'productos.ProductFeature', 'productos.ProductDocument', 'genetica.GeneticLine')),
+    'productos.ProductCatalogSEO': (
+        ('PR-01', 'Portada general y respaldo del producto destacado', ('productos.ProductCatalogSEO', 'productos.Product')),
+        ('PR-02', 'Propuesta general y características del destacado', ('productos.ProductCatalogSEO', 'productos.ProductFeature')),
+        ('PR-03', 'Categorías, tarjetas y etiquetas', ('productos.ProductCatalogSEO', 'productos.ProductCategory', 'productos.Product', 'productos.ProductFeature', 'productos.ProductDocument', 'genetica.GeneticLine')),
     ),
     'infraestructura.FacilityPage': (
         ('IN-01', 'Portada de instalaciones', ('infraestructura.FacilityPage',)),
@@ -72,7 +73,7 @@ PAGINAS = {
     ),
     'actualidad.NewsPage': (
         ('AC-01', 'Portada', ('actualidad.NewsPage',)),
-        ('AC-02', 'Documentos PDF y portadas', ('actualidad.PDFDocument',)),
+        ('AC-02', 'Biblioteca documental · encabezado y documentos PDF', ('actualidad.NewsPage', 'actualidad.PDFDocument')),
         ('AC-03', 'Noticias, categorías y publicaciones', ('actualidad.NewsPage', 'actualidad.PostCategory', 'actualidad.Post')),
     ),
     'contacto.ContactPage': (
@@ -109,19 +110,17 @@ RESPALDOS = {
     'empresa.AboutPage': {
         'main_image': 'crafto/gravior/about/about-main.webp',
         'secondary_image': 'crafto/gravior/about/about-secondary.webp',
+        'purpose_graphic_image': 'crafto/gravior/about/about-purpose-graphic.webp',
+        'purpose_decoration_image': 'gravior/graviorfavicon.png',
         'why_image': 'crafto/gravior/about/pollito.png',
-        'team_banner_image': 'crafto/gravior/about/about-team-banner.webp',
     },
     'empresa.CorporateValue': {'image': 'crafto/gravior/home/pollo.webp'},
     'genetica.GeneticsPage': {
         'hero_image': 'crafto/gravior/genetics/genetics-hero.webp',
-        'intro_image': 'crafto/gravior/genetics/genetics-intro-main.webp',
     },
     'genetica.GeneticLine': {
         'intro_image': 'crafto/gravior/genetics/genetics-intro-main.webp',
-        'secondary_image': 'crafto/gravior/genetics/genetics-feature-default.webp',
     },
-    'genetica.GeneticFeature': {'image': 'crafto/gravior/genetics/genetics-feature-default.webp'},
     'genetica.GeneticTechnicalItem': {'image': 'crafto/gravior/genetics/genetics-item-default.webp'},
     'calidad.QualityPage': {
         'main_image': 'crafto/gravior/quality/placeholder-hero.webp',
@@ -130,6 +129,7 @@ RESPALDOS = {
         'proof_image': 'crafto/gravior/genetics/bio.webp',
     },
     'calidad.QualityArea': {'image': 'crafto/gravior/quality/placeholder-card.webp'},
+    'productos.ProductCatalogSEO': {'hero_image': 'gravior/products/placeholder-hero.webp'},
     'productos.Product': {
         'banner_image': 'gravior/products/placeholder-hero.webp',
         'main_image': 'gravior/products/placeholder-hero.webp',
@@ -161,13 +161,8 @@ RESPALDOS = {
         'intro_image': 'gravior/partners/intro-default.webp',
         'proof_image': 'gravior/partners/proof-default.webp',
     },
-    'actualidad.NewsPage': {
-        'hero_image': 'gravior/news/hero-default.webp',
-        'decoration_image': 'gravior/news/decoration-default.webp',
-        'intro_image': 'gravior/news/intro-default.webp',
-        'proof_image': 'gravior/news/proof-default.webp',
-    },
-    'actualidad.Post': {'thumbnail': 'gravior/news/card-default.webp', 'main_image': 'gravior/news/card-default.webp'},
+    'actualidad.NewsPage': {'hero_image': 'gravior/news/hero-default.webp'},
+    'actualidad.Post': {'main_image': 'gravior/news/card-default.webp'},
     'contacto.ContactPage': {
         'hero_image': 'gravior/contact/hero-default.webp',
         'section_background_image': 'gravior/contact/banner-default.webp',
@@ -188,7 +183,7 @@ SECCION_POR_MODELO = {
     'inicio.HeroSlide':'IN-01', 'inicio.Differential':'IN-04',
     'inicio.Statistic':'IN-04', 'inicio.ProcessStep':'IN-07',
     'inicio.HomeSolutionTab':'IN-05', 'inicio.HomeTestimonial':'IN-09',
-    'empresa.CorporateValue':'NO-04',
+    'empresa.CorporateValue':'NO-04', 'empresa.GroupBrand':'NO-06',
     'genetica.GeneticLine':'GE-02', 'genetica.GeneticFeature':'GE-05',
     'genetica.GeneticDocument':'GE-03', 'genetica.GeneticTechnicalSection':'GE-03',
     'genetica.GeneticTechnicalItem':'GE-03',
@@ -210,7 +205,7 @@ PREFIJO_HTML = {
     'empresa.AboutPage':'gravior-nosotros-',
     'genetica.GeneticsPage':'gravior-genetica-',
     'calidad.QualityPage':'gravior-calidad-',
-    'productos.Product':'gravior-productos-',
+    'productos.ProductCatalogSEO':'gravior-productos-',
     'infraestructura.FacilityPage':'gravior-instalaciones-',
     'equipo.TeamPage':'gravior-equipo-',
     'aliados.PartnerPage':'gravior-aliados-',
@@ -319,13 +314,15 @@ class SeccionesAdminMixin:
                 if not isinstance(f, models.ImageField):
                     continue
                 nombre = f.name
+                if modelo == 'actualidad.Post' and nombre == 'main_image':
+                    continue  # El editor muestra los dos encuadres y sus respaldos.
                 if nombre == 'seo_image':
                     continue  # SEO muestra origen MEDIA/STATIC y resultado social en su propia caja.
                 fallback = RESPALDOS.get(modelo, {}).get(nombre, '')
 
-                def mostrar(obj, _nombre=nombre, _fallback=fallback):
+                def mostrar(obj, _nombre=nombre, _fallback=fallback, _modelo=modelo):
                     return comparar_imagen(getattr(obj, _nombre, None) if obj else None,
-                                           _fallback, campo=_nombre)
+                                           _fallback, campo='logo' if _modelo == 'empresa.GroupBrand' and _nombre == 'image' else _nombre)
                 mostrar.__name__ = f'comparar_{nombre}_gravior'
                 mostrar.short_description = f'Miniaturas MEDIA / STATIC [{self.model.__name__}.{nombre}]'
                 result[nombre] = mostrar

@@ -1,0 +1,14 @@
+/* GRAVIOR | Editor compartido de fotografía de Equipo y Actualidad. */
+#grv-crop-editor {width:100%;max-width:760px;}
+#grv-crop-editor .grv-crop-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;}
+#grv-crop-editor .grv-crop-frame {overflow:hidden;border:1px solid var(--border-color,#ddd);border-radius:6px;margin:8px 0;background:var(--darkened-bg,#eee);}
+#grv-crop-editor .grv-crop-vertical {width:min(100%,220px);aspect-ratio:600/735;}
+#grv-crop-editor .grv-crop-horizontal {width:100%;max-width:360px;aspect-ratio:3/2;}
+#grv-crop-editor img {display:block;width:100%;height:100%;max-width:none;object-fit:cover;}
+#grv-crop-editor button {cursor:pointer;padding:5px 8px;border:1px solid var(--border-color,#aaa);border-radius:4px;background:var(--body-bg,#fff);color:var(--body-fg,#222);}
+.app-equipo.model-teammember input[type=range], .app-actualidad.model-post input[type=range] {width:min(100%,320px);accent-color:#882920;}
+.grv-crop-value {min-width:42px;display:inline-block;align-self:center;font-variant-numeric:tabular-nums;}
+@media(max-width:700px){#grv-crop-editor .grv-crop-grid {grid-template-columns:minmax(0,1fr);}}
+
+#grv-crop-editor .grv-crop-square {width:min(100%,260px);aspect-ratio:1/1;}
+#grv-crop-editor .grv-crop-panoramic {width:100%;max-width:400px;aspect-ratio:16/9;}

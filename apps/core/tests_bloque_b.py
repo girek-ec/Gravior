@@ -57,10 +57,11 @@ class SeedBloqueBTests(TempMediaMixin, TestCase):
                       'team_button_text', 'seo_title', 'seo_description'):
             self.assertTrue(getattr(about, field), field)
         genetics_page = GeneticsPage.objects.get()
-        for field in ('page_title', 'headline', 'intro_text', 'intro_highlight', 'counter_documents_label',
-                      'counter_sections_label', 'cta_badge', 'cta_prefix',
-                      'cta_highlight', 'cta_suffix', 'cta_url', 'seo_title', 'seo_description'):
+        for field in ('page_title', 'headline', 'seo_title', 'seo_description'):
             self.assertTrue(getattr(genetics_page, field), field)
+        line = GeneticLine.objects.get(brand_name='Cobb')
+        for field in ('intro_text', 'intro_highlight', 'counter_documents_label', 'counter_sections_label', 'cta_badge', 'cta_prefix', 'cta_highlight', 'cta_suffix', 'cta_url', 'features_section_title', 'features_section_description'):
+            self.assertTrue(getattr(line, field), field)
         page = QualityPage.objects.get()
         for field in ('page_title', 'intro', 'description', 'quality_commitment', 'biosecurity_approach',
                       'cta_text', 'cta_url', 'seo_title', 'seo_description'):
@@ -85,7 +86,7 @@ class SeedBloqueBTests(TempMediaMixin, TestCase):
         line = GeneticLine.objects.get(name='Cobb500')
         line.name = 'Nombre editado'
         line.save()
-        GeneticFeature.objects.filter(title='Uniformidad').update(icon_class='')
+        GeneticFeature.objects.filter(title='Uniformidad').update(description='')
         QualityStep.objects.filter(title='Ventilación').update(number='')
 
         self.seed()
@@ -98,7 +99,7 @@ class SeedBloqueBTests(TempMediaMixin, TestCase):
         self.assertEqual(about.vision, 'Visión del cliente')
         self.assertEqual(QualityStep.objects.get(title='Ventilación').number, '02')
         self.assertIn('work_description', output)
-        self.assertEqual(GeneticFeature.objects.get(title='Uniformidad').icon_class, 'bi bi-patch-check-fill')
+        self.assertTrue(GeneticFeature.objects.get(title='Uniformidad').description)
         self.assertEqual(GeneticLine.objects.count(), 1)
         self.assertIn('No había campos vacíos', self.seed('--fill-blanks'))
 
@@ -223,7 +224,8 @@ class BlockBViewsTests(TempMediaMixin, TestCase):
         self.assertEqual(GeneticDocument.objects.filter(genetic_line__name='Cobb500', is_active=True).count(), 4)
         self.assertEqual(GeneticTechnicalSection.objects.filter(is_active=True).count(), 7)
         self.assertEqual(GeneticTechnicalItem.objects.filter(is_active=True).count(), 28)
-        self.assertContains(response, 'interactive-banner-style-04')
+        self.assertContains(response, '<article class="ge05-feature-card ')
+        self.assertNotContains(response, 'interactive-banner-style-04')
         self.assertContains(response, 'Características de la genética')
         self.assertContains(response, 'Eficiencia productiva')
         self.assertContains(response, '.pdf')
@@ -233,10 +235,29 @@ class BlockBViewsTests(TempMediaMixin, TestCase):
         self.assertContains(response, QualityArea.objects.filter(is_active=True).first().name)
         self.assertContains(response, 'interactive-banner-style-04')
 
+        from apps.inicio.models import HomePageContent, HomeSolutionTab
+
+        home = HomePageContent.get_current()
+        home.use_custom_solution_tabs = True
+        home.save()
+
+        # Configurar manualmente las pestañas de IN-05.
+        HomeSolutionTab.objects.create(
+            genetic_line=GeneticLine.objects.get(name='Cobb500'),
+            order=1, is_active=True
+        )
+        for order, area in enumerate(QualityArea.objects.filter(
+                is_active=True).order_by('order', 'pk')[:4], start=2):
+            HomeSolutionTab.objects.create(
+                quality_area=area, order=order, is_active=True
+            )
+
         response = self.client.get('/')
         self.assertContains(response, about.company_description)
         self.assertContains(response, 'id="tab_eight5"')
-        self.assertContains(response, 'accordion-style-07-03')
+        self.assertContains(response, 'id="gravior-inicio-06"')
+        self.assertNotContains(response, 'id="accordion-style-07"')
+        self.assertEqual(len(response.context['solution_tabs']), 5)
 
     def test_inactive_elements_and_optional_fields(self):
         self.seed()

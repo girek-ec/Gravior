@@ -1,4 +1,6 @@
 from apps.core.seo_fields import PageSEOFields
+from django.core.exceptions import ValidationError
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -13,7 +15,7 @@ PRIVATE_DATA_HELP = 'Solo si la persona autorizó publicarlo. Si se deja vacío 
 class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     """Integrante que se muestra públicamente. No publicar nombres, cargos ni datos personales sin aprobación."""
 
-    IMAGE_FIELDS = ('photo',)
+    IMAGE_FIELDS = ('photo', 'contact_photo')
 
     name = models.CharField('nombre', max_length=120)
     slug = models.SlugField('identificador', max_length=140, unique=True, blank=True,
@@ -27,6 +29,21 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
     email = models.EmailField('correo', blank=True, help_text=PRIVATE_DATA_HELP)
     phone = models.CharField('teléfono', max_length=30, blank=True, validators=[validate_phone], help_text=PRIVATE_DATA_HELP)
     linkedin_url = models.URLField('perfil de LinkedIn', max_length=300, blank=True, help_text=PRIVATE_DATA_HELP)
+    department = models.ForeignKey('TeamDepartment', verbose_name='departamento', on_delete=models.SET_NULL, null=True, blank=True, related_name='members')
+    contact_photo = models.ImageField('fotografía horizontal para Contacto', upload_to='team/contact/', blank=True, help_text='Opcional. Solo fotos autorizadas.')
+    contact_use_separate_photo = models.BooleanField('usar fotografía horizontal alternativa', default=False)
+    team_focus_x = models.PositiveSmallIntegerField('Equipo · posición horizontal (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    team_focus_y = models.PositiveSmallIntegerField('Equipo · posición vertical (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    team_zoom = models.PositiveSmallIntegerField('Equipo · zoom (%)', default=100, validators=[MinValueValidator(100), MaxValueValidator(200)])
+    contact_focus_x = models.PositiveSmallIntegerField('Contacto · posición horizontal (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    contact_focus_y = models.PositiveSmallIntegerField('Contacto · posición vertical (%)', default=50, validators=[MinValueValidator(0), MaxValueValidator(100)])
+    contact_zoom = models.PositiveSmallIntegerField('Contacto · zoom (%)', default=100, validators=[MinValueValidator(100), MaxValueValidator(200)])
+    whatsapp = models.CharField('WhatsApp', max_length=30, blank=True, validators=[validate_phone], help_text='Con código de país. Solo si se autoriza su publicación.')
+    show_in_team = models.BooleanField('mostrar en Equipo', default=True)
+    show_in_contact = models.BooleanField('habilitar como responsable de Contacto', default=False, help_text='Autoriza mostrar la información de contacto del integrante seleccionado como responsable de su departamento.')
+    contact_show_email = models.BooleanField('mostrar correo en Contacto', default=True)
+    contact_show_phone = models.BooleanField('mostrar teléfono en Contacto', default=True)
+    contact_show_whatsapp = models.BooleanField('mostrar WhatsApp en Contacto', default=True)
     is_featured = models.BooleanField('mostrar en Inicio', default=False)
     is_team_lead = models.BooleanField('perfil principal de Equipo', default=False, help_text='Se elige el primer integrante activo marcado; si ninguno está marcado, se utiliza el primero según el orden. No afecta Inicio.')
     order = models.PositiveIntegerField('orden', default=0)
@@ -41,9 +58,70 @@ class TeamMember(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
         return self.name
 
     @property
+    def contact_image(self):
+        if self.contact_use_separate_photo and self.contact_photo:
+            return self.contact_photo
+        return self.photo or self.contact_photo
+
+    @staticmethod
+    def _crop_style(x, y, zoom):
+        # Numeric values only; clamping also protects legacy/bulk updates.
+        x, y = (max(0, min(100, int(v))) for v in (x, y))
+        zoom = max(100, min(200, int(zoom))) / 100
+        return f'object-position:{x}% {y}%;transform-origin:{x}% {y}%;transform:scale({zoom:.2f});'
+
+    @property
+    def team_crop_style(self):
+        return self._crop_style(self.team_focus_x, self.team_focus_y, self.team_zoom)
+
+    @property
+    def contact_crop_style(self):
+        return self._crop_style(self.contact_focus_x, self.contact_focus_y, self.contact_zoom)
+
+    @property
     def phone_link(self):
         digits = ''.join(ch for ch in self.phone if ch.isdigit())
         return ('+' + digits if self.phone.strip().startswith('+') else digits) if digits else ''
+
+
+class TeamDepartment(TeamImageMixin, SlugFromNameMixin, TimeStampedModel):
+    """Departamento dinámico de Equipo y canal institucional de atención."""
+    IMAGE_FIELDS = ('photo',)
+    name = models.CharField('nombre del departamento', max_length=120)
+    slug = models.SlugField('identificador', max_length=140, unique=True, blank=True, help_text='Mantener ventas e informacion para los enlaces corporativos existentes.')
+    heading = models.CharField('título para Contacto', max_length=140, blank=True)
+    description = models.TextField('descripción para Contacto', max_length=500, blank=True)
+    photo = models.ImageField('fotografía horizontal del departamento', upload_to='team/departments/', blank=True)
+    responsible = models.ForeignKey('TeamMember', verbose_name='responsable principal', on_delete=models.SET_NULL, null=True, blank=True, related_name='responsible_departments', help_text='Opcional. Debe pertenecer a este departamento y estar habilitado para Contacto.')
+    corporate_email = models.ForeignKey('core.CorporateEmail', verbose_name='correo institucional del departamento', on_delete=models.SET_NULL, null=True, blank=True, related_name='team_departments')
+    phone = models.CharField('teléfono institucional', max_length=30, blank=True, validators=[validate_phone], help_text='Opcional. No se usa el teléfono de otro departamento.')
+    whatsapp = models.CharField('WhatsApp institucional', max_length=30, blank=True, validators=[validate_phone], help_text='Con código de país. Opcional.')
+    whatsapp_message = models.CharField('mensaje inicial de WhatsApp', max_length=500, blank=True, help_text='Variables disponibles: {departamento}, {seccion}, {producto}, {linea}, {referencia}.')
+    show_email = models.BooleanField('mostrar correo', default=True)
+    show_phone = models.BooleanField('mostrar teléfono y botón Llamar', default=True)
+    show_whatsapp = models.BooleanField('mostrar WhatsApp y botón en Contacto', default=True)
+    show_in_contact = models.BooleanField('mostrar departamento en Contacto', default=True)
+    order = models.PositiveIntegerField('orden', default=0)
+    is_active = models.BooleanField('activo', default=True)
+
+    class Meta:
+        verbose_name = 'departamento'
+        verbose_name_plural = 'departamentos'
+        ordering = ['order', 'pk']
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        super().clean()
+        if self.pk:
+            previous = type(self).objects.filter(pk=self.pk).values_list('slug', flat=True).first()
+            if previous in ('ventas', 'informacion') and self.slug != previous:
+                raise ValidationError({'slug': 'Este identificador se utiliza en los enlaces corporativos y debe conservarse.'})
+        if self.responsible_id:
+            member = self.responsible
+            if not self.pk or member.department_id != self.pk or not member.is_active or not member.show_in_contact:
+                raise ValidationError({'responsible': 'Selecciona un integrante activo de este departamento, habilitado para Contacto.'})
 
 
 class TeamPage(PageSEOFields, TeamImageMixin, TimeStampedModel):
@@ -79,6 +157,7 @@ class TeamPage(PageSEOFields, TeamImageMixin, TimeStampedModel):
         return obj
 
 
+@receiver(post_delete, sender=TeamDepartment)
 @receiver(post_delete, sender=TeamMember)
 @receiver(post_delete, sender=TeamPage)
 def delete_team_images_after_record_deletion(sender, instance, **kwargs):

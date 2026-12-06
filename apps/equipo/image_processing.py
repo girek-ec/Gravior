@@ -11,7 +11,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils.text import slugify
 
-IMAGE_SIZE = {'photo': 1600, 'hero_image': 2400, 'intro_decoration_image': 1400, 'intro_round_image': 700, 'section_decoration_image': 1800}
+IMAGE_SIZE = {'photo': 1600, 'contact_photo': 1800, 'hero_image': 2400, 'intro_decoration_image': 1400, 'intro_round_image': 700, 'section_decoration_image': 1800}
 
 
 def optimize_team_upload(field_file, field_name):

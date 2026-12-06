@@ -17,7 +17,6 @@ from apps.contacto.models import ContactReason
 from apps.core.seeding import SeedCommand
 
 MAIN_IMAGE_SIZE = (1600, 920)
-THUMBNAIL_SIZE = (600, 430)
 AUTHOR = 'Equipo GRAVIOR'
 
 POST_CATEGORIES = [
@@ -100,7 +99,7 @@ class Command(SeedCommand):
                 'is_featured': i < 3,
                 'seo_title': f'{title} | GRAVIOR'[:70],
                 'seo_description': excerpt,
-                'images': {'main_image': (image, MAIN_IMAGE_SIZE), 'thumbnail': (image, THUMBNAIL_SIZE)},
+                'images': {'main_image': (image, MAIN_IMAGE_SIZE)},
             })
         for category_name, rows in rows_by_category.items():
             category = categories.get(category_name)

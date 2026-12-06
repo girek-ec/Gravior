@@ -85,13 +85,14 @@ def auto_texts(key, obj=None, config=None):
         desc = _first(obj, ('company_description', 'intro', 'value_proposition'))
     elif key == 'genetica':
         title = _first(obj, ('headline', 'page_title')) or title
-        desc = ' '.join(x for x in (_first(obj, ('intro_text',)), _first(obj, ('intro_highlight',))) if x)
+        line = apps.get_model('genetica', 'GeneticLine').objects.filter(is_active=True, technical_sections__is_active=True).order_by('order', 'pk').distinct().first()
+        desc = _first(line, ('summary',)) or ' '.join(x for x in (_first(line, ('intro_text',)), _first(line, ('intro_highlight',))) if x)
     elif key == 'calidad':
         title = _first(obj, ('page_title','intro_heading')) or title
         desc = _first(obj, ('description', 'intro', 'quality_commitment'))
     elif key == 'productos':
-        product = apps.get_model('productos', 'Product').objects.filter(is_active=True).order_by('-is_featured','order','pk').first()
-        title = _first(obj, ('page_title',)) or title
+        product = apps.get_model('productos', 'Product').objects.filter(is_active=True, category__is_active=True).order_by('-is_featured','order','pk').first()
+        title = _first(obj, ('hero_heading', 'page_title')) or title
         desc = _first(product, ('summary',)) or _first(config, ('short_description',))
     elif key == 'instalaciones':
         title = _first(obj, ('hero_heading','page_title')) or title
@@ -99,9 +100,12 @@ def auto_texts(key, obj=None, config=None):
     elif key == 'equipo':
         title = _first(obj, ('hero_heading','page_title')) or title
         desc = _first(obj, ('intro_callout_description', 'intro_heading'))
-    elif key in ('aliados','actualidad'):
+    elif key == 'aliados':
         title = _first(obj, ('hero_heading','page_title')) or title
         desc = _first(obj, ('intro_description','cards_description'))
+    elif key == 'actualidad':
+        title = _first(obj, ('hero_heading','page_title')) or title
+        desc = _first(obj, ('cards_description',))
     elif key == 'contacto':
         title = _first(obj, ('hero_heading','page_title')) or title
         desc = _first(config, ('short_description',)) or _first(obj, ('map_phone_prompt',))
@@ -123,7 +127,7 @@ def image_sources(key, obj=None, config=None):
     if obj is not None and getattr(obj, 'seo_image', None):
         sources.append(('PERSONALIZADA', obj.seo_image, ''))
     source_field = {
-        'nosotros':'main_image', 'genetica':'hero_image', 'calidad':'main_image',
+        'nosotros':'main_image', 'genetica':'hero_image', 'calidad':'main_image', 'productos':'hero_image',
         'instalaciones':'hero_image', 'equipo':'hero_image', 'aliados':'hero_image',
         'actualidad':'hero_image', 'contacto':'hero_image',
     }.get(key)
@@ -134,7 +138,7 @@ def image_sources(key, obj=None, config=None):
         if slide and slide.desktop_image:
             sources.append(('MEDIA', slide.desktop_image, ''))
     if key == 'productos':
-        product = apps.get_model('productos','Product').objects.filter(is_active=True).order_by('-is_featured','order','pk').first()
+        product = apps.get_model('productos','Product').objects.filter(is_active=True, category__is_active=True).order_by('-is_featured','order','pk').first()
         if product:
             if product.banner_image:
                 sources.append(('MEDIA', product.banner_image, ''))
@@ -143,8 +147,6 @@ def image_sources(key, obj=None, config=None):
     if key.startswith('post-') and obj:
         if obj.main_image:
             sources.append(('MEDIA', obj.main_image, ''))
-        if obj.thumbnail:
-            sources.append(('MEDIA', obj.thumbnail, ''))
     static_fallback = PAGE_DATA[key][3] if key in PAGE_DATA else 'gravior/news/hero-default.webp'
     sources.append(('STATIC', None, static_fallback))
     if static_fallback != FALLBACK_CORPORATE:

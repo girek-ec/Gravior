@@ -331,7 +331,7 @@ class Command(BaseCommand):
                 if feature is None:
                     GeneticFeature.objects.create(
                         genetic_line=line, title=title, description=description,
-                        icon_class="bi bi-check-circle", link_url="#genetica-tecnica",
+                        link_url="#genetica-tecnica",
                         order=position * 10, is_active=True,
                     )
                     counts["features"] += 1

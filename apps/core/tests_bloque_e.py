@@ -285,20 +285,26 @@ class ContactPageTests(TestCase):
         self.assertNotContains(response, 'class="btn btn-medium btn-round-edge btn-dark-gray btn-slide-right submit"')
 
     def test_page_shows_site_data(self):
+        from apps.equipo.models import TeamDepartment, TeamMember
+
         SiteConfiguration.objects.create(
             company_name='Empresa', logo='site/l.png', short_description='x', copyright_text='c',
             whatsapp_number='+593 00 000 0000', phone='+593 00 000 0001', address='Dirección de prueba',
             business_hours='Horario de prueba', google_maps_url='https://maps.example.com/lugar')
         CorporateEmail.objects.create(label='Comercial', email='comercial@example.com')
+        department = TeamDepartment.objects.create(
+            name='Comercial', slug='comercial', is_active=True, show_in_contact=True)
+        TeamMember.objects.create(
+            name='Contacto comercial', position='Asesor comercial', short_bio='Atención comercial',
+            department=department, email='comercial@example.com',
+            phone='+593 00 000 0001', whatsapp='+593 00 000 0000',
+            is_active=True, show_in_contact=True)
         response = self.client.get(reverse('contacto:index'))
-        # Las pestañas surgen de Configuración general; no dependen de ContactChannel.
         self.assertContains(response, 'id="tab_eight1"')
+        self.assertContains(response, 'Contacto comercial')
         for text in ('mailto:comercial@example.com', 'tel:+593000000001',
                      'https://wa.me/593000000000', 'https://maps.example.com/lugar', 'Horario de prueba'):
             self.assertContains(response, text)
-
-        # El correo comercial proviene únicamente de CorporateEmail.
-        self.assertContains(response, 'mailto:comercial@example.com')
 
 class ContactAdminTests(TestCase):
     def setUp(self):

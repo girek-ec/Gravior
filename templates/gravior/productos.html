@@ -16,11 +16,11 @@
     <div class="container">
         <div class="row justify-content-center small-screen">
             <div class="col-md-6 d-flex flex-column justify-content-center align-items-center align-items-md-start text-center text-md-start page-title-extra-small sm-pt-50px sm-pb-50px" data-anime='{ "el": "childs", "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">Productos</h1>
-                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 xl-w-85 mb-0 lg-w-100 sm-w-70 xs-w-100 lg-fs-60">Soluciones avícolas presentadas de forma clara y profesional<span class="text-base-color">.</span></h2>
+                <h1 class="ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ product_page.page_title }}</h1>
+                <h2 class="fw-700 alt-font ls-minus-1px text-dark-gray w-80 xl-w-85 mb-0 lg-w-100 sm-w-70 xs-w-100 lg-fs-60">{{ product_page.hero_heading }}<span class="text-base-color">.</span></h2>
             </div>
             <div class="col-md-6">
-                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="Productos GRAVIOR" style="background-image: url('{% if hero_image %}{{ hero_image.url }}{% else %}{% static 'gravior/products/placeholder-hero.webp' %}{% endif %}');"></div>
+                <div class="outside-box-right-20 sm-outside-box-left-20 h-100 sm-h-300px xs-h-250px cover-background" role="img" aria-label="{{ product_page.page_title }} GRAVIOR" style="background-image: url('{% if hero_image %}{{ hero_image.url }}{% else %}{% static 'gravior/products/placeholder-hero.webp' %}{% endif %}');"></div>
             </div>
         </div>
     </div>
@@ -30,7 +30,7 @@
     <div class="container">
         <div class="row">
             <div class="col-xxl-3 col-lg-4 md-mb-30px">
-                <h2 class="fw-700 alt-font text-dark-gray mb-0" data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>Nuestra propuesta de productos<span class="text-base-color">.</span></h2>
+                <h2 class="fw-700 alt-font text-dark-gray mb-0" data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>{{ product_page.proposal_heading }}<span class="text-base-color">.</span></h2>
             </div>
             <div class="col-lg-8 offset-xxl-1">
                 <div class="row row-cols-1 row-cols-md-2">
@@ -54,7 +54,7 @@
     <div class="container">
         {% if product_categories %}
         <nav class="d-flex justify-content-center flex-wrap gap-2 mb-35px" aria-label="Filtrar productos por categoría">
-            <a href="{% url 'productos:index' %}#gravior-productos-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">Todos</a>
+            <a href="{% url 'productos:index' %}#gravior-productos-03" class="btn btn-small btn-round-edge {% if not selected_category %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">{{ product_page.all_categories_label }}</a>
             {% for category in product_categories %}<a href="{% url 'productos:index' %}?categoria={{ category.slug }}#gravior-productos-03" class="btn btn-small btn-round-edge {% if selected_category.pk == category.pk %}btn-dark-gray{% else %}btn-very-light-gray{% endif %}">{{ category.name }}</a>{% endfor %}
         </nav>
         {% endif %}
@@ -62,7 +62,7 @@
             {% for card in product_cards %}
             <!-- PR-03.A | Tarjeta dinámica -->
             <div class="col pricing-table-style-10{% if card.product.is_featured %} position-relative{% endif %}{% if not forloop.last %} md-mb-30px{% endif %}">
-                {% if card.product.is_featured %}<div class="popular-label fs-20 fw-600 alt-font text-uppercase text-white bg-base-color box-shadow-double-large border-radius-100">Destacado</div>{% endif %}
+                {% if card.product.is_featured %}<div class="popular-label fs-20 fw-600 alt-font text-uppercase text-white bg-base-color box-shadow-double-large border-radius-100">{{ product_page.featured_label }}</div>{% endif %}
                 <div class="gravior-product-body bg-very-light-gray p-50px lg-p-25px{% if not card.product.is_featured %} sm-mb-50px{% endif %} border-radius-6px overflow-hidden position-relative">
                     <!-- PR-03.A | Logo REAL desde Genética; no requiere card.brand_logo_url -->
                     {% if card.product.genetic_line.brand_logo %}
@@ -78,7 +78,7 @@
                         {% endfor %}
                     </ul>
                     <!-- PR-03.A | Consulta individual por producto -->
-                    <a href="{% if card.sales_whatsapp_url %}{{ card.sales_whatsapp_url }}{% elif whatsapp_url %}{{ whatsapp_url }}{% else %}/contacto/{% endif %}"{% if card.sales_whatsapp_url or whatsapp_url %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ card.product.inquiry_button_text|default:"Solicitar información" }}<span class="bg-very-light-gray"></span></a>
+                    <a href="{% if card.sales_whatsapp_url %}{{ card.sales_whatsapp_url }}{% elif whatsapp_url %}{{ whatsapp_url }}{% else %}/contacto/{% endif %}"{% if card.sales_whatsapp_url or whatsapp_url %} target="_blank" rel="noopener noreferrer"{% endif %} class="btn btn-small btn-round-edge btn-dark-gray btn-slide-right me-15px">{{ card.product.inquiry_button_text|default:product_page.inquiry_button_text }}<span class="bg-very-light-gray"></span></a>
                     <div class="gravior-product-side cover-background position-absolute right-0px top-0px h-100" style="--gravior-side-image: url('{% if card.product.card_side_image %}{{ card.product.card_side_image.url }}{% else %}{% static 'gravior/products/placeholder-card-side.webp' %}{% endif %}');"></div>
                 </div>
             </div>

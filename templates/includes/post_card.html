@@ -1,8 +1,9 @@
+{% load static %}
 {# Tarjeta de publicación (blog-grid de Crafto). Recibe `post` y opcionalmente `title_class`. #}
 <li class="grid-item">
     <div class="card border-0 border-radius-5px box-shadow-quadruple-large box-shadow-quadruple-large-hover">
         <div class="blog-image">
-            <a href="{{ post.get_absolute_url }}" class="d-block"><img src="{{ post.card_image.url }}" alt="{{ post.title }}" /></a>
+            <a href="{{ post.get_absolute_url }}" class="d-block"><span style="display:block;width:100%;aspect-ratio:1/1;overflow:hidden;"><img src="{% if post.main_image %}{{ post.main_image.url }}{% else %}{% static 'gravior/news/card-default.webp' %}{% endif %}" alt="{{ post.title }}" style="display:block;width:100%;height:100%;object-fit:cover;{{ post.card_crop_style }}" loading="lazy"></span></a>
             <div class="blog-categories">
                 <a href="{% url 'actualidad:index' %}?categoria={{ post.category.slug }}" class="categories-btn bg-white text-dark-gray text-dark-gray-hover text-uppercase fw-700">{{ post.category.name }}</a>
             </div>

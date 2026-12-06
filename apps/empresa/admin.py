@@ -1,89 +1,51 @@
-"""GRAVIOR · Nosotros: NO-01 a NO-05, sin duplicar campos de Contacto."""
-from django import forms
+"""GRAVIOR · Nosotros: contenido real NO-01 a NO-06 e información compartida."""
 from django.contrib import admin
+from django.urls import reverse
 from django.utils.html import format_html
 from apps.core.admin_utils import SingletonAdminMixin
-from apps.core.admin_editorial_organizado import comparar_imagen
-from apps.contacto.models import ContactPage
-from .models import AboutPage, CorporateValue
-
-
-class AboutPageAdminForm(forms.ModelForm):
-    # Conserva las imágenes ya existentes en ContactPage, sin mover datos,
-    # crear un nuevo campo en la base o modificar otros módulos.
-    vision_image_contact = forms.ImageField(
-        label='NO-02 · Fotografía principal [ContactPage.nosotros_vision_image]', required=False)
-    vision_decoration_contact = forms.ImageField(
-        label='NO-02 · Imagen decorativa [ContactPage.nosotros_vision_decoration_image]', required=False)
-
-    class Meta:
-        model = AboutPage
-        fields = '__all__'
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        page = ContactPage.objects.order_by('pk').first()
-        if page:
-            self.fields['vision_image_contact'].initial = page.nosotros_vision_image
-            self.fields['vision_decoration_contact'].initial = page.nosotros_vision_decoration_image
-
+from apps.core.models import CallToAction
+from .models import AboutPage, CorporateValue, GroupBrand
 
 @admin.register(AboutPage)
 class AboutPageAdmin(SingletonAdminMixin, admin.ModelAdmin):
-    form = AboutPageAdminForm
-    readonly_fields = ('vision_media_comparacion', 'vision_decoration_comparacion',
-                       'created_at', 'updated_at')
+    readonly_fields = ('group_brands_admin_link', 'about_contact_link', 'created_at', 'updated_at')
     fieldsets = (
-        ('NO-01 · Portada e introducción', {'fields': (
-            'page_title', 'intro', 'main_image',
-        )}),
+        ('NO-01 · Portada e introducción', {'fields': ('page_title', 'intro', 'main_image')}),
         ('NO-02 · Nuestra visión y propuesta de valor', {'fields': (
             'vision_section_label', 'value_proposition', 'vision',
-            'vision_image_contact', 'vision_media_comparacion',
-            'vision_decoration_contact', 'vision_decoration_comparacion',
-            'secondary_image', 'solutions_button_text',
-        ), 'description': 'Las imágenes especiales NO-02 se conservan en ContactPage para respetar los archivos existentes; se editan aquí. La foto secundaria de About funciona como respaldo.'}),
-        ('NO-03 · Propósito institucional', {'fields': ('purpose',)}),
+            'secondary_image', 'vision_decoration_image', 'solutions_button_text',
+        ), 'description': 'Fotografía principal y decoración de Nosotros. La primera usa STATIC si está vacía; la segunda solo se muestra si se carga. El botón dirige a Genética.'}),
+        ('NO-03 · Propósito institucional', {'fields': ('purpose', 'purpose_graphic_image', 'purpose_decoration_image'),
+            'description': 'Se muestra cuando el propósito tiene texto. Las dos imágenes tienen respaldo STATIC. El logotipo al final de la frase procede de Configuración general.'}),
         ('NO-04 · Lo que hacemos', {'fields': ('work_title', 'work_description'),
-                                  'description': 'Los elementos de las tarjetas se editan en Empresa > Lo que hacemos.'}),
-        ('NO-05 · Por qué GRAVIOR', {'fields': (
-            'why_label', 'why_title', 'client_commitment', 'why_image',
-        ), 'description': 'Las tarjetas diferenciales se editan en Inicio > Diferenciales.'}),
-        ('Contenido complementario / compatibilidad', {'classes': ('collapse',),
-            'fields': ('company_description', 'video_button_text', 'corporate_video_url',
-                       'team_title', 'team_button_text', 'team_banner_image'),
-            'description': 'Campos conservados por compatibilidad. No representan bloques independientes adicionales en el HTML actual.'}),
-        ('SEO (sin modificar en esta etapa)', {'classes': ('collapse',),
-            'fields': ('seo_title', 'seo_description')}),
+            'description': 'Los elementos de las tarjetas se editan en Empresa > Lo que hacemos. El bloque requiere valores activos.'}),
+        ('NO-05 · Por qué GRAVIOR', {'fields': ('why_label', 'why_title', 'client_commitment', 'why_image', 'about_contact_link'),
+            'description': 'Los diferenciales se editan en Inicio > Diferenciales. El enlace comercial se administra en Configuración > Llamados a la acción (about_contact).'}),
+        ('NO-06 · Marcas del Grupo GRAVIOR', {'fields': ('show_group_brands', 'group_brands_label', 'group_brands_title', 'group_brands_description', 'group_brands_admin_link'),
+            'description': 'La sección se muestra únicamente si está activada y existen marcas activas con imagen.'}),
+        ('IN-03 · Contenido compartido con Inicio', {'fields': ('company_description', 'corporate_video_url'),
+            'description': 'Descripción visible en Sobre GRAVIOR del inicio y utilizada por SEO automático de Nosotros; vídeo visible en el inicio. No son bloques adicionales de Nosotros.'}),
+        ('SEO', {'classes': ('collapse',), 'fields': ('seo_title', 'seo_description')}),
         ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
     )
 
-    @admin.display(description='NO-02 · Imagen principal: MEDIA / STATIC')
-    def vision_media_comparacion(self, obj):
-        page = ContactPage.objects.order_by('pk').first()
-        return comparar_imagen(page.nosotros_vision_image if page else None,
-                               'crafto/gravior/about/about-secondary.webp',
-                               'nosotros_vision_image')
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field is not None and db_field.name == 'secondary_image':
+            field.label = 'Fotografía principal de Nuestra visión'
+            field.help_text = 'Fotografía utilizada en NO-02. Si está vacía, se utiliza el respaldo STATIC. JPG, PNG o WebP; máx. 3 MB.'
+        return field
 
-    @admin.display(description='NO-02 · Decoración: MEDIA / STATIC')
-    def vision_decoration_comparacion(self, obj):
-        page = ContactPage.objects.order_by('pk').first()
-        return comparar_imagen(page.nosotros_vision_decoration_image if page else None,
-                               '', 'nosotros_vision_decoration_image')
+    @admin.display(description='Administrar marcas del grupo')
+    def group_brands_admin_link(self, obj):
+        return format_html('<a href="{}">Abrir listado de marcas del grupo</a>', reverse('admin:empresa_groupbrand_changelist'))
 
-    def save_model(self, request, obj, form, change):
-        super().save_model(request, obj, form, change)
-        campo_map = {
-            'vision_image_contact': 'nosotros_vision_image',
-            'vision_decoration_contact': 'nosotros_vision_decoration_image',
-        }
-        cambios = [name for name in campo_map if name in form.changed_data]
-        if cambios:
-            page = ContactPage.get_current()
-            for name in cambios:
-                value = form.cleaned_data.get(name)
-                setattr(page, campo_map[name], value if value is not False else None)
-            page.save(update_fields=[campo_map[name] for name in cambios])
+    @admin.display(description='NO-05 · Enlace comercial (about_contact)')
+    def about_contact_link(self, obj):
+        cta = CallToAction.objects.filter(code='about_contact').first()
+        if cta is None:
+            return format_html('No configurado. <a href="{}">Administrar llamados a la acción</a>', reverse('admin:core_calltoaction_changelist'))
+        return format_html('<a href="{}">{}</a> · {} · {}', reverse('admin:core_calltoaction_change', args=[cta.pk]), cta.button_text, cta.button_url, 'Activo' if cta.is_active else 'Inactivo')
 
 
 @admin.register(CorporateValue)
@@ -107,3 +69,23 @@ class CorporateValueAdmin(admin.ModelAdmin):
         if not obj or not obj.image:
             return '—'
         return format_html('<img src="{}" alt="" style="height:50px;max-width:90px;object-fit:contain;">', obj.image.url)
+
+
+@admin.register(GroupBrand)
+class GroupBrandAdmin(admin.ModelAdmin):
+    list_display = ('image_preview', 'name', 'order', 'is_active')
+    list_display_links = ('image_preview', 'name')
+    list_editable = ('order', 'is_active')
+    list_filter = ('is_active',)
+    search_fields = ('name', 'description')
+    readonly_fields = ('image_preview', 'created_at', 'updated_at')
+    fieldsets = (
+        ('NO-06 · Identidad de la marca', {'fields': ('name', 'image', 'description', 'website_url')}),
+        ('NO-06 · Orden y publicación', {'fields': ('order', 'is_active')}),
+        ('Registro', {'classes': ('collapse',), 'fields': ('created_at', 'updated_at')}),
+    )
+    @admin.display(description='Logotipo MEDIA')
+    def image_preview(self, obj):
+        if not obj or not obj.image:
+            return '—'
+        return format_html('<img src="{}" alt="{}" style="height:55px;max-width:110px;object-fit:contain;">', obj.image.url, obj.name)

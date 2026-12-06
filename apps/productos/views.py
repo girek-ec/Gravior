@@ -2,7 +2,7 @@ from django.db.models import Prefetch
 from django.views.generic import TemplateView
 from apps.core.models import SiteConfiguration
 
-from .models import Product, ProductCategory, ProductDocument, ProductFeature
+from .models import Product, ProductCategory, ProductDocument, ProductFeature, ProductCatalogSEO
 
 
 def active_products():
@@ -41,6 +41,24 @@ def _card_points(product):
     return points
 
 
+DEFAULT_PROPOSAL = [
+    'Presentación clara de cada línea y su aplicación.',
+    'Información técnica organizada para facilitar decisiones.',
+    'Atención comercial para ampliar información.',
+    'Calidad y respaldo como parte de la propuesta.',
+    'Estructura preparada para nuevas líneas de producto.',
+    'Acompañamiento comercial y técnico.',
+]
+
+
+def resolve_proposal(page, featured_product):
+    if page.custom_proposal:
+        return page.custom_proposal[:6]
+    feature_titles = ([f.title.strip() for f in featured_product.active_features if f.title.strip()]
+                      if featured_product else [])
+    return (feature_titles[:6] + DEFAULT_PROPOSAL)[:6]
+
+
 class ProductListView(TemplateView):
     """Catálogo informativo con filtro por categoría. Usa el SEO general."""
     template_name = 'gravior/productos.html'
@@ -57,17 +75,9 @@ class ProductListView(TemplateView):
         hero_image = None
         if featured_product:
             hero_image = featured_product.banner_image or featured_product.main_image
-        original_proposal = [
-            'Presentación clara de cada línea y su aplicación.',
-            'Información técnica organizada para facilitar decisiones.',
-            'Atención comercial para ampliar información.',
-            'Calidad y respaldo como parte de la propuesta.',
-            'Estructura preparada para nuevas líneas de producto.',
-            'Acompañamiento comercial y técnico.',
-        ]
-        feature_titles = ([f.title.strip() for f in featured_product.active_features if f.title.strip()]
-                          if featured_product else [])
-        proposal = (feature_titles[:6] + original_proposal)[:6]
+        product_page = ProductCatalogSEO.get_current()
+        hero_image = product_page.hero_image or hero_image
+        proposal = resolve_proposal(product_page, featured_product)
         # PR-03 | WhatsApp de Ventas desde Configuración general (Core)
         config = SiteConfiguration.get_current()
         product_cards = []
@@ -88,6 +98,7 @@ class ProductListView(TemplateView):
                 'sales_whatsapp_url': sales_url,
             })
         context.update(
+            product_page=product_page,
             product_categories=categories,
             selected_category=selected,
             products=products,

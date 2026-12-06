@@ -8,6 +8,13 @@ from apps.genetica.models import GeneticDocument, GeneticFeature, GeneticLine, G
 PAGE_DEFAULTS = {
     'page_title': 'Genética avícola',
     'headline': 'Potencial genético respaldado por información técnica',
+    'seo_title': 'Genética avícola Cobb500 | GRAVIOR',
+    'seo_description': 'Información técnica de genética Cobb500, desempeño, nutrición, crianza, bioseguridad y manejo para productores avícolas.',
+}
+LEGACY_PAGE_VALUES = {
+    'headline': {'Potencial genético para una producción eficiente'},
+}
+LINE_DEFAULTS = {
     'intro_text': 'Información técnica, manejo y documentación para acompañar decisiones de',
     'intro_highlight': 'producción avícola.',
     'counter_documents_label': 'Documentos técnicos',
@@ -17,23 +24,8 @@ PAGE_DEFAULTS = {
     'cta_highlight': 'Cobb500',
     'cta_suffix': 'con el equipo de GRAVIOR.',
     'cta_url': '/contacto/',
-    'line_section_label': 'Genética Cobb500',
-    'line_section_title': 'Genética de alto valor para una producción eficiente',
-    'line_primary_button_text': 'Solicitar información',
-    'line_primary_button_url': '/contacto/',
-    'line_secondary_button_text': 'Ver documentación',
-    'line_secondary_button_url': '#genetica-tecnica',
-    'line_support_value': 'Cobb500',
-    'line_support_text': 'genética respaldada por documentación y manejo técnico.',
     'features_section_title': 'Características de la genética',
     'features_section_description': 'Atributos técnicos que acompañan el potencial productivo de Cobb500.',
-    'seo_title': 'Genética avícola Cobb500 | GRAVIOR',
-    'seo_description': 'Información técnica de genética Cobb500, desempeño, nutrición, crianza, bioseguridad y manejo para productores avícolas.',
-}
-LEGACY_PAGE_VALUES = {
-    'headline': {'Potencial genético para una producción eficiente'},
-}
-LINE_DEFAULTS = {
     'name': 'Cobb500',
     'brand_name': 'Cobb',
     'summary': 'Eficiencia, productividad, robustez y uniformidad para expresar el potencial genético',
@@ -46,12 +38,12 @@ LINE_DEFAULTS = {
     'seo_description': 'Información sobre genética Cobb500, desempeño, nutrición, crianza y manejo técnico para pollo de engorde.',
 }
 FEATURES = [
-    ('Eficiencia productiva', 'Crecimiento, ganancia de peso y conversión alimenticia forman parte de los objetivos técnicos de desempeño de Cobb500.', 'bi bi-graph-up-arrow', '#genetica-tecnica'),
-    ('Uniformidad', 'La uniformidad corporal se considera un atributo relevante dentro del desempeño y el manejo del lote.', 'bi bi-patch-check-fill', '#genetica-tecnica'),
-    ('Robustez', 'La documentación de Cobb describe avances orientados a aves más eficientes, productivas y robustas.', 'bi bi-shield-fill-check', '#genetica-tecnica'),
-    ('Viabilidad y bienestar', 'El desempeño moderno integra viabilidad, bienestar, resistencia esquelética y función cardiovascular.', 'bi bi-heart-fill', '#genetica-tecnica'),
-    ('Nutrición y rendimiento', 'Los objetivos de rendimiento se acompañan de recomendaciones nutricionales y de consumo.', 'bi bi-clipboard-data-fill', '#genetica-tecnica'),
-    ('Manejo técnico', 'Bioseguridad, preparación de caseta, recibo, crecimiento, nutrición, agua y ventilación son componentes esenciales del manejo.', 'bi bi-people-fill', '#genetica-tecnica'),
+    ('Eficiencia productiva', 'Crecimiento, ganancia de peso y conversión alimenticia forman parte de los objetivos técnicos de desempeño de Cobb500.', '#genetica-tecnica'),
+    ('Uniformidad', 'La uniformidad corporal se considera un atributo relevante dentro del desempeño y el manejo del lote.', '#genetica-tecnica'),
+    ('Robustez', 'La documentación de Cobb describe avances orientados a aves más eficientes, productivas y robustas.', '#genetica-tecnica'),
+    ('Viabilidad y bienestar', 'El desempeño moderno integra viabilidad, bienestar, resistencia esquelética y función cardiovascular.', '#genetica-tecnica'),
+    ('Nutrición y rendimiento', 'Los objetivos de rendimiento se acompañan de recomendaciones nutricionales y de consumo.', '#genetica-tecnica'),
+    ('Manejo técnico', 'Bioseguridad, preparación de caseta, recibo, crecimiento, nutrición, agua y ventilación son componentes esenciales del manejo.', '#genetica-tecnica'),
 ]
 DOCUMENTS = [
     ('Cobb500 Pollo de Engorde – Suplemento Informativo Sobre Rendimiento y Nutrición (2022)', GeneticDocument.DocumentType.DATASHEET, 'cobb500-rendimiento-nutricion-2022.pdf'),
@@ -134,12 +126,10 @@ class Command(BaseCommand):
                     setattr(line, field, value)
             line.save()
         GeneticLine.objects.filter(name='Línea genética de ejemplo', brand_name='Marca por confirmar').update(is_active=False)
-        for index, (title, description, icon, link_url) in enumerate(FEATURES, start=1):
-            obj, _ = GeneticFeature.objects.get_or_create(genetic_line=line, title=title, defaults={'description': description, 'icon_class': icon, 'link_url': link_url, 'order': index, 'is_active': True})
+        for index, (title, description, link_url) in enumerate(FEATURES, start=1):
+            obj, _ = GeneticFeature.objects.get_or_create(genetic_line=line, title=title, defaults={'description': description, 'link_url': link_url, 'order': index, 'is_active': True})
             if not obj.description:
                 obj.description = description
-            if not obj.icon_class:
-                obj.icon_class = icon
             if not obj.link_url:
                 obj.link_url = link_url
             obj.order = index

@@ -506,14 +506,14 @@ class Command(BaseCommand):
         self._put('GeneticsPage', 'page_title', 'Genética avícola', {
             'page_title': 'Genética avícola',
             'headline': 'Genética para construir una producción avícola eficiente',
-            'intro_text': 'Información y soluciones genéticas orientadas a acompañar decisiones de',
-            'intro_highlight': 'producción avícola.',
             'seo_title': 'Genética avícola | GRAVIOR Ecuador',
             'seo_description': ('Conoce el enfoque de GRAVIOR en genética avícola y la presentación de Cobb500, '
                                 'con información orientativa y acceso a documentación autorizada.'),
         }, singleton=True)
         line = self._put('GeneticLine', 'name', 'Cobb500', {
             'brand_name': 'Cobb',
+            'intro_text': 'Información y soluciones genéticas orientadas a acompañar decisiones de',
+            'intro_highlight': 'producción avícola.',
             'summary': 'Genética avícola con información para apoyar decisiones de producción',
             'description': ('Cobb500 es una línea genética de referencia dentro del sector avícola. '
                             'GRAVIOR presenta información general sobre esta genética y facilita el contacto '
@@ -525,18 +525,18 @@ class Command(BaseCommand):
             'seo_title': 'Cobb500 | Genética avícola GRAVIOR',
             'seo_description': ('Conoce información general de Cobb500 y consulta sobre '
                                 'documentación técnica y soluciones de genética avícola en GRAVIOR.'),
-        }, files={'main_image': 'genetics/cobb500.webp', 'brand_logo': 'partners/cobb-logo.png'},
+        }, files={'brand_logo': 'partners/cobb-logo.png'},
             aliases=('Cobb 500', 'COBB500'))
         if line:
             features = (
-                ('Eficiencia productiva', 'El análisis de eficiencia debe basarse en objetivos y documentación técnica oficial.', 'bi bi-graph-up-arrow'),
-                ('Uniformidad', 'La uniformidad es un criterio relevante en la evaluación y el manejo de lotes avícolas.', 'bi bi-grid-3x3-gap'),
-                ('Manejo responsable', 'El desempeño requiere considerar ambiente, nutrición, manejo y bienestar animal.', 'bi bi-heart-pulse'),
-                ('Información técnica', 'Las recomendaciones y cifras específicas deben verificarse en los manuales vigentes.', 'bi bi-journal-text'),
+                ('Eficiencia productiva', 'El análisis de eficiencia debe basarse en objetivos y documentación técnica oficial.'),
+                ('Uniformidad', 'La uniformidad es un criterio relevante en la evaluación y el manejo de lotes avícolas.'),
+                ('Manejo responsable', 'El desempeño requiere considerar ambiente, nutrición, manejo y bienestar animal.'),
+                ('Información técnica', 'Las recomendaciones y cifras específicas deben verificarse en los manuales vigentes.'),
             )
-            for i, (title, desc, icon) in enumerate(features, 1):
+            for i, (title, desc) in enumerate(features, 1):
                 self._child('GeneticFeature', 'genetic_line', line, 'title', title,
-                            {'description': desc, 'icon_class': icon, 'order': i})
+                            {'description': desc, 'order': i})
         tech = (
             ('Panorama general', [
                 ('Genética Cobb500', 'Conoce las características generales de Cobb500 y los criterios que deben considerarse al evaluar una línea genética.'),
@@ -748,7 +748,7 @@ class Command(BaseCommand):
                     'is_published': bool(entry.get('is_published', False)),
                     'seo_title': entry.get('seo_title', ''),
                     'seo_description': entry.get('seo_description', ''),
-                }, files={'main_image': entry.get('main_image', ''), 'thumbnail': entry.get('thumbnail', '')})
+                }, files={'main_image': entry.get('main_image', '') or entry.get('thumbnail', '')})
         if not self.extra.get('team_members'):
             self._log('PENDIENTE', 'TeamMember: nombres, cargos, biografías y fotos autorizados.')
         if not self.extra.get('partners'):

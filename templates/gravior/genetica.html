@@ -1,6 +1,20 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
+<!-- GE-05 | Interacción de tarjetas de características -->
+<style>
+    #genetica-tecnica .ge05-feature-card { position:relative; background-color:#882920; border:2px solid transparent; outline:2px solid transparent; outline-offset:4px; transition:transform .25s ease, background-color .25s ease, border-color .25s ease, outline-color .25s ease, box-shadow .25s ease; }
+    #genetica-tecnica .ge05-feature-col { position:relative; }
+    #genetica-tecnica .ge05-feature-card a i { transition:transform .25s ease; }
+    #genetica-tecnica .ge05-feature-col:hover, #genetica-tecnica .ge05-feature-col:focus-within { z-index:5; }
+    #genetica-tecnica .ge05-feature-card:hover, #genetica-tecnica .ge05-feature-card:focus-within { background-color:#702018 !important; border-color:#fff !important; outline-color:#882920 !important; box-shadow:0 14px 30px rgba(112,32,24,.28) !important; transform:translateY(-6px) scale(1.035) !important; }
+    #genetica-tecnica .ge05-feature-card:hover a i, #genetica-tecnica .ge05-feature-card:focus-within a i { transform:translateX(4px); }
+    #genetica-tecnica .ge05-feature-card a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    @media (prefers-reduced-motion:reduce) {
+        #genetica-tecnica .ge05-feature-card, #genetica-tecnica .ge05-feature-card a i { transition:none; }
+        #genetica-tecnica .ge05-feature-card:hover, #genetica-tecnica .ge05-feature-card:focus-within, #genetica-tecnica .ge05-feature-card:hover a i, #genetica-tecnica .ge05-feature-card:focus-within a i { transform:none !important; }
+    }
+</style>
 <!-- GRAVIOR_FASE7_GENETICA | GE-01/06 INICIO | Cabecera: GeneticsPage; fotografía hero -->
 <section id="gravior-genetica-01" class="ipad-top-space-margin overflow-hidden bg-very-light-gray p-0 page-title-big-typography">
     <div class="container">
@@ -142,68 +156,17 @@
             <div class="row row-cols-1 row-cols-xl-3 row-cols-lg-2 row-cols-md-2 justify-content-center" data-anime='{ "el": "childs", "scale":[0.9,1], "opacity": [0,1], "duration": 800, "delay": 0, "staggervalue": 100, "easing": "easeOutQuad" }'>
 
                 {% for feature in group.features %}
-                <!-- Tarjeta de característica de ESTA línea genética -->
-                <div class="col{% if not forloop.last %} mb-30px{% endif %}">
-                    <div class="interactive-banner-style-04 transition-inner-all">
-                        <figure class="m-0 hover-box position-relative overflow-hidden border-radius-6px">
-
-                            <!-- Imagen principal de la característica -->
-                            <img src="{% if feature.image %}{{ feature.image.url }}{% elif group.line.secondary_image %}{{ group.line.secondary_image.url }}{% else %}{% static 'crafto/gravior/genetics/genetics-feature-default.webp' %}{% endif %}"
-                                 alt="{{ feature.title }}"
-                                 loading="lazy" />
-
-                            <div class="overlay-bg bg-gradient-gray-light-dark-transparent opacity-full-dark"></div>
-
-                            <figcaption class="d-flex flex-column justify-content-end h-100 w-100 p-25px">
-
-                                <div class="d-flex flex-column justify-content-center align-items-center last-paragraph-no-margin text-center features-content p-40px lg-p-50px md-p-25px">
-
-                                    <div class="position-relative z-index-1">
-
-                                        <!-- Logotipo oficial de la línea genética -->
-                                        {% if group.line.brand_logo %}
-                                        <img src="{{ group.line.brand_logo.url }}"
-                                             class="h-60px mb-15px"
-                                             alt="Logotipo de {{ group.line.brand_name|default:group.line.name }}"
-                                             loading="lazy">
-                                        {% endif %}
-
-                                        <!-- Título de la característica -->
-                                        <a href="{{ feature.link_url }}"
-                                           class="d-block alt-font fw-500 text-white text-dark-gray-hover box-title fs-24">
-                                            {{ feature.title }}
-                                        </a>
-
-                                        <!-- Descripción -->
-                                        <p class="text-white opacity-6 fw-500">
-                                            {{ feature.description }}
-                                        </p>
-
-                                        <!-- Botón de acceso -->
-                                        <a href="{{ feature.link_url }}"
-                                           class="d-flex justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px"
-                                           aria-label="{{ feature.title }}">
-                                            <i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i>
-                                        </a>
-
-                                    </div>
-
-                                    <div class="box-overlay bg-base-color border-radius-6px"></div>
-
-                                </div>
-
-                                <div class="fs-26 alt-font fw-500 text-center text-white box-button p-15px border-radius-2px d-inline-block">
-                                    {{ feature.title }}
-                                </div>
-
-                            </figcaption>
-                        </figure>
-                    </div>
+                <!-- GE-05 | Tarjeta roja permanente, contenido dinámico -->
+                <div class="col d-flex mb-30px ge05-feature-col">
+                    <article class="ge05-feature-card border-radius-6px w-100 d-flex flex-column align-items-center justify-content-center text-center p-40px lg-p-30px sm-p-25px" style="aspect-ratio:600 / 672; min-height:320px; height:auto; overflow-wrap:anywhere;">
+                        <h3 class="alt-font fw-500 text-white fs-24 lh-30 mb-10px">{{ feature.title }}</h3>
+                        <p class="text-white fw-500 mb-0" style="opacity:.85;">{{ feature.description }}</p>
+                        <a href="{{ feature.link_url }}" class="d-inline-flex flex-shrink-0 justify-content-center align-items-center w-60px h-60px rounded-circle bg-white mx-auto mt-20px" aria-label="{{ feature.title }}">
+                            <i class="fa-solid fa-arrow-right text-dark-gray icon-small"></i>
+                        </a>
+                    </article>
                 </div>
                 {% endfor %}
-
-
-
             </div>
         </div>
     </section>

@@ -8,7 +8,8 @@
 {% contact_config_tabs as contact_tabs %}
 <!-- ============================================================
      GRAVIOR | CONTACTO | CO-01 al CO-05
-     Contenido editorial: ContactPage; WhatsApp: SiteConfiguration
+     Contenido editorial: ContactPage; CO-02: TeamMember y TeamDepartment
+     WhatsApp global: SiteConfiguration
     Formulario: ContactForm | Envío directo SMTP mediante MXroute
      ============================================================ -->
 <!-- CO-01 | PORTADA: etiqueta, título y fotografía administrables -->
@@ -26,9 +27,11 @@
     </div>
 </section>
 <!-- FIN CO-01 -->
-<!-- CO-02 | Departamentos y botones independientes desde Configuración general -->
+<!-- CO-02 | Integrantes habilitados de Equipo, agrupados por departamento -->
 <style>
     #gravior-contacto-02 .grv-channel-details a {overflow-wrap:anywhere;}
+    #gravior-contacto-02 .grv-contact-frame {width:100%;aspect-ratio:3/2;overflow:hidden;position:relative;}
+    #gravior-contacto-02 .grv-contact-frame img {width:100%;height:100%;display:block;object-fit:cover;}
     #gravior-contacto-02 .grv-channel-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:25px;justify-content:center;}
     #gravior-contacto-02 .grv-channel-actions .btn {margin:0!important;white-space:normal;}
     #gravior-contacto-02 .grv-channel-wa {background-color:#128c7e!important;border:1px solid #128c7e!important;color:#fff!important;}
@@ -37,24 +40,26 @@
     #gravior-contacto-02 .grv-channel-meta a {color:#232323;}
     @media (min-width:768px) {#gravior-contacto-02 .grv-channel-actions {justify-content:flex-start;}}
 </style>
+{% if contact_tabs %}
 <section id="gravior-contacto-02" class="pb-0 position-relative overflow-hidden">
     <div class="container position-relative z-index-1">
-        {% if contact_tabs %}
         <div class="row g-0 mb-8">
             <div class="col-12 tab-style-08">
                 <div class="tab-content">
-                    {% for channel in contact_tabs %}
-                    {% with wa_url=channel|whatsapp_departamento:site_config wa_number=channel|whatsapp_numero_departamento:site_config %}
+                    {% for tab in contact_tabs %}
                     <!-- CO-02.A | Departamento {{ forloop.counter }} -->
                     <div class="tab-pane fade{% if forloop.first %} active show{% endif %}" id="tab_eight{{ forloop.counter }}" role="tabpanel" aria-labelledby="tab_eight_link{{ forloop.counter }}">
-                        <div class="row align-items-center justify-content-center g-0">
-                            <!-- CO-02 | Imagen del departamento -->
+                        {% for channel in tab.contacts %}
+                        {% with wa_url=channel|whatsapp_departamento:site_config wa_number=channel|whatsapp_numero_departamento:site_config %}
+                        <div class="row align-items-center justify-content-center g-0{% if not forloop.first %} mt-5{% endif %}">
+                            <!-- CO-02 | Fotografía del integrante -->
                             <div class="col-md-6 col-lg-6 sm-mb-30px">
-                                <!-- Imagen CG-03 / CG-WA del departamento; si falta, respaldo STATIC -->
-                                <img src="{% if channel.tab_image %}{{ channel.tab_image.url }}{% else %}{% static 'gravior/contact/contacto.webp' %}{% endif %}" class="img-fluid border-radius-6px" alt="{{ channel.heading|default:channel.name }}" loading="lazy">
+                                <!-- Fotografía horizontal, perfil o respaldo STATIC -->
+                                <div class="grv-contact-frame border-radius-6px"><img src="{% if channel.tab_image %}{{ channel.tab_image.url }}{% else %}{% static 'gravior/contact/contacto.webp' %}{% endif %}" alt="{{ channel.name }}" loading="lazy" style="{% if channel.tab_image %}{{ channel.crop_style }}{% endif %}"></div>
                             </div>
                             <div class="col-md-5 offset-md-1 col-lg-5 offset-lg-1 text-center text-md-start grv-channel-details">
-                                <h4 class="fw-600 alt-font text-dark-gray mb-5px">{{ channel.heading|default:channel.name }}</h4>
+                                <h4 class="fw-600 alt-font text-dark-gray mb-5px">{{ channel.name }}</h4>
+                                {% if channel.position %}<span class="d-block text-base-color fw-600 mb-10px">{{ channel.position }}</span>{% endif %}
                                 {% if channel.description %}<p class="mb-20px w-100">{{ channel.description|linebreaksbr }}</p>{% endif %}
                                 {% if channel.email %}<span class="grv-channel-meta"><span class="text-dark-gray fw-600">Correo:</span> <a href="mailto:{{ channel.email }}" class="text-decoration-line-bottom">{{ channel.email }}</a></span>{% endif %}
                                 {% if channel.phone and channel.phone_link %}<span class="grv-channel-meta"><span class="text-dark-gray fw-600">Teléfono:</span> <a href="tel:{{ channel.phone_link }}" class="text-decoration-line-bottom">{{ channel.phone }}</a></span>{% endif %}
@@ -66,16 +71,15 @@
                                 </div>
                             </div>
                         </div>
+                        {% endwith %}
+                        {% endfor %}
                     </div>
-                    {% endwith %}
                     {% endfor %}
                 </div>
             </div>
         </div>
-        {% endif %}
     </div>
-    {% if contact_tabs %}
-    <!-- CO-02.B | Pestañas y botones gestionados únicamente desde Configuración general -->
+    <!-- CO-02.B | Pestañas dinámicas de Equipo -->
     <div class="border-top border-1 border-color-extra-medium-gray bg-white">
         <div class="container tab-style-08">
             <ul class="nav nav-tabs fs-24 fw-500 alt-font border-0 text-center" role="tablist">
@@ -85,9 +89,9 @@
             </ul>
         </div>
     </div>
-    {% endif %}
     {% if contact_page.marquee_text %}<div class="marquees-text fs-180 fw-700 ls-minus-3px alt-font lg-fs-160 text-outline text-outline-color-extra-medium-gray text-nowrap position-absolute bottom-120px md-bottom-80px d-none d-md-inline-block">{{ contact_page.marquee_text }}</div>{% endif %}
 </section>
+{% endif %}
 <!-- FIN CO-02 -->
 <!-- CO-03 | BANNER DE FONDO: WebP opcional, parallax Crafto -->
 <section id="gravior-contacto-03" class="small-screen section-dark" data-parallax-background-ratio="0.4" style="background-image: url('{% if contact_page.section_background_image %}{{ contact_page.section_background_image.url }}{% else %}{% static 'gravior/contact/banner-default.webp' %}{% endif %}');"></section>
@@ -125,35 +129,35 @@
                                     </div>
                                 {% endif %}
                                 <div class="col-md-6 mb-30px">
-                                    <input class="input-name form-control required{% if form.name.errors %} is-invalid{% endif %}" type="text" name="name" value="{{ form.name.value|default_if_none:'' }}" placeholder="Nombre y apellido*" autocomplete="name" required>
+                                    <input class="input-name form-control required{% if form.name.errors %} is-invalid{% endif %}" type="text" name="name" aria-label="Nombre y apellido" value="{{ form.name.value|default_if_none:'' }}" placeholder="Nombre y apellido*" autocomplete="name" required>
                                     {% for error in form.name.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control{% if form.company.errors %} is-invalid{% endif %}" type="text" name="company" value="{{ form.company.value|default_if_none:'' }}" placeholder="Empresa" autocomplete="organization">
+                                    <input class="form-control{% if form.company.errors %} is-invalid{% endif %}" type="text" name="company" aria-label="Empresa" value="{{ form.company.value|default_if_none:'' }}" placeholder="Empresa" autocomplete="organization">
                                     {% for error in form.company.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control{% if form.position.errors %} is-invalid{% endif %}" type="text" name="position" value="{{ form.position.value|default_if_none:'' }}" placeholder="Cargo">
+                                    <input class="form-control{% if form.position.errors %} is-invalid{% endif %}" type="text" name="position" aria-label="Cargo" value="{{ form.position.value|default_if_none:'' }}" placeholder="Cargo">
                                     {% for error in form.position.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control{% if form.city.errors %} is-invalid{% endif %}" type="text" name="city" value="{{ form.city.value|default_if_none:'' }}" placeholder="Ciudad" autocomplete="address-level2">
+                                    <input class="form-control{% if form.city.errors %} is-invalid{% endif %}" type="text" name="city" aria-label="Ciudad" value="{{ form.city.value|default_if_none:'' }}" placeholder="Ciudad" autocomplete="address-level2">
                                     {% for error in form.city.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control required{% if form.email.errors %} is-invalid{% endif %}" type="email" name="email" value="{{ form.email.value|default_if_none:'' }}" placeholder="Correo electrónico*" autocomplete="email" required>
+                                    <input class="form-control required{% if form.email.errors %} is-invalid{% endif %}" type="email" name="email" aria-label="Correo electrónico" value="{{ form.email.value|default_if_none:'' }}" placeholder="Correo electrónico*" autocomplete="email" required>
                                     {% for error in form.email.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control{% if form.phone.errors %} is-invalid{% endif %}" type="tel" name="phone" value="{{ form.phone.value|default_if_none:'' }}" placeholder="Teléfono" autocomplete="tel">
+                                    <input class="form-control{% if form.phone.errors %} is-invalid{% endif %}" type="tel" name="phone" aria-label="Teléfono" value="{{ form.phone.value|default_if_none:'' }}" placeholder="Teléfono" autocomplete="tel">
                                     {% for error in form.phone.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <input class="form-control{% if form.whatsapp.errors %} is-invalid{% endif %}" type="tel" name="whatsapp" value="{{ form.whatsapp.value|default_if_none:'' }}" placeholder="WhatsApp">
+                                    <input class="form-control{% if form.whatsapp.errors %} is-invalid{% endif %}" type="tel" name="whatsapp" aria-label="WhatsApp" value="{{ form.whatsapp.value|default_if_none:'' }}" placeholder="WhatsApp">
                                     {% for error in form.whatsapp.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-6 mb-30px">
-                                    <select class="form-control{% if form.reason.errors %} is-invalid{% endif %}" name="reason">
+                                    <select class="form-control{% if form.reason.errors %} is-invalid{% endif %}" name="reason" aria-label="Motivo de la consulta">
                                         <option value="">Motivo de la consulta</option>
                                         {% for reason in form.fields.reason.queryset %}
                                             <option value="{{ reason.pk }}"{% if form.reason.value|stringformat:"s" == reason.pk|stringformat:"s" %} selected{% endif %}>{{ reason.name }}</option>
@@ -162,7 +166,7 @@
                                     {% for error in form.reason.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-md-12 mb-30px">
-                                    <textarea class="form-control required{% if form.message.errors %} is-invalid{% endif %}" cols="40" rows="4" name="message" placeholder="Cuéntenos su consulta*" required>{{ form.message.value|default_if_none:'' }}</textarea>
+                                    <textarea class="form-control required{% if form.message.errors %} is-invalid{% endif %}" cols="40" rows="4" name="message" aria-label="Cuéntenos su consulta" placeholder="Cuéntenos su consulta*" required>{{ form.message.value|default_if_none:'' }}</textarea>
                                     {% for error in form.message.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
                                 </div>
                                 <div class="col-xl-7 col-md-8 last-paragraph-no-margin">

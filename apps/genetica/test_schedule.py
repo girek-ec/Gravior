@@ -35,7 +35,8 @@ class GeneticsScheduleTemplateTests(TestCase):
         self.assertContains(response, 'data-to="7"')
         self.assertContains(response, 'Cobb500')
         self.assertContains(response, 'Documentos')
-        self.assertContains(response, 'interactive-banner-style-04')
+        self.assertContains(response, '<article class="ge05-feature-card ')
+        self.assertNotContains(response, 'interactive-banner-style-04')
         self.assertContains(response, '>Cobb500</h2>')
         self.assertContains(response, 'Características de la genética')
         self.assertContains(response, 'Eficiencia productiva')
@@ -45,19 +46,15 @@ class GeneticsScheduleTemplateTests(TestCase):
 
         # Simular ausencia de imágenes administrables.
         GeneticsPage.objects.update(
-            hero_image='',
-            intro_icon='',
-            intro_image=''
+            hero_image=''
         )
 
         GeneticLine.objects.update(
             brand_logo='',
-            intro_image='',
-            secondary_image=''
+            intro_image=''
         )
 
         GeneticTechnicalItem.objects.update(image='')
-        GeneticFeature.objects.update(image='')
 
         response = self.client.get('/genetica/')
 
@@ -68,7 +65,6 @@ class GeneticsScheduleTemplateTests(TestCase):
             'genetics-hero.webp',
             'genetics-intro-main.webp',
             'genetics-item-default.webp',
-            'genetics-feature-default.webp',
         ):
             with self.subTest(image=image):
                 self.assertContains(response, image)
