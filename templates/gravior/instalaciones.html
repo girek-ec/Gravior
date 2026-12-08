@@ -161,77 +161,146 @@
         </div>
 
 
-<!-- IN-04.2 | Tarjetas dinámicas -->
-<div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center"
-     data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+        <!-- IN-04.2 | Tarjetas dinámicas -->
+        <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 row-cols-sm-2 justify-content-center"
+             data-anime='{ "el": "childs", "translateX": [-30, 0], "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
 
-    {% for facility in facility_cards %}
-    <div class="col gravior-facility-card mb-30px">
+            {% for facility in facility_cards %}
+            <div class="col gravior-facility-card mb-30px">
 
-        <div class="gravior-facility-visual"
-             tabindex="0"
-             aria-label="{{ facility.title|default:facility.name }}. {{ facility.summary }}">
+                <div class="gravior-facility-visual"
+                     tabindex="0"
+                     aria-label="{{ facility.title|default:facility.name }}. {{ facility.summary }}">
 
-            <!-- IN-04.2.A | Fotografía principal -->
-            <img src="{% if facility.main_image %}{{ facility.main_image.url }}{% else %}{% static 'gravior/facilities/card-default.webp' %}{% endif %}"
-                 class="gravior-facility-image"
-                 alt="{{ facility.title|default:facility.name }}"
-                 loading="lazy">
+                    <!-- IN-04.2.A | Fotografía principal -->
+                    <img src="{% if facility.main_image %}{{ facility.main_image.url }}{% else %}{% static 'gravior/facilities/card-default.webp' %}{% endif %}"
+                         class="gravior-facility-image"
+                         alt="{{ facility.title|default:facility.name }}"
+                         loading="lazy">
 
-            <!-- IN-04.2.B | Información al pasar el cursor -->
-            <div class="gravior-facility-overlay">
+                    <!-- IN-04.2.B | Información al pasar el cursor -->
+                    <div class="gravior-facility-overlay">
 
-                <img src="{% static 'gravior/facilities/card-icon.webp' %}"
-                     class="gravior-facility-icon"
-                     alt=""
-                     aria-hidden="true"
-                     loading="lazy">
+                        <img src="{% static 'gravior/facilities/card-icon.webp' %}"
+                             class="gravior-facility-icon"
+                             alt=""
+                             aria-hidden="true"
+                             loading="lazy">
 
-                <p class="gravior-facility-description">
-                    {{ facility.summary|truncatechars:170 }}
-                </p>
+                        <p class="gravior-facility-description">
+                            {{ facility.summary|truncatechars:170 }}
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- IN-04.2.C | Título -->
+                <span class="alt-font gravior-facility-title">
+                    {{ facility.name|default:facility.name }}
+                </span>
 
             </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Próximamente, información sobre nuestras instalaciones.</p>
+            </div>
+            {% endfor %}
+
         </div>
-
-        <!-- IN-04.2.C | Título -->
-        <span class="alt-font gravior-facility-title">
-            {{ facility.name|default:facility.name }}
-        </span>
-
+        <!-- FIN IN-04.2 -->
     </div>
-    {% empty %}
-    <div class="col-12 text-center">
-        <p>Próximamente, información sobre nuestras instalaciones.</p>
-    </div>
-    {% endfor %}
 
-</div>
-<!-- FIN IN-04.2 -->
-
-
-
-    </div>
 </section>
 <!-- FIN IN-04 -->
-<!-- IN-05 | INFRAESTRUCTURA CON PROPÓSITO: textos y fotografías -->
-<section id="gravior-instalaciones-05" class="position-relative pb-0 z-index-0">
-    <img src="{% if facility_page.purpose_decoration_image %}{{ facility_page.purpose_decoration_image.url }}{% else %}{% static 'gravior/facilities/purpose-decoration.webp' %}{% endif %}" class="position-absolute right-0px bottom-30px d-none d-xl-inline-block z-index-minus-1" data-bottom-top="transform: translateY(-50px)" data-top-bottom="transform: translateY(50px)" alt="" aria-hidden="true" loading="lazy">
+
+
+<!-- IN-05 | INFRAESTRUCTURA CON PROPÓSITO -->
+<style>
+    #gravior-instalaciones-05 {
+        position: relative;
+        overflow: hidden;
+        padding-top: clamp(50px, 6vw, 90px);
+        padding-bottom: clamp(50px, 6vw, 90px);
+    }
+    #gravior-instalaciones-05 .grv-purpose-content {
+        min-width: 0;
+    }
+    #gravior-instalaciones-05 .grv-purpose-heading {
+        font-size: clamp(36px, 3.5vw, 54px);
+        line-height: 1.08;
+        overflow-wrap: break-word;
+    }
+    #gravior-instalaciones-05 .grv-purpose-media {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        width: 100%;
+        border-radius: 6px;
+    }
+    #gravior-instalaciones-05 .grv-purpose-decoration {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        z-index: 0;
+        pointer-events: none;
+    }
+    #gravior-instalaciones-05 .grv-purpose-figure {
+        position: relative;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        z-index: 1;
+    }
+</style>
+<section id="gravior-instalaciones-05">
     <div class="container">
-        <div class="row">
-            <div class="col-xl-6 col-md-6 col-lg-6 order-2 order-lg-1 pt-70px pb-70px sm-pt-0 sm-pb-40px" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay":0, "staggervalue": 200, "easing": "easeOutQuad" }'>
-                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">{{ facility_page.purpose_eyebrow|default:"Infraestructura con propósito" }}</span>
-                <h2 class="h1 alt-font fw-700 ls-minus-1px text-dark-gray mb-15px">{{ facility_page.purpose_heading|default:"Instalaciones alineadas con calidad y bioseguridad" }}<span class="text-base-color">.</span></h2>
-                <p class="w-85 xl-w-100">{{ facility_page.purpose_description|default:"La operación se desarrolla bajo criterios de calidad, bioseguridad y eficiencia." }}</p>
-                {% if facility_page.purpose_cta_text and facility_page.purpose_cta_url %}<div class="d-flex align-items-center"><i class="bi bi-telephone-outbound icon-extra-medium text-base-color me-10px" aria-hidden="true"></i><a href="{{ facility_page.purpose_cta_url }}" class="fs-15 lh-16 fw-700 text-uppercase text-dark-gray text-decoration-line-bottom">{{ facility_page.purpose_cta_text }}</a></div>{% endif %}
+        <div class="row align-items-center g-4 g-lg-5">
+            <!-- IN-05.1 | Contenido editorial -->
+            <div class="col-12 col-lg-6 order-1 grv-purpose-content">
+                <span class="fs-19 lh-20 ls-0px fw-600 text-dark-gray d-inline-block text-decoration-line-bottom-medium border-color-base-color mb-25px">
+                    {{ facility_page.purpose_eyebrow|default:"Infraestructura con propósito" }}
+                </span>
+                <h2 class="grv-purpose-heading alt-font fw-700 ls-minus-1px text-dark-gray mb-20px">
+                    {{ facility_page.purpose_heading|default:"Instalaciones alineadas con calidad y bioseguridad" }}<span class="text-base-color">.</span>
+                </h2>
+                <p class="mb-25px">
+                    {{ facility_page.purpose_description|default:"La operación se desarrolla bajo criterios de calidad, bioseguridad y eficiencia." }}
+                </p>
+                {% if facility_page.purpose_cta_text and facility_page.purpose_cta_url %}
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-telephone-outbound icon-extra-medium text-base-color me-10px" aria-hidden="true"></i>
+                    <a href="{{ facility_page.purpose_cta_url }}" class="fs-15 lh-16 fw-700 text-uppercase text-dark-gray text-decoration-line-bottom">
+                        {{ facility_page.purpose_cta_text }}
+                    </a>
+                </div>
+                {% endif %}
             </div>
-            <div class="col-xl-6 col-md-6 col-lg-6 order-2 order-lg-1 align-self-end text-center" data-anime='{ "scale":[0.9,1], "opacity": [0,1], "duration": 1500, "delay": 100, "staggervalue": 100, "easing": "easeOutQuad" }'>
-                <img src="{% if facility_page.purpose_figure_image %}{{ facility_page.purpose_figure_image.url }}{% else %}{% static 'gravior/facilities/purpose-figure.webp' %}{% endif %}" alt="" loading="lazy" class="img-fluid">
+            <!-- IN-05.2 | Fotografías administrables -->
+            <div class="col-12 col-lg-6 order-2">
+                <div class="grv-purpose-media">
+                    <!-- IN-05.2.A | Imagen decorativa -->
+                    <img src="{% if facility_page.purpose_decoration_image %}{{ facility_page.purpose_decoration_image.url }}{% else %}{% static 'gravior/facilities/purpose-decoration.webp' %}{% endif %}"
+                         class="grv-purpose-decoration d-none d-xl-block"
+                         alt=""
+                         aria-hidden="true"
+                         loading="lazy">
+                    <!-- IN-05.2.B | Fotografía principal -->
+                    <img src="{% if facility_page.purpose_figure_image %}{{ facility_page.purpose_figure_image.url }}{% else %}{% static 'gravior/facilities/purpose-figure.webp' %}{% endif %}"
+                         class="grv-purpose-figure"
+                         alt="{{ facility_page.purpose_heading|default:'Infraestructura avícola GRAVIOR' }}"
+                         loading="lazy">
+                </div>
             </div>
         </div>
     </div>
 </section>
 <!-- FIN IN-05 -->
+
+
 
 <!-- IN-06 | BANNER DE EQUIPO: fotografía panorámica, icono, texto y CTA -->
 <section id="gravior-instalaciones-06" class="p-0 position-relative" style=" margin-top: 85px!important; margin-bottom: 90px!important;">
