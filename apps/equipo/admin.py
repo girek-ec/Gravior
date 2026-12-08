@@ -84,9 +84,9 @@ class TeamMemberAdmin(admin.ModelAdmin):
 
 @admin.register(TeamDepartment)
 class TeamDepartmentAdmin(admin.ModelAdmin):
-    list_display = ('name', 'responsible', 'email', 'show_institutional_email', 'phone', 'whatsapp', 'show_in_contact', 'order', 'is_active')
-    list_editable = ('show_in_contact', 'order', 'is_active')
-    list_filter = ('is_active', 'show_in_contact', 'show_institutional_email', 'show_email', 'show_phone', 'show_whatsapp')
+    list_display = ('name', 'responsible', 'email', 'show_institutional_email', 'phone', 'whatsapp', 'footer_show_email', 'footer_show_phone', 'footer_show_whatsapp', 'show_in_contact', 'order', 'is_active')
+    list_editable = ('footer_show_email', 'footer_show_phone', 'footer_show_whatsapp', 'show_in_contact', 'order', 'is_active')
+    list_filter = ('is_active', 'show_in_contact', 'show_institutional_email', 'show_email', 'show_phone', 'show_whatsapp', 'footer_show_email', 'footer_show_phone', 'footer_show_whatsapp')
     list_select_related = ('responsible',)
     search_fields = ('name', 'slug', 'responsible__name', 'email', 'phone', 'whatsapp')
     prepopulated_fields = {'slug': ('name',)}
@@ -98,7 +98,11 @@ class TeamDepartmentAdmin(admin.ModelAdmin):
         }),
         ('Canales de contacto institucional', {
             'fields': ('email', 'show_institutional_email', 'phone', 'whatsapp', 'whatsapp_message'),
-            'description': 'Canales propios del departamento. Escriba directamente el correo institucional. El interruptor de publicación controla su aparición en el footer. Los integrantes pueden seleccionar estos canales en CO-02; en Automático se utilizan para el responsable principal.',
+            'description': 'Canales propios del departamento. Escriba directamente el correo institucional. El interruptor de publicación autoriza el correo institucional. Para mostrarlo en el footer, active también su casilla específica. Los integrantes pueden seleccionar estos canales en CO-02; en Automático se utilizan para el responsable principal.',
+        }),
+        ('FO-01 · Visibilidad en el pie de página', {
+            'fields': ('footer_show_email', 'footer_show_phone', 'footer_show_whatsapp'),
+            'description': 'Seleccione qué canales institucionales aparecen en el footer. El departamento debe estar activo y el dato debe estar completo. No se sustituye por datos de Configuración general ni de integrantes. El correo requiere publicación institucional y WhatsApp requiere el interruptor global activo. Estas casillas no modifican CO-02.',
         }),
         ('Visibilidad en Contacto', {
             'fields': ('show_email', 'show_phone', 'show_whatsapp', 'show_in_contact'),

@@ -1,60 +1,123 @@
-{% load static %}
-<footer class="half-footer bg-nero-grey position-relative pb-0">
-            <div class="container">
-                <div class="row justify-content-center align-items-center align-items-lg-end mb-5 text-center text-sm-start sm-mb-30px">
-                    <!-- start footer column -->
-                    <div class="col-lg-3 col-md-12 col-sm-6 text-lg-start text-md-center md-mb-30px">
-                        <a href="{% url 'inicio:index' %}" class="footer-logo d-inline-block">
-                            <img src="{{ logo_white_url }}" data-at2x="{{ logo_white_url }}" alt="{{ site_config.company_name }}">
-                        </a>
-                    </div>
-                    <!-- end footer column -->
-                    <!-- start footer column -->
-                    <div class="col-lg-3 col-md-4 col-sm-6 fs-16 lh-26 fw-500 last-paragraph-no-margin sm-mb-30px">
-                        <span class="text-white ls-05px d-block fs-17 mb-5px">Hablemos de tu producción</span>
-                        {% if site_config.phone %}<div><i class="feather icon-feather-phone-call icon-very-small me-10px"></i><a href="tel:{{ site_config.phone_link }}">{{ site_config.phone }}</a></div>{% endif %}
-                        {% for department in department_emails %}
-                        <div><i class="feather icon-feather-mail icon-very-small me-10px"></i><a href="mailto:{{ department.email }}" class="text-decoration-line-bottom" title="{{ department.name }}">{{ department.email }}</a></div>
-                        {% empty %}{% if site_config.main_email %}
-                        <div><i class="feather icon-feather-mail icon-very-small me-10px"></i><a href="mailto:{{ site_config.main_email }}" class="text-decoration-line-bottom">{{ site_config.main_email }}</a></div>
-                        {% endif %}{% endfor %}
-                    </div>
-                    <!-- end footer column -->  
-                    <!-- start footer column -->
-                    <div class="col-lg-3 col-md-4 col-sm-6 fs-16 lh-26 fw-500 last-paragraph-no-margin xs-mb-30px">
-                        <span class="text-white ls-05px d-block fs-17 mb-5px">Ubicación</span>
-                        <p class="w-90 xs-w-70 xs-mx-auto">{% if site_config.google_maps_url %}<a href="{{ site_config.google_maps_url }}" target="_blank" rel="noopener">{{ site_config.location_text }}</a>{% else %}{{ site_config.location_text }}{% endif %}</p>
-                    </div>
-                    <!-- end footer column -->
-                    <!-- start footer column -->
-                    <div class="col-lg-3 col-md-4 col-sm-6 fs-16 lh-26 fw-500 last-paragraph-no-margin">
-                        <span class="text-white ls-05px d-block fs-17 mb-5px">Horario de atención</span>
-                        {% if site_config.business_hours %}<span class="d-block">{{ site_config.business_hours }}</span>{% endif %}
-                    </div>
-                    <!-- end footer column -->
-                </div>
-                <div class="footer-bottom position-relative pt-25px pb-25px border-top border-color-transparent-white-light">                    
-                    <div class="row align-items-center">
-                        <div class="col-lg-4 text-center text-lg-start md-mb-15px"> 
-                            <span class="fs-16 fw-500">&COPY; {{ site_config.copyright_text }} {{ site_config.company_name }}</span>
-                            <!-- Desarrollado por GIREKSTUDIO -->
-                            <span class="d-block fs-14 fw-400 mt-5px">Desarrollado por <a href="https://benitez-ec.com/girekstudio/" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-line-bottom fw-500">GIREKSTUDIO</a></span>
-                        </div>   
-                        <div class="col-lg-8 text-center text-lg-end"> 
-                            <ul class="footer-navbar fs-16 fw-500"> 
-                                <li class="nav-item"><a href="{% url 'inicio:index' %}" class="nav-link">Inicio</a></li>
-                                <li class="nav-item"><a href="{% url 'empresa:index' %}" class="nav-link">Nosotros</a></li>
-                                <li class="nav-item"><a href="{% url 'genetica:index' %}" class="nav-link">Genética</a></li>
-                                <li class="nav-item"><a href="{% url 'calidad:index' %}" class="nav-link">Calidad y bioseguridad</a></li>
-                                <li class="nav-item"><a href="{% url 'productos:index' %}" class="nav-link">Productos</a></li>
-                                <li class="nav-item"><a href="{% url 'infraestructura:index' %}" class="nav-link">Instalaciones</a></li>
-                                <li class="nav-item"><a href="{% url 'equipo:index' %}" class="nav-link">Equipo</a></li>
-                                <li class="nav-item"><a href="{% url 'aliados:index' %}" class="nav-link">Aliados</a></li>
-                                <li class="nav-item"><a href="{% url 'actualidad:index' %}" class="nav-link">Actualidad</a></li>
-                                <li class="nav-item"><a href="{% url 'contacto:index' %}" class="nav-link">Contacto</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>                
+{% load static footer_channels %}
+<style>
+    footer.grv-footer {padding-top:38px!important;padding-bottom:0!important;}
+    .grv-footer .grv-footer-main {margin-bottom:26px;row-gap:20px;}
+    .grv-footer .grv-footer-departments {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px;}
+    .grv-footer .grv-footer-department {min-width:0;line-height:1.4;}
+    .grv-footer .grv-footer-department-name {margin-bottom:3px;}
+    .grv-footer .grv-footer-channel {display:flex;align-items:baseline;gap:7px;line-height:1.45;}
+    .grv-footer .grv-footer-channel + .grv-footer-channel {margin-top:2px;}
+    .grv-footer .grv-footer-channel i {flex-shrink:0;width:16px;text-align:center;}
+    .grv-footer .grv-footer-channel a {min-width:0;overflow-wrap:anywhere;}
+    .grv-footer .grv-footer-channel a,.grv-footer .grv-footer-channel a:hover,.grv-footer .grv-footer-channel a:focus {text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;background-image:none!important;}
+    .grv-footer .grv-footer-channel a:hover,.grv-footer .grv-footer-channel a:focus-visible {color:#fff;}
+    .grv-footer .grv-footer-channel a:focus-visible {outline:1px solid #fff;outline-offset:3px;}
+    .grv-footer .grv-footer-heading {margin-bottom:8px;line-height:1.4;}
+    .grv-footer .grv-footer-location {margin-bottom:10px;}
+    .grv-footer .grv-footer-location p,.grv-footer .grv-footer-hours {line-height:1.45;}
+    .grv-footer .grv-footer-social {margin-top:10px;}
+    .grv-footer .grv-footer-social-links {display:flex;flex-wrap:wrap;gap:7px;}
+    .grv-footer .grv-footer-social-link {display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.22);border-radius:50%;color:#fff;font-size:14px;line-height:1;text-decoration:none;transition:background-color .2s,border-color .2s;}
+    .grv-footer .grv-footer-social-link:hover,.grv-footer .grv-footer-social-link:focus-visible {background-color:#882920;border-color:#882920;color:#fff;}
+    .grv-footer .grv-footer-social-link:focus-visible {outline:2px solid #fff;outline-offset:2px;}
+    .grv-footer .footer-bottom {padding-top:15px!important;padding-bottom:15px!important;}
+    .grv-footer .footer-navbar {line-height:1.6;margin-bottom:0;}
+    @media (max-width:991.98px) {
+        footer.grv-footer {padding-top:30px!important;}
+        .grv-footer .grv-footer-main {margin-bottom:20px;}
+    }
+    @media (max-width:575.98px) {
+        .grv-footer .grv-footer-departments {grid-template-columns:minmax(0,1fr);gap:10px;}
+        .grv-footer .grv-footer-main {row-gap:18px;}
+    }
+</style>
+{% footer_department_channels site_config as footer_contacts %}
+{% regroup footer_contacts by department_id as footer_departments %}
+<footer class="half-footer bg-nero-grey position-relative pb-0 grv-footer">
+    <div class="container">
+        <div class="row justify-content-center align-items-start grv-footer-main">
+            <!-- FO-01.1 | Identidad corporativa -->
+            <div class="col-lg-2 col-12 text-center text-lg-start">
+                <a href="{% url 'inicio:index' %}" class="footer-logo d-inline-block">
+                    <img src="{{ logo_white_url }}" data-at2x="{{ logo_white_url }}" alt="{{ site_config.company_name }}">
+                </a>
             </div>
-        </footer>
+            <!-- FO-01.2 | Contactos por departamento -->
+            {% if footer_departments %}
+            <div class="col-lg-7 col-md-8 col-12 fs-15 fw-500">
+                <span class="text-white ls-05px d-block fs-17 grv-footer-heading">Contactos corporativos</span>
+                <div class="grv-footer-departments">
+                    {% for group in footer_departments %}
+                    <div class="grv-footer-department">
+                        <span class="text-white fw-600 d-block grv-footer-department-name">{{ group.list.0.department_name }}</span>
+                        {% for channel in group.list %}
+                        <div class="grv-footer-channel">
+                            {% if channel.kind == 'phone' %}
+                            <i class="feather icon-feather-phone-call icon-very-small" aria-hidden="true"></i>
+                            {% elif channel.kind == 'email' %}
+                            <i class="feather icon-feather-mail icon-very-small" aria-hidden="true"></i>
+                            {% else %}
+                            <i class="fa-brands fa-whatsapp icon-very-small" aria-hidden="true"></i>
+                            {% endif %}
+                            <a href="{{ channel.href }}" title="{{ channel.label }}" aria-label="{{ channel.label }}: {{ channel.value }}"{% if channel.kind == 'whatsapp' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ channel.value }}</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            <!-- FO-01.3 | Ubicación y horario en una columna -->
+            <div class="{% if footer_departments %}col-lg-3 col-md-4{% else %}col-lg-10 col-md-12{% endif %} col-12 fs-15 lh-26 fw-500 last-paragraph-no-margin">
+                {% if site_config.location_text %}
+                <div class="grv-footer-location">
+                    <span class="text-white ls-05px d-block fs-17 mb-5px">Ubicación</span>
+                    <p class="mb-0">{% if site_config.google_maps_url %}<a href="{{ site_config.google_maps_url }}" target="_blank" rel="noopener noreferrer">{{ site_config.location_text }}</a>{% else %}{{ site_config.location_text }}{% endif %}</p>
+                </div>
+                {% endif %}
+                {% if site_config.business_hours %}
+                <div class="grv-footer-hours">
+                    <span class="text-white ls-05px d-block fs-17 mb-5px">Horario de atención</span>
+                    <span class="d-block">{{ site_config.business_hours }}</span>
+                </div>
+                {% endif %}
+                <!-- FO-01.4 | Redes sociales activas (CG-07) -->
+                {% if social_networks %}
+                <div class="grv-footer-social">
+                    <span class="text-white ls-05px d-block fs-17 mb-5px">Síguenos</span>
+                    <div class="grv-footer-social-links">
+                        {% for network in social_networks %}
+                        <a href="{{ network.url }}" class="grv-footer-social-link" target="_blank" rel="noopener noreferrer" title="{{ network.name }}" aria-label="{{ network.name }}">
+                            <i class="{{ network.icon_class|default:'fa-solid fa-link' }}" aria-hidden="true"></i>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="footer-bottom position-relative border-top border-color-transparent-white-light">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-center text-lg-start md-mb-15px">
+                    <span class="fs-16 fw-500">&COPY; {{ site_config.copyright_text }} {{ site_config.company_name }}</span>
+                    <!-- Desarrollado por GIREKSTUDIO -->
+                    <span class="d-block fs-14 fw-400 mt-5px">Desarrollado por <a href="https://benitez-ec.com/girekstudio/" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-line-bottom fw-500">GIREKSTUDIO</a></span>
+                </div>
+                <div class="col-lg-8 text-center text-lg-end">
+                    <ul class="footer-navbar fs-16 fw-500">
+                        <li class="nav-item"><a href="{% url 'inicio:index' %}" class="nav-link">Inicio</a></li>
+                        <li class="nav-item"><a href="{% url 'empresa:index' %}" class="nav-link">Nosotros</a></li>
+                        <li class="nav-item"><a href="{% url 'genetica:index' %}" class="nav-link">Genética</a></li>
+                        <li class="nav-item"><a href="{% url 'calidad:index' %}" class="nav-link">Calidad y bioseguridad</a></li>
+                        <li class="nav-item"><a href="{% url 'productos:index' %}" class="nav-link">Productos</a></li>
+                        <li class="nav-item"><a href="{% url 'infraestructura:index' %}" class="nav-link">Instalaciones</a></li>
+                        <li class="nav-item"><a href="{% url 'equipo:index' %}" class="nav-link">Equipo</a></li>
+                        <li class="nav-item"><a href="{% url 'aliados:index' %}" class="nav-link">Aliados</a></li>
+                        <li class="nav-item"><a href="{% url 'actualidad:index' %}" class="nav-link">Actualidad</a></li>
+                        <li class="nav-item"><a href="{% url 'contacto:index' %}" class="nav-link">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
