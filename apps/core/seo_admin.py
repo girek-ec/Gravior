@@ -28,14 +28,13 @@ class SEOAdminMixin:
             key = {
                 'inicio.HomePageContent':'inicio','empresa.AboutPage':'nosotros',
                 'genetica.GeneticsPage':'genetica','calidad.QualityPage':'calidad',
-                'productos.ProductCatalogSEO':'productos',
                 'infraestructura.FacilityPage':'instalaciones','equipo.TeamPage':'equipo',
                 'aliados.PartnerPage':'aliados','actualidad.NewsPage':'actualidad',
                 'actualidad.Post':'post','contacto.ContactPage':'contacto',
             }.get(self.model._meta.label,'')
         code = {
             'inicio':'IN','nosotros':'NO','genetica':'GE','calidad':'CA',
-            'productos':'PR','instalaciones':'IN','equipo':'EQ','aliados':'AL',
+            'instalaciones':'IN','equipo':'EQ','aliados':'AL',
             'actualidad':'AC','post':'AC','contacto':'CO',
         }.get(key,'SEO')
         result.append((f'{code}-SEO · Metadatos de la página y redes sociales', {
@@ -56,7 +55,7 @@ class SEOAdminMixin:
         return key_for_model(obj) if obj else {
             'inicio.HomePageContent':'inicio','empresa.AboutPage':'nosotros',
             'genetica.GeneticsPage':'genetica','calidad.QualityPage':'calidad',
-            'productos.ProductCatalogSEO':'productos','infraestructura.FacilityPage':'instalaciones',
+            'infraestructura.FacilityPage':'instalaciones',
             'equipo.TeamPage':'equipo','aliados.PartnerPage':'aliados','actualidad.NewsPage':'actualidad',
             'contacto.ContactPage':'contacto',
         }.get(self.model._meta.label, '')

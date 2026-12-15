@@ -1,3 +1,4 @@
+from urllib.parse import urlsplit
 from django.urls import reverse
 from django.views.generic import TemplateView
 
@@ -5,6 +6,19 @@ from apps.empresa.models import AboutPage
 from apps.equipo.models import TeamMember
 
 from .models import Differential, HeroSlide, ProcessStep, Statistic, HomePageContent, HomeSolutionTab, HomeTestimonial
+
+def public_solution_url(value):
+    """Evita enlaces a Productos, incluso si existían como personalización de Inicio."""
+    try:
+        url = urlsplit(value or '')
+    except ValueError:
+        return value
+    if (not url.netloc or url.hostname in ('gravior.ec', 'www.gravior.ec')) and (
+        url.path.rstrip('/') == '/productos' or url.path.startswith('/productos/')
+    ):
+        return reverse('genetica:index')
+    return value
+
 
 def solution_tabs(home_sections=None):
     """IN-05: publicación exclusivamente administrable; sin respaldo automático ni límite."""
@@ -22,12 +36,10 @@ def solution_tabs(home_sections=None):
         elif item.product_id and item.product and item.product.is_active:
             product = item.product
             category = getattr(product, 'category', None)
-            url = reverse('productos:index')
-            if category:
-                url += f'?categoria={category.slug}'
+            # El origen histórico se conserva; ya no existe un catálogo público independiente.
             base = dict(label=product.name, title=product.summary,
                         text=product.description, focus=category.name if category else '',
-                        image=product.main_image, url=url)
+                        image=product.main_image, url=reverse('genetica:index'))
         elif item.quality_area_id and item.quality_area and item.quality_area.is_active:
             area = item.quality_area
             base = dict(label=area.name, title=area.description, text='', focus='',
@@ -40,7 +52,7 @@ def solution_tabs(home_sections=None):
             text=item.text_override or base['text'],
             focus=item.focus_override or base['focus'],
             image=item.image_override or base['image'],
-            url=item.url_override or base['url'],
+            url=public_solution_url(item.url_override or base['url']),
         ))
     return tabs
 

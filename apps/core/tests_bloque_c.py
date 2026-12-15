@@ -3,7 +3,7 @@ from io import StringIO
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.db.models import ProtectedError
-from django.test import TestCase
+from django.test import TestCase, RequestFactory
 from django.urls import reverse
 
 from apps.infraestructura.models import FacilityCategory
@@ -123,31 +123,37 @@ class BlockCAdminTests(SeedCMixin, TestCase):
 
     def test_admin_groups_order(self):
         labels = [app['app_label'] for app in self.client.get(reverse('admin:index')).context['app_list']]
-        self.assertEqual(labels[:7], ['core', 'inicio', 'empresa', 'genetica', 'calidad', 'productos',
-                                      'infraestructura'])
+        self.assertEqual(labels[:6], ['core', 'inicio', 'empresa', 'genetica', 'calidad', 'infraestructura'])
 
 
 class BlockCViewsTests(SeedCMixin, TestCase):
+    def archived_catalog(self, url='/productos/'):
+        # Test directo del catálogo archivado, no una ruta accesible públicamente.
+        from apps.productos.views import ProductListView
+        response = ProductListView.as_view()(RequestFactory().get(url))
+        response.render()
+        return response
+
     def test_pages_with_empty_tables(self):
-        for path in ('/productos/', '/productos/?categoria=nada', '/instalaciones/', '/'):
+        for path in ('/instalaciones/', '/'):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
-        self.assertNotContains(self.client.get('/productos/'), 'col pricing-table-style-10')
+        self.assertNotContains(self.archived_catalog(), 'col pricing-table-style-10')
         self.assertNotContains(self.client.get('/instalaciones/'), 'class="col gravior-facility-card mb-30px"')
 
     def test_products_page_and_filter(self):
         self.seed_c()
-        response = self.client.get('/productos/')
+        response = self.archived_catalog()
         self.assertContains(response, 'col pricing-table-style-10', count=3)
         self.assertContains(response, 'Control sanitario')
         self.assertContains(response, 'Destacado', count=2)
         self.assertContains(response, '?categoria=bioseguridad')
         self.assertContains(response, 'Documento de ejemplo – reemplazar', count=3)
-        filtered = self.client.get('/productos/?categoria=bioseguridad')
+        filtered = self.archived_catalog('/productos/?categoria=bioseguridad')
         self.assertContains(filtered, 'col pricing-table-style-10', count=1)
         self.assertNotContains(filtered, '>Asesoría técnica</span>')
-        self.assertEqual(len(filtered.context['product_cards']), 1)
-        self.assertEqual(filtered.context['product_cards'][0]['product'].name, 'Control sanitario')
+        self.assertEqual(len(filtered.context_data['product_cards']), 1)
+        self.assertEqual(filtered.context_data['product_cards'][0]['product'].name, 'Control sanitario')
 
     def test_inactive_items_are_hidden(self):
         self.seed_c()
@@ -155,10 +161,10 @@ class BlockCViewsTests(SeedCMixin, TestCase):
         ProductDocument.objects.update(is_active=False)
         Product.objects.filter(name='Línea genética').update(is_active=False)
         FacilityCategory.objects.filter(name='Área de cuarentena').update(is_active=False)
-        response = self.client.get('/productos/')
+        response = self.archived_catalog()
         self.assertNotContains(response, 'Prevención de riesgos')
         self.assertNotContains(response, '.pdf')
-        self.assertEqual(len(response.context['product_cards']), 2)
+        self.assertEqual(len(response.context_data['product_cards']), 2)
         self.assertNotContains(response, '>Línea genética</span>')
         facilities = self.client.get('/instalaciones/')
         self.assertNotContains(facilities, 'Cuarentena')
@@ -166,14 +172,14 @@ class BlockCViewsTests(SeedCMixin, TestCase):
 
     def test_inquiry_button_whatsapp_or_contact(self):
         self.seed_c()
-        self.assertContains(self.client.get('/productos/'), reverse('contacto:index'))
+        self.assertContains(self.archived_catalog(), reverse('contacto:index'))
         SiteConfiguration.objects.create(company_name='Empresa', logo='site/logo.png', short_description='x',
                                          whatsapp_number='+593 00 000 0000', whatsapp_message='Hola',
                                          copyright_text='Copyright')
-        response = self.client.get('/productos/')
+        response = self.archived_catalog()
         self.assertContains(response, 'https://wa.me/593000000000?text=Hola')
         SiteConfiguration.objects.update(whatsapp_enabled=False)
-        self.assertNotContains(self.client.get('/productos/'), 'wa.me')
+        self.assertNotContains(self.archived_catalog(), 'wa.me')
 
     def test_facility_cards(self):
         self.seed_c()
@@ -211,7 +217,7 @@ class BlockCViewsTests(SeedCMixin, TestCase):
             product=product, order=1, is_active=True
         )
 
-        expected_url = f"{reverse('productos:index')}?categoria={product.category.slug}"
+        expected_url = reverse('genetica:index')
 
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)

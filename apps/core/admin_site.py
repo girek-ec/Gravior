@@ -23,7 +23,7 @@ APP_LABELS = {
     'empresa': '02 · Nosotros',
     'genetica': '03 · Genética',
     'calidad': '04 · Calidad y bioseguridad',
-    'productos': '05 · Productos',
+    'productos': 'Archivo interno · Productos retirados',
     'infraestructura': '06 · Instalaciones',
     'equipo': '07 · Equipo',
     'aliados': '08 · Aliados',
@@ -139,7 +139,7 @@ class GraviorAdminSite(AdminSite):
         model = model_or_iterable
         if getattr(model, '_meta', None) and model._meta.label in {
             'inicio.HomePageContent', 'empresa.AboutPage', 'genetica.GeneticsPage',
-            'calidad.QualityPage', 'productos.ProductCatalogSEO', 'infraestructura.FacilityPage',
+            'calidad.QualityPage', 'infraestructura.FacilityPage',
             'equipo.TeamPage', 'aliados.PartnerPage', 'actualidad.NewsPage',
             'actualidad.Post', 'contacto.ContactPage',
         } and not issubclass(base, SEOAdminMixin):
@@ -164,6 +164,10 @@ class GraviorAdminSite(AdminSite):
 
     def get_app_list(self, request, app_label=None):
         app_list = super().get_app_list(request, app_label)
+        # Productos es un archivo interno, no una sección editorial pública.
+        # El acceso directo autorizado conserva los registros y sus relaciones.
+        if app_label is None:
+            app_list = [app for app in app_list if app['app_label'] != 'productos']
         for app in app_list:
             label = app['app_label']
             original_order = MODEL_ORDER.get(label, [])

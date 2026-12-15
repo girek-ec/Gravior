@@ -22,7 +22,7 @@ PAGINAS = {
         ('IN-02', 'Franja de mensajes', ('inicio.HomePageContent',)),
         ('IN-03', 'Sobre GRAVIOR', ('inicio.HomePageContent', 'empresa.AboutPage')),
         ('IN-04', 'Por qué GRAVIOR · diferenciales e indicadores', ('inicio.HomePageContent', 'inicio.Differential', 'inicio.Statistic')),
-        ('IN-05', 'Soluciones y pestañas', ('inicio.HomePageContent', 'inicio.HomeSolutionTab', 'genetica.GeneticLine', 'productos.Product', 'calidad.QualityArea')),
+        ('IN-05', 'Soluciones y pestañas', ('inicio.HomePageContent', 'inicio.HomeSolutionTab', 'genetica.GeneticLine', 'calidad.QualityArea')),
         ('IN-06', 'Conocimiento aplicado', ('inicio.HomePageContent',)),
         ('IN-07', 'Proceso de trabajo y contacto comercial', ('inicio.HomePageContent', 'inicio.ProcessStep', 'core.CallToAction')),
         ('IN-08', 'Equipo técnico destacado', ('inicio.HomePageContent', 'equipo.TeamMember')),

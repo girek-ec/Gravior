@@ -6,7 +6,6 @@ PAGES = [
     ('empresa:index', '/nosotros/'),
     ('genetica:index', '/genetica/'),
     ('calidad:index', '/calidad-bioseguridad/'),
-    ('productos:index', '/productos/'),
     ('infraestructura:index', '/instalaciones/'),
     ('equipo:index', '/equipo/'),
     ('aliados:index', '/aliados/'),
@@ -14,7 +13,7 @@ PAGES = [
     ('contacto:index', '/contacto/'),
 ]
 
-PENDING_DETAILS = ['genetica:detail', 'productos:detail', 'infraestructura:detail']
+PENDING_DETAILS = ['genetica:detail', 'infraestructura:detail']
 
 
 class PublicPagesTests(TestCase):

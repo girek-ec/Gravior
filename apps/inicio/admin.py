@@ -229,7 +229,7 @@ class HomeSolutionTabAdmin(admin.ModelAdmin):
     fieldsets = (
         ('IN-05 · 1. Elegir el contenido que representa la pestaña', {
             'fields': ('genetic_line', 'product', 'quality_area'),
-            'description': 'Elige una sola opción. El contenido original sigue en su modelo. Se muestran todas las pestañas habilitadas, en el orden indicado, si su origen está activo y la sección IN-05 está publicada.'
+            'description': 'Elige una sola opción. Para nuevas pestañas utiliza Genética o Calidad. Producto se conserva como origen histórico; sus enlaces públicos dirigen a Genética. Se muestran todas las pestañas habilitadas si su origen está activo y la sección IN-05 está publicada.'
         }),
         ('IN-05 · 2. Personalizar solo para Inicio (opcional)', {
             'fields': ('label_override', 'title_override', 'text_override',
@@ -253,7 +253,7 @@ class HomeSolutionTabAdmin(admin.ModelAdmin):
         if obj.genetic_line_id:
             return 'Genética · ' + str(obj.genetic_line)
         if obj.product_id:
-            return 'Producto · ' + str(obj.product)
+            return 'Producto archivado · ' + str(obj.product)
         if obj.quality_area_id:
             return 'Calidad · ' + str(obj.quality_area)
         return 'Sin origen'

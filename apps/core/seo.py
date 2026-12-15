@@ -20,7 +20,6 @@ PAGE_DATA = {
     'nosotros': ('empresa:index', 'empresa.AboutPage', 'Nosotros', 'crafto/gravior/about/about-main.webp'),
     'genetica': ('genetica:index', 'genetica.GeneticsPage', 'Genética avícola', 'crafto/gravior/genetics/genetics-hero.webp'),
     'calidad': ('calidad:index', 'calidad.QualityPage', 'Calidad y bioseguridad', 'crafto/gravior/quality/placeholder-hero.webp'),
-    'productos': ('productos:index', 'productos.ProductCatalogSEO', 'Productos', 'gravior/products/placeholder-hero.webp'),
     'instalaciones': ('infraestructura:index', 'infraestructura.FacilityPage', 'Instalaciones', 'gravior/facilities/hero.webp'),
     'equipo': ('equipo:index', 'equipo.TeamPage', 'Equipo técnico', 'gravior/team/hero-default.webp'),
     'aliados': ('aliados:index', 'aliados.PartnerPage', 'Aliados', 'gravior/partners/hero-default.webp'),
@@ -90,10 +89,6 @@ def auto_texts(key, obj=None, config=None):
     elif key == 'calidad':
         title = _first(obj, ('page_title','intro_heading')) or title
         desc = _first(obj, ('description', 'intro', 'quality_commitment'))
-    elif key == 'productos':
-        product = apps.get_model('productos', 'Product').objects.filter(is_active=True, category__is_active=True).order_by('-is_featured','order','pk').first()
-        title = _first(obj, ('hero_heading', 'page_title')) or title
-        desc = _first(product, ('summary',)) or _first(config, ('short_description',))
     elif key == 'instalaciones':
         title = _first(obj, ('hero_heading','page_title')) or title
         desc = _first(obj, ('intro_description', 'purpose_description'))
@@ -127,7 +122,7 @@ def image_sources(key, obj=None, config=None):
     if obj is not None and getattr(obj, 'seo_image', None):
         sources.append(('PERSONALIZADA', obj.seo_image, ''))
     source_field = {
-        'nosotros':'main_image', 'genetica':'hero_image', 'calidad':'main_image', 'productos':'hero_image',
+        'nosotros':'main_image', 'genetica':'hero_image', 'calidad':'main_image',
         'instalaciones':'hero_image', 'equipo':'hero_image', 'aliados':'hero_image',
         'actualidad':'hero_image', 'contacto':'hero_image',
     }.get(key)
@@ -137,13 +132,6 @@ def image_sources(key, obj=None, config=None):
         slide = apps.get_model('inicio','HeroSlide').objects.filter(is_active=True).order_by('order','pk').first()
         if slide and slide.desktop_image:
             sources.append(('MEDIA', slide.desktop_image, ''))
-    if key == 'productos':
-        product = apps.get_model('productos','Product').objects.filter(is_active=True, category__is_active=True).order_by('-is_featured','order','pk').first()
-        if product:
-            if product.banner_image:
-                sources.append(('MEDIA', product.banner_image, ''))
-            if product.main_image:
-                sources.append(('MEDIA', product.main_image, ''))
     if key.startswith('post-') and obj:
         if obj.main_image:
             sources.append(('MEDIA', obj.main_image, ''))

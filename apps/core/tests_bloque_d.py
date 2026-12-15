@@ -82,8 +82,7 @@ class BlockDAdminTests(SeedDMixin, TestCase):
 
     def test_admin_groups_order(self):
         labels = [app['app_label'] for app in self.client.get(reverse('admin:index')).context['app_list']]
-        self.assertEqual(labels[:9], ['core', 'inicio', 'empresa', 'genetica', 'calidad', 'productos',
-                                      'infraestructura', 'equipo', 'aliados'])
+        self.assertEqual(labels[:8], ['core', 'inicio', 'empresa', 'genetica', 'calidad', 'infraestructura', 'equipo', 'aliados'])
 
 
 class BlockDViewsTests(SeedDMixin, TestCase):
