@@ -34,9 +34,13 @@
         <meta name="twitter:image:alt" content="{{ seo.image_alt }}">{% endif %}
         <script type="application/ld+json">{{ seo.schema_json|safe }}</script>
         {% endif %}
-        <!-- favicon icon -->
-        <link rel="shortcut icon" href="{{ favicon_url }}">
-        <link rel="apple-touch-icon" href="{% static 'crafto/images/gravior-57x57.png' %}">
+        <!-- Favicon e iconos corporativos -->
+        {% if favicon_url %}
+            <link rel="icon" href="{{ favicon_url }}">
+        {% else %}
+            <link rel="icon" type="image/png" sizes="114x114" href="{% static 'crafto/images/gravior-114x114.png' %}">
+        {% endif %}
+        <link rel="apple-touch-icon" sizes="57x57" href="{% static 'crafto/images/gravior-57x57.png' %}">
         <link rel="apple-touch-icon" sizes="72x72" href="{% static 'crafto/images/gravior-72x72.png' %}">
         <link rel="apple-touch-icon" sizes="114x114" href="{% static 'crafto/images/gravior-114x114.png' %}">
         <!-- google fonts preconnect -->
