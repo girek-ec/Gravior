@@ -5,7 +5,7 @@ from .models import CallToAction, SiteConfiguration, SocialNetwork
 # Imágenes de la maqueta usadas mientras no se carguen las oficiales en la configuración general.
 FALLBACK_LOGO = 'crafto/images/demo-gym-and-fitness-logo-black.png'
 FALLBACK_LOGO_WHITE = 'crafto/images/demo-gym-and-fitness-logo-white.png'
-FALLBACK_FAVICON = 'crafto/images/favicon.png'
+FALLBACK_FAVICON = 'crafto/images/gravior-114x114.png'
 
 
 def _image_url(image, fallback):
