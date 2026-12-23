@@ -6,13 +6,15 @@ Cada app declara sus rutas completas en su propio urls.py.
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
+from django.views.generic import RedirectView
+from django.templatetags.static import static as static_url
 from apps.core.seo import social_image_view
 from apps.core.search_index import robots_view, sitemap_view
-from django.urls import re_path
-from django.views.static import serve
 
 urlpatterns = [
+    path('favicon.ico', RedirectView.as_view(url=static_url('gravior/favicon.ico'), permanent=False), name='favicon'),
     path('robots.txt', robots_view, name='robots_txt'),
     path('sitemap.xml', sitemap_view, name='sitemap_xml'),
     path('admin/', admin.site.urls),
