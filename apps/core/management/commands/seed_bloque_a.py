@@ -44,7 +44,7 @@ SITE_CONFIGURATION = {
     'images': {
         'logo': 'demo-gym-and-fitness-logo-black.png',
         'logo_white': 'demo-gym-and-fitness-logo-white.png',
-        'favicon': 'favicon.png',
+        'favicon': '../../gravior/icons/favicon-96x96.png',
     },
 }
 

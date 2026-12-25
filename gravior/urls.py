@@ -15,6 +15,9 @@ from apps.core.search_index import robots_view, sitemap_view
 
 urlpatterns = [
     path('favicon.ico', RedirectView.as_view(url=static_url('gravior/favicon.ico'), permanent=False), name='favicon'),
+    path('favicon.png', RedirectView.as_view(url=static_url('gravior/icons/favicon-96x96.png'), permanent=False), name='favicon_png'),
+    # iOS también busca variantes en la raíz, por ejemplo apple-touch-icon-120x120-precomposed.png.
+    re_path(r'^apple-touch-icon(?:-\d+x\d+)?(?:-precomposed)?\.png$', RedirectView.as_view(url=static_url('gravior/icons/apple-touch-icon.png'), permanent=False), name='apple_touch_icon'),
     path('robots.txt', robots_view, name='robots_txt'),
     path('sitemap.xml', sitemap_view, name='sitemap_xml'),
     path('admin/', admin.site.urls),

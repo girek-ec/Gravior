@@ -5,7 +5,6 @@ from .models import CallToAction, SiteConfiguration, SocialNetwork
 # Imágenes de la maqueta usadas mientras no se carguen las oficiales en la configuración general.
 FALLBACK_LOGO = 'crafto/images/demo-gym-and-fitness-logo-black.png'
 FALLBACK_LOGO_WHITE = 'crafto/images/demo-gym-and-fitness-logo-white.png'
-FALLBACK_FAVICON = 'crafto/images/gravior-114x114.png'
 
 
 def _image_url(image, fallback):
@@ -41,5 +40,4 @@ def site(request):
         'ctas': {cta.code: cta for cta in CallToAction.objects.filter(is_active=True)},
         'logo_url': _image_url(config and config.logo, FALLBACK_LOGO),
         'logo_white_url': _image_url(config and config.logo_white, FALLBACK_LOGO_WHITE),
-        'favicon_url': _image_url(config and config.favicon, FALLBACK_FAVICON),
     }
